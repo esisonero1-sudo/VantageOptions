@@ -2,7 +2,9 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/fireba
 import {
   createUserWithEmailAndPassword,
   getAuth,
+  inMemoryPersistence,
   onAuthStateChanged,
+  setPersistence,
   signInWithEmailAndPassword,
   updateProfile,
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
@@ -47,7 +49,9 @@ async function loadFirebaseAuth() {
   const response = await fetch('/api/firebase-config', { headers: { Accept: 'application/json' } });
   const config = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(config.error || 'Firebase configuration is unavailable.');
-  return getAuth(initializeApp(config));
+  const auth = getAuth(initializeApp(config));
+  await setPersistence(auth, inMemoryPersistence);
+  return auth;
 }
 
 function redirectIfAuthenticated(auth) {

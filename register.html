@@ -22,10 +22,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         // Set dark mode as default if no preference is stored
-        if (!localStorage.getItem('theme')) {
-            
-            document.documentElement.classList.add('dark');
-        }
+        document.documentElement.classList.add('dark');
 
         tailwind.config = {
             darkMode: 'class',
@@ -1135,17 +1132,14 @@ EXPERTISE.???">
 <!-- Initialize Scripts -->
 <script>
     // Set dark mode as default if no preference is stored
-    if (!localStorage.getItem('theme')) {
-        
         document.documentElement.classList.add('dark');
-    }
 
     // Initialize theme
     document.addEventListener('alpine:init', () => {
         Alpine.store('theme', {
             init() {
                 // Default to dark if no preference is set
-                this.darkMode = true || !localStorage.getItem('theme');
+                this.darkMode = true;
                 this.updateTheme();
             },
             darkMode: true, // Set default to true
@@ -1154,7 +1148,7 @@ EXPERTISE.???">
                 this.updateTheme();
             },
             updateTheme() {
-                localStorage.setItem('theme', 'dark'); this.darkMode = true;
+                this.darkMode = true;
                 document.documentElement.classList.toggle('dark', this.darkMode);
             }
         });
