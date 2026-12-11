@@ -263,10 +263,10 @@ async function initialize() {
       $('#admin-app').hidden = true;
       return;
     }
-    const token = await user.getIdTokenResult();
+    const token = await user.getIdTokenResult(true);
     if (token.claims.admin !== true) {
       await signOut(state.auth);
-      setStatus('This account is authenticated but is not authorized for the admin console.');
+      setStatus(`The signed-in account ${user.email || user.uid} does not have admin authorization in Firebase project ${config.projectId}.`);
       return;
     }
     $('#login-screen').hidden = true;
