@@ -6,18 +6,18 @@
     --primary-light: #f7e6e7;
     --grey: #444444;
     --box-shadow: 0 0 14px rgba(193, 18, 31, 0.14);
-    --bg: #ffffff;
-    --text: #161616;
-    --subtext: #5a5a5a;
-    --border: #dedede;
-    --input-bg: #f9f9f9;
+    --bg: #000000;
+    --text: #f5f5f5;
+    --subtext: #c4c4c4;
+    --border: #242424;
+    --input-bg: #111111;
     --black: #000;
     --white: #fff;
 }
 
 html.dark,
 body.dark {
-    --bg: #0d0d0f;
+    --bg: #000000;
     --text: #f5f5f5;
     --subtext: #b8b8b8;
     --border: #2b2b2f;
@@ -642,7 +642,7 @@ p {
     overflow: hidden;
     min-height: calc(100vh - 80px);
     padding: 7rem 0 5rem;
-    background: radial-gradient( circle at 50% 20%, rgba(120, 125, 200, 0.25), transparent 60%), linear-gradient( to right, rgba(120, 174, 255, 0.12), rgba(120, 174, 255, 0.12)), linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    background: #000;
     background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
     overflow: hidden;
 }
@@ -698,7 +698,7 @@ p {
 }
 
 .hero-btn {
-    background: linear-gradient(135deg, var(--primary), #4f7cff);
+    background: linear-gradient(135deg, var(--primary), #650a12);
     color: var(--white) !important;
     min-width: 170px;
     padding: 1rem 2rem;
@@ -2403,9 +2403,44 @@ p {
 }
 
 /* VantageOptions light visual accents */
-.vantage-light-visual { width: 100%; max-width: 560px; opacity: .82; border-radius: 18px; box-shadow: 0 14px 40px rgba(29,78,216,.08); }
+.vantage-light-visual { width: 100%; max-width: 560px; opacity: .82; border-radius: 18px; box-shadow: 0 14px 40px rgba(193,18,31,.08); }
 .vantage-content-page { padding: 7rem 0 5rem; }
 .vantage-content-page .content-card { background: var(--input-bg); border: 1px solid var(--border); border-radius: 18px; padding: 2rem; box-shadow: var(--box-shadow); }
 .vantage-content-page h1 { color: var(--primary-dark); }
 .vantage-content-page h2 { margin-top: 2rem; color: var(--primary-dark); }
 body.dark .vantage-content-page h1, body.dark .vantage-content-page h2 { color: var(--primary-light); }
+
+
+/* VantageOptions forced-black theme */
+html, body, body.dark, html.dark { background: #000 !important; color: #f5f5f5 !important; }
+.site-header, .mobile-menu, .site-footer { background: #000 !important; }
+
+/* VantageOptions final black-only surface overrides */
+:root {
+    --primary-dark: #8f0d18;
+    --primary-light: #23070a;
+}
+
+html,
+body,
+main,
+section,
+.hero-section,
+.section-hero {
+    background-color: #000 !important;
+}
+
+.hero-section,
+.section-hero {
+    background-image:
+        linear-gradient(to right, rgba(193, 18, 31, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(193, 18, 31, 0.035) 1px, transparent 1px) !important;
+    background-size: 40px 40px !important;
+}
+
+.bg-light,
+.bg-secondary,
+.section-badge,
+.section-eyebrow {
+    background-color: var(--primary-light) !important;
+}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" x-data="{ darkMode: localStorage.getItem('theme') === 'light' ? false : true }" :class="{ 'dark': darkMode }" class="dark bg-zinc-950">
+<html lang="en" x-data="{ darkMode: true }" :class="{ 'dark': darkMode }" class="dark bg-zinc-950">
 
 <head>
     <meta charset="UTF-8">
@@ -101,7 +101,7 @@
     <script>
         // Set dark mode as default if no preference is stored
         if (!localStorage.getItem('theme')) {
-            localStorage.setItem('theme', 'dark');
+            
             document.documentElement.classList.add('dark');
         }
 
@@ -109,16 +109,16 @@
             Alpine.store('theme', {
                 init() {
                     // Default to dark if no preference is set
-                    this.darkMode = localStorage.getItem('theme') === 'dark' || !localStorage.getItem('theme');
+                    this.darkMode = true || !localStorage.getItem('theme');
                     this.updateTheme();
                 },
                 darkMode: true, // Set default to true
                 toggle() {
-                    this.darkMode = !this.darkMode;
+                    this.darkMode = true;
                     this.updateTheme();
                 },
                 updateTheme() {
-                    localStorage.setItem('theme', this.darkMode ? 'dark' : 'light');
+                    localStorage.setItem('theme', 'dark'); this.darkMode = true;
                     document.documentElement.classList.toggle('dark', this.darkMode);
                 }
             });
@@ -130,7 +130,7 @@
 
 </head>
 
-<body x-data="{ darkMode: localStorage.theme === 'dark' || !localStorage.theme, sidebarOpen: false }" :class="{ 'dark': darkMode }" class="dark text-gray-100 bg-zinc-950" x-cloak>
+<body x-data="{ darkMode: true, sidebarOpen: false }" :class="{ 'dark': darkMode }" class="dark text-gray-100 bg-zinc-950" x-cloak>
     <style>
         body {
             overflow-x: hidden;
@@ -143,10 +143,10 @@
     <!-- Professional Trading Navbar -->
     <nav x-data="{
   open: false,
-  darkMode: localStorage.theme === 'dark' || !localStorage.theme,
+  darkMode: true,
   notificationOpen: false,
   quickActionsOpen: false
-}" class="bg-white/98 dark:bg-zinc-950/98 backdrop-blur-xl border-b border-gray-200/80 dark:border-gray-700/80 sticky top-0 z-50 shadow-sm dark:shadow-gray-900/20" x-cloak>
+}" class="bg-black/98 dark:bg-zinc-950/98 backdrop-blur-xl border-b border-gray-800/80 dark:border-gray-700/80 sticky top-0 z-50 shadow-sm dark:shadow-gray-900/20" x-cloak>
 
         <!-- Main Navigation Container -->
         <div class="max-w-7xl mx-auto px-6 lg:px-8">
@@ -158,7 +158,7 @@
                     <a href="/dashboard.html" class="flex items-center space-x-3 group">
           <img src="/ventixoptions.live/front/img/vantage-logo.svg" class="h-8 w-auto" alt="VantageOptions logo" />
           <div class="hidden sm:block">
-            <span class="text-lg font-bold text-gray-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">
+            <span class="text-lg font-bold text-gray-100 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">
               VantageOptions
             </span>
             <div class="text-xs text-gray-500 dark:text-gray-400 font-medium">
@@ -168,7 +168,7 @@
         </a>
 
                     <!-- Live Market Ticker (Hidden on small screens) -->
-                    <div class="hidden lg:flex items-center space-x-4 ml-8 pl-8 border-l border-gray-200 dark:border-gray-700" x-data="cryptoPrices()" x-init="fetchPrices()">
+                    <div class="hidden lg:flex items-center space-x-4 ml-8 pl-8 border-l border-gray-800 dark:border-gray-700" x-data="cryptoPrices()" x-init="fetchPrices()">
                         <div class="flex items-center space-x-2">
                             <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
                             <span class="text-xs font-medium text-gray-600 dark:text-gray-300">LIVE</span>
@@ -188,7 +188,7 @@
                 <div class="hidden md:flex items-center space-x-6">
                     <div class="bg-gradient-to-r from-red-50 to-red-50 dark:from-red-900/20 dark:to-red-900/20 px-4 py-2 rounded-lg border border-red-100 dark:border-red-800">
                         <div class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">Account Balance</div>
-                        <div class="text-lg font-bold text-gray-900 dark:text-white">
+                        <div class="text-lg font-bold text-gray-100 dark:text-white">
                             $0.00
                         </div>
                     </div>
@@ -199,13 +199,13 @@
 
                     <!-- Quick Actions Dropdown (Desktop) -->
                     <div class="hidden md:block relative" x-data="{ quickActionsOpen: false }">
-                        <button @click="quickActionsOpen = !quickActionsOpen" class="flex items-center space-x-2 px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-all duration-200">
+                        <button @click="quickActionsOpen = !quickActionsOpen" class="flex items-center space-x-2 px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 hover:bg-zinc-950 dark:hover:bg-gray-800 rounded-lg transition-all duration-200">
             <i data-lucide="zap" class="w-4 h-4"></i>
             <span>Quick Trade</span>
             <i data-lucide="chevron-down" class="w-4 h-4" :class="quickActionsOpen ? 'rotate-180' : ''"></i>
           </button>
 
-                        <div x-show="quickActionsOpen" @click.away="quickActionsOpen = false" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" class="absolute right-0 mt-2 w-56 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 z-20"
+                        <div x-show="quickActionsOpen" @click.away="quickActionsOpen = false" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" class="absolute right-0 mt-2 w-56 bg-black dark:bg-zinc-950 rounded-lg shadow-lg border border-gray-800 dark:border-gray-700 z-20"
                             x-cloak>
                             <div class="p-2">
                                 <a href="/dashboard/deposits.html" class="flex items-center px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-md">
@@ -226,17 +226,17 @@
 
                     <!-- Notifications -->
                     <div class="relative" x-data="{ notificationOpen: false }">
-                        <button @click="notificationOpen = !notificationOpen" class="relative p-2 text-gray-600 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-all duration-200">
+                        <button @click="notificationOpen = !notificationOpen" class="relative p-2 text-gray-600 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 hover:bg-zinc-950 dark:hover:bg-gray-800 rounded-lg transition-all duration-200">
             <i data-lucide="bell" class="w-5 h-5"></i>
                                         <span class="absolute -top-1 -right-1 flex items-center justify-center min-w-[18px] h-[18px] text-xs font-medium text-white bg-red-500 rounded-full px-1 border-2 border-white dark:border-gray-900">
                     2
                 </span>
                       </button>
 
-                        <div x-show="notificationOpen" @click.away="notificationOpen = false" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" class="absolute right-0 sm:right-0 sm:left-auto left-1/2 sm:transform-none transform -translate-x-1/2 mt-2 w-80 max-w-[90vw] bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 z-20"
+                        <div x-show="notificationOpen" @click.away="notificationOpen = false" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" class="absolute right-0 sm:right-0 sm:left-auto left-1/2 sm:transform-none transform -translate-x-1/2 mt-2 w-80 max-w-[90vw] bg-black dark:bg-zinc-950 rounded-lg shadow-lg border border-gray-800 dark:border-gray-700 z-20"
                             x-cloak>
-                            <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
-                                <h3 class="text-sm font-semibold text-gray-900 dark:text-white">
+                            <div class="px-4 py-3 border-b border-gray-800 dark:border-gray-700 flex justify-between items-center">
+                                <h3 class="text-sm font-semibold text-gray-100 dark:text-white">
                                     Notifications
                                     <span class="ml-2 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 bg-red-500 rounded-full">
                     2
@@ -247,7 +247,7 @@
 
                             <div class="max-h-[60vh] overflow-y-auto">
 
-                                <a href="#" class="block border-b border-gray-100 dark:border-gray-700 last:border-0 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                                <a href="#" class="block border-b border-gray-800 dark:border-gray-700 last:border-0 hover:bg-zinc-950 dark:hover:bg-gray-700/50 transition-colors">
                                     <div class="px-4 py-3 bg-red-50 dark:bg-red-900/10">
                                         <div class="flex items-start">
                                             <div class="flex-shrink-0 mt-0.5">
@@ -256,7 +256,7 @@
                         </span>
                                             </div>
                                             <div class="ml-3 w-0 flex-1">
-                                                <p class="text-sm font-medium text-gray-900 dark:text-white font-semibold">
+                                                <p class="text-sm font-medium text-gray-100 dark:text-white font-semibold">
                                                     Welcome to Algo Trading
                                                 </p>
                                                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400 line-clamp-2">
@@ -269,7 +269,7 @@
                                         </div>
                                     </div>
                                 </a>
-                                <a href="#" class="block border-b border-gray-100 dark:border-gray-700 last:border-0 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                                <a href="#" class="block border-b border-gray-800 dark:border-gray-700 last:border-0 hover:bg-zinc-950 dark:hover:bg-gray-700/50 transition-colors">
                                     <div class="px-4 py-3 bg-red-50 dark:bg-red-900/10">
                                         <div class="flex items-start">
                                             <div class="flex-shrink-0 mt-0.5">
@@ -278,7 +278,7 @@
                         </span>
                                             </div>
                                             <div class="ml-3 w-0 flex-1">
-                                                <p class="text-sm font-medium text-gray-900 dark:text-white font-semibold">
+                                                <p class="text-sm font-medium text-gray-100 dark:text-white font-semibold">
                                                     New Login
                                                 </p>
                                                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400 line-clamp-2">
@@ -293,31 +293,27 @@
                                 </a>
                             </div>
 
-                            <div class="px-4 py-3 border-t border-gray-200 dark:border-gray-700 text-center">
+                            <div class="px-4 py-3 border-t border-gray-800 dark:border-gray-700 text-center">
                                 <a href="#" class="text-sm text-red-600 dark:text-red-400 hover:underline">View all notifications</a>
                             </div>
                         </div>
                     </div>
 
                     <!-- Dark Mode Toggle -->
-                    <button x-data="{ darkMode: localStorage.getItem('theme') === 'dark' }" @click="darkMode = !darkMode; localStorage.setItem('theme', darkMode ? 'dark' : 'light'); document.documentElement.classList.toggle('dark', darkMode)" class="p-2 text-gray-600 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-all duration-200"
-                        :aria-pressed="darkMode">
-          <i data-lucide="sun" x-show="!darkMode" class="w-5 h-5"></i>
-          <i data-lucide="moon" x-show="darkMode" class="w-5 h-5"></i>
-        </button>
+                    
 
                     <!-- Language Translator (Desktop) -->
 
 
                     <!-- User Profile Dropdown -->
                     <div class="relative" x-data="{ dropdownOpen: false }">
-                        <button @click="dropdownOpen = !dropdownOpen" class="flex items-center space-x-3 px-2 py-2 text-sm rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-200 focus:outline-none">
+                        <button @click="dropdownOpen = !dropdownOpen" class="flex items-center space-x-3 px-2 py-2 text-sm rounded-lg hover:bg-zinc-950 dark:hover:bg-gray-800 transition-all duration-200 focus:outline-none">
             <div class="flex items-center space-x-2">
               <div class="w-8 h-8 rounded-full bg-gradient-to-r from-red-500 to-red-600 flex items-center justify-center text-white text-sm font-medium">
                 R
               </div>
               <div class="hidden sm:block text-left">
-                <div class="text-sm font-medium text-gray-900 dark:text-white truncate max-w-[120px]">
+                <div class="text-sm font-medium text-gray-100 dark:text-white truncate max-w-[120px]">
                   rhoo
                 </div>
                 <div class="text-xs text-gray-500 dark:text-gray-400">
@@ -328,17 +324,17 @@
             <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400" :class="dropdownOpen ? 'rotate-180' : ''"></i>
           </button>
 
-                        <div x-show="dropdownOpen" @click.away="dropdownOpen = false" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" class="absolute right-0 mt-2 w-64 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 z-20"
+                        <div x-show="dropdownOpen" @click.away="dropdownOpen = false" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" class="absolute right-0 mt-2 w-64 bg-black dark:bg-zinc-950 rounded-lg shadow-lg border border-gray-800 dark:border-gray-700 z-20"
                             x-cloak>
 
                             <!-- User Info Header -->
-                            <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+                            <div class="p-4 border-b border-gray-800 dark:border-gray-700">
                                 <div class="flex items-center space-x-3">
                                     <div class="w-12 h-12 rounded-full bg-gradient-to-r from-red-500 to-red-600 flex items-center justify-center text-white text-lg font-medium">
                                         R
                                     </div>
                                     <div>
-                                        <div class="text-sm font-medium text-gray-900 dark:text-white">
+                                        <div class="text-sm font-medium text-gray-100 dark:text-white">
                                             rhoo
                                         </div>
                                         <div class="text-xs text-gray-500 dark:text-gray-400">
@@ -362,7 +358,7 @@
                 <i data-lucide="help-circle" class="w-4 h-4 mr-3"></i>
                 Support Center
               </a>
-                                <div class="border-t border-gray-200 dark:border-gray-600 my-2"></div>
+                                <div class="border-t border-gray-800 dark:border-gray-600 my-2"></div>
                                 <form method="POST" action="#">
                                     <input type="hidden" name="_token" value="yav4yPpl3boqaNgF5EOKr3Zv1uPW83CG6m48ZerF"> <button type="submit" class="w-full flex items-center px-3 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-md">
                   <i data-lucide="log-out" class="w-4 h-4 mr-3"></i>
@@ -374,7 +370,7 @@
                     </div>
 
                     <!-- Mobile Menu Button -->
-                    <button @click="sidebarOpen = !sidebarOpen" class="md:hidden p-2 text-gray-600 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-all duration-200">
+                    <button @click="sidebarOpen = !sidebarOpen" class="md:hidden p-2 text-gray-600 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 hover:bg-zinc-950 dark:hover:bg-gray-800 rounded-lg transition-all duration-200">
           <i data-lucide="menu" x-show="!sidebarOpen" class="w-5 h-5"></i>
           <i data-lucide="x" x-show="sidebarOpen" class="w-5 h-5"></i>
         </button>
@@ -383,7 +379,7 @@
         </div>
 
         <!-- Mobile Market Ticker -->
-        <div class="lg:hidden bg-gray-50 dark:bg-gray-800/50 border-t border-gray-200 dark:border-gray-700 px-4 py-2" x-data="cryptoPrices()" x-init="fetchPrices()">
+        <div class="lg:hidden bg-zinc-950 dark:bg-zinc-950/50 border-t border-gray-800 dark:border-gray-700 px-4 py-2" x-data="cryptoPrices()" x-init="fetchPrices()">
             <div class="flex items-center justify-between text-xs">
                 <div class="flex items-center space-x-4">
                     <div class="flex items-center space-x-1">
@@ -401,7 +397,7 @@
                 </div>
                 <div class="md:hidden">
                     <div class="text-gray-500 dark:text-gray-400">Balance:</div>
-                    <div class="font-semibold text-gray-900 dark:text-white">
+                    <div class="font-semibold text-gray-100 dark:text-white">
                         $0.00
                     </div>
                 </div>
@@ -415,20 +411,20 @@
     <div class="flex min-h-screen bg-zinc-950" x-cloak>
 
         <!-- Sidebar -->
-        <aside x-cloak :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'" class="fixed z-50 md:z-40 top-0 left-0 w-72 h-full bg-white dark:bg-zinc-950 shadow-xl transform transition-transform duration-300 ease-in-out md:translate-x-0 overflow-y-auto">
+        <aside x-cloak :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'" class="fixed z-50 md:z-40 top-0 left-0 w-72 h-full bg-black dark:bg-zinc-950 shadow-xl transform transition-transform duration-300 ease-in-out md:translate-x-0 overflow-y-auto">
 
             <!-- User Profile Section -->
-            <div class="relative p-4 border-b border-gray-200 dark:border-gray-700">
+            <div class="relative p-4 border-b border-gray-800 dark:border-gray-700">
                 <div class="flex items-center gap-4">
                     <div class="relative">
 
-                        <div class="w-16 h-16 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300 text-lg font-medium mx-auto mb-3">
+                        <div class="w-16 h-16 rounded-full bg-zinc-900 dark:bg-zinc-900 flex items-center justify-center text-gray-600 dark:text-gray-300 text-lg font-medium mx-auto mb-3">
                             R
                         </div>
                         <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white dark:border-gray-900"></div>
                     </div>
                     <div class="flex-1 min-w-0">
-                        <h2 class="text-sm font-semibold text-gray-900 dark:text-white truncate">
+                        <h2 class="text-sm font-semibold text-gray-100 dark:text-white truncate">
                             rhoo
                         </h2>
                         <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
@@ -517,7 +513,7 @@
                         <i data-lucide="candlestick-chart" class="w-5 h-5 mr-3"></i>
                         Live Markets
                         <span class="ml-auto flex items-center px-2 py-0.5 text-xs font-medium text-white bg-gradient-to-r from-green-500 to-green-600 rounded-full">
-                            <div class="w-1.5 h-1.5 bg-white rounded-full animate-pulse mr-1.5"></div>
+                            <div class="w-1.5 h-1.5 bg-black rounded-full animate-pulse mr-1.5"></div>
                             Live
                         </span>
                         <div class="hidden group-hover:block absolute left-full ml-2 px-2 py-1 bg-zinc-950 text-xs text-white rounded whitespace-nowrap">
@@ -683,7 +679,7 @@
                 </div>
 
                 <!-- Account Actions -->
-                <div class="mt-6 p-4 border-t border-gray-200 dark:border-gray-700">
+                <div class="mt-6 p-4 border-t border-gray-800 dark:border-gray-700">
                     <!-- Language Translator (Mobile/Sidebar) -->
 
                     <form method="POST" action="#">
@@ -704,12 +700,12 @@
         <div class="flex-1 ml-0 md:ml-64 p-4 pb-20 md:pb-4">
             <!-- Your main dashboard content goes here -->
 
-            <div class="min-h-screen bg-gray-50 dark:bg-zinc-950 py-4 sm:py-8">
+            <div class="min-h-screen bg-zinc-950 dark:bg-zinc-950 py-4 sm:py-8">
                 <div class="container mx-auto px-4 sm:px-6 lg:px-8">
                     <!-- Header -->
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between mb-6 sm:mb-8 gap-4">
                         <div>
-                            <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">Copy Trading Dashboard</h1>
+                            <h1 class="text-2xl sm:text-3xl font-bold text-gray-100 dark:text-white">Copy Trading Dashboard</h1>
                             <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-2">Manage your copy trading portfolio and track performance</p>
                         </div>
                         <div class="flex flex-col sm:flex-row gap-3">
@@ -718,7 +714,7 @@
                     <span class="hidden sm:inline">Browse Experts</span>
                     <span class="sm:hidden">Experts</span>
                 </a>
-                            <button onclick="refreshDashboard()" class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-medium transition-all duration-200 shadow-lg hover:shadow-xl text-sm sm:text-base">
+                            <button onclick="refreshDashboard()" class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 bg-zinc-900 hover:bg-gray-300 dark:bg-zinc-900 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-medium transition-all duration-200 shadow-lg hover:shadow-xl text-sm sm:text-base">
                     <i data-lucide="refresh-cw" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                     <span class="hidden sm:inline">Refresh</span>
                 </button>
@@ -731,11 +727,11 @@
                     <!-- Portfolio Summary Cards -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 mb-6 sm:mb-8">
                         <!-- Active Copies -->
-                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 sm:p-6 shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02]">
+                        <div class="bg-black dark:bg-zinc-950 rounded-2xl p-4 sm:p-6 shadow-lg border border-gray-800 dark:border-gray-700 hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02]">
                             <div class="flex items-center justify-between">
                                 <div class="flex-1 min-w-0">
                                     <p class="text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400 mb-1 sm:mb-2">Active Copies</p>
-                                    <p class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-1 truncate">0</p>
+                                    <p class="text-2xl sm:text-3xl font-bold text-gray-100 dark:text-white mb-1 truncate">0</p>
                                     <p class="text-xs text-gray-500 dark:text-gray-400">Experts being copied</p>
                                 </div>
                                 <div class="p-2 sm:p-3 bg-gradient-to-br from-red-100 to-red-200 dark:from-red-900/30 dark:to-red-800/30 rounded-xl flex-shrink-0">
@@ -745,11 +741,11 @@
                         </div>
 
                         <!-- Total Invested -->
-                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 sm:p-6 shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02]">
+                        <div class="bg-black dark:bg-zinc-950 rounded-2xl p-4 sm:p-6 shadow-lg border border-gray-800 dark:border-gray-700 hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02]">
                             <div class="flex items-center justify-between">
                                 <div class="flex-1 min-w-0">
                                     <p class="text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400 mb-1 sm:mb-2">Total Invested</p>
-                                    <p class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-1 truncate">$0.00</p>
+                                    <p class="text-2xl sm:text-3xl font-bold text-gray-100 dark:text-white mb-1 truncate">$0.00</p>
                                     <p class="text-xs text-gray-500 dark:text-gray-400">Capital deployed</p>
                                 </div>
                                 <div class="p-2 sm:p-3 bg-gradient-to-br from-green-100 to-green-200 dark:from-green-900/30 dark:to-green-800/30 rounded-xl flex-shrink-0">
@@ -759,11 +755,11 @@
                         </div>
 
                         <!-- Current Value -->
-                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 sm:p-6 shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02]">
+                        <div class="bg-black dark:bg-zinc-950 rounded-2xl p-4 sm:p-6 shadow-lg border border-gray-800 dark:border-gray-700 hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02]">
                             <div class="flex items-center justify-between">
                                 <div class="flex-1 min-w-0">
                                     <p class="text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400 mb-1 sm:mb-2">Current Value</p>
-                                    <p class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-1 truncate">$0.00</p>
+                                    <p class="text-2xl sm:text-3xl font-bold text-gray-100 dark:text-white mb-1 truncate">$0.00</p>
                                     <p class="text-xs text-gray-500 dark:text-gray-400">Portfolio value</p>
                                 </div>
                                 <div class="p-2 sm:p-3 bg-gradient-to-br from-red-100 to-red-200 dark:from-red-900/30 dark:to-red-800/30 rounded-xl flex-shrink-0">
@@ -773,7 +769,7 @@
                         </div>
 
                         <!-- Total P&L -->
-                        <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 sm:p-6 shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02]">
+                        <div class="bg-black dark:bg-zinc-950 rounded-2xl p-4 sm:p-6 shadow-lg border border-gray-800 dark:border-gray-700 hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02]">
                             <div class="flex items-center justify-between">
                                 <div class="flex-1 min-w-0">
                                     <p class="text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400 mb-1 sm:mb-2">Total P&L</p>
@@ -794,7 +790,7 @@
 
 
                     <!-- Empty State -->
-                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 text-center py-12 sm:py-20 px-4 sm:px-6 relative overflow-hidden">
+                    <div class="bg-black dark:bg-zinc-950 rounded-2xl shadow-lg border border-gray-800 dark:border-gray-700 text-center py-12 sm:py-20 px-4 sm:px-6 relative overflow-hidden">
                         <!-- Background Pattern -->
                         <div class="absolute inset-0 opacity-5">
                             <div class="absolute top-6 sm:top-10 left-6 sm:left-10 w-20 h-20 sm:w-32 sm:h-32 bg-red-500 rounded-full"></div>
@@ -806,7 +802,7 @@
                             <div class="w-16 h-16 sm:w-24 sm:h-24 bg-gradient-to-br from-red-100 to-red-200 dark:from-red-900/30 dark:to-red-800/30 rounded-full flex items-center justify-center mx-auto mb-6 sm:mb-8 shadow-lg">
                                 <i data-lucide="copy" class="w-8 h-8 sm:w-12 sm:h-12 text-red-600 dark:text-red-400"></i>
                             </div>
-                            <h3 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6">Start Copy Trading</h3>
+                            <h3 class="text-2xl sm:text-3xl font-bold text-gray-100 dark:text-white mb-4 sm:mb-6">Start Copy Trading</h3>
                             <p class="text-gray-600 dark:text-gray-400 mb-8 sm:mb-10 max-w-lg mx-auto text-base sm:text-lg leading-relaxed px-4">
                                 You haven't started copying any traders yet. Browse our expert traders and start copying their winning strategies to earn profits automatically.
                             </p>
@@ -817,7 +813,7 @@
                                     <div class="w-10 h-10 sm:w-12 sm:h-12 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
                                         <i data-lucide="users" class="w-5 h-5 sm:w-6 sm:h-6 text-white"></i>
                                     </div>
-                                    <h4 class="font-bold text-gray-900 dark:text-white mb-2 text-sm sm:text-base">Expert Traders</h4>
+                                    <h4 class="font-bold text-gray-100 dark:text-white mb-2 text-sm sm:text-base">Expert Traders</h4>
                                     <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Copy from verified professional traders with proven track records</p>
                                 </div>
 
@@ -825,7 +821,7 @@
                                     <div class="w-10 h-10 sm:w-12 sm:h-12 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
                                         <i data-lucide="trending-up" class="w-5 h-5 sm:w-6 sm:h-6 text-white"></i>
                                     </div>
-                                    <h4 class="font-bold text-gray-900 dark:text-white mb-2 text-sm sm:text-base">Auto Trading</h4>
+                                    <h4 class="font-bold text-gray-100 dark:text-white mb-2 text-sm sm:text-base">Auto Trading</h4>
                                     <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Trades are executed automatically when experts make moves</p>
                                 </div>
 
@@ -833,7 +829,7 @@
                                     <div class="w-10 h-10 sm:w-12 sm:h-12 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
                                         <i data-lucide="shield" class="w-5 h-5 sm:w-6 sm:h-6 text-white"></i>
                                     </div>
-                                    <h4 class="font-bold text-gray-900 dark:text-white mb-2 text-sm sm:text-base">Risk Management</h4>
+                                    <h4 class="font-bold text-gray-100 dark:text-white mb-2 text-sm sm:text-base">Risk Management</h4>
                                     <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Set your own risk limits and stop-loss parameters</p>
                                 </div>
                             </div>
@@ -844,7 +840,7 @@
                             <span class="hidden sm:inline">Browse Expert Traders</span>
                             <span class="sm:hidden">Browse Experts</span>
                         </a>
-                                <button onclick="showHowItWorks()" class="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-medium transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 text-sm sm:text-base">
+                                <button onclick="showHowItWorks()" class="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-zinc-950 dark:bg-zinc-900 hover:bg-zinc-900 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-medium transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 text-sm sm:text-base">
                             <i data-lucide="help-circle" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                             How It Works
                         </button>
@@ -856,14 +852,14 @@
 
             <!-- Position Details Modal -->
             <div id="detailsModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-2 sm:p-4 backdrop-blur-sm">
-                <div class="bg-white dark:bg-gray-800 rounded-2xl max-w-5xl w-full max-h-[95vh] sm:max-h-[90vh] overflow-y-auto shadow-2xl border border-gray-200 dark:border-gray-700 mx-2 sm:mx-0">
-                    <div class="flex justify-between items-center p-4 sm:p-6 border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-red-50 to-red-50 dark:from-red-900/20 dark:to-red-900/20">
-                        <h3 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                <div class="bg-black dark:bg-zinc-950 rounded-2xl max-w-5xl w-full max-h-[95vh] sm:max-h-[90vh] overflow-y-auto shadow-2xl border border-gray-800 dark:border-gray-700 mx-2 sm:mx-0">
+                    <div class="flex justify-between items-center p-4 sm:p-6 border-b border-gray-800 dark:border-gray-700 bg-gradient-to-r from-red-50 to-red-50 dark:from-red-900/20 dark:to-red-900/20">
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-100 dark:text-white flex items-center gap-2">
                             <i data-lucide="bar-chart-3" class="w-5 h-5 sm:w-6 sm:h-6 text-red-600 dark:text-red-400"></i>
                             <span class="hidden sm:inline">Copy Position Details</span>
                             <span class="sm:hidden">Position Details</span>
                         </h3>
-                        <button onclick="closeDetailsModal()" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                        <button onclick="closeDetailsModal()" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-lg hover:bg-zinc-950 dark:hover:bg-gray-700 transition-colors">
                 <i data-lucide="x" class="w-5 h-5 sm:w-6 sm:h-6"></i>
             </button>
                     </div>
@@ -875,12 +871,12 @@
 
             <!-- How It Works Modal -->
             <div id="howItWorksModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-2 sm:p-4 backdrop-blur-sm">
-                <div class="bg-white dark:bg-gray-800 rounded-2xl max-w-4xl w-full max-h-[95vh] sm:max-h-[90vh] overflow-y-auto shadow-2xl border border-gray-200 dark:border-gray-700 mx-2 sm:mx-0">
-                    <div class="flex justify-between items-center p-4 sm:p-6 border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20">
-                        <h3 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                <div class="bg-black dark:bg-zinc-950 rounded-2xl max-w-4xl w-full max-h-[95vh] sm:max-h-[90vh] overflow-y-auto shadow-2xl border border-gray-800 dark:border-gray-700 mx-2 sm:mx-0">
+                    <div class="flex justify-between items-center p-4 sm:p-6 border-b border-gray-800 dark:border-gray-700 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20">
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-100 dark:text-white flex items-center gap-2">
                             <i data-lucide="help-circle" class="w-5 h-5 sm:w-6 sm:h-6 text-green-600 dark:text-green-400"></i> How Copy Trading Works
                         </h3>
-                        <button onclick="closeHowItWorksModal()" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                        <button onclick="closeHowItWorksModal()" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-lg hover:bg-zinc-950 dark:hover:bg-gray-700 transition-colors">
                 <i data-lucide="x" class="w-5 h-5 sm:w-6 sm:h-6"></i>
             </button>
                     </div>
@@ -892,7 +888,7 @@
                                         <span class="text-white font-bold text-sm sm:text-base">1</span>
                                     </div>
                                     <div>
-                                        <h4 class="font-bold text-gray-900 dark:text-white mb-2 text-sm sm:text-base">Choose an Expert</h4>
+                                        <h4 class="font-bold text-gray-100 dark:text-white mb-2 text-sm sm:text-base">Choose an Expert</h4>
                                         <p class="text-gray-600 dark:text-gray-400 text-sm">Browse through our verified expert traders and select one based on their performance, strategy, and risk profile.</p>
                                     </div>
                                 </div>
@@ -902,7 +898,7 @@
                                         <span class="text-white font-bold text-sm sm:text-base">2</span>
                                     </div>
                                     <div>
-                                        <h4 class="font-bold text-gray-900 dark:text-white mb-2 text-sm sm:text-base">Set Your Investment</h4>
+                                        <h4 class="font-bold text-gray-100 dark:text-white mb-2 text-sm sm:text-base">Set Your Investment</h4>
                                         <p class="text-gray-600 dark:text-gray-400 text-sm">Decide how much you want to invest and set your risk parameters including stop-loss and take-profit levels.</p>
                                     </div>
                                 </div>
@@ -912,7 +908,7 @@
                                         <span class="text-white font-bold text-sm sm:text-base">3</span>
                                     </div>
                                     <div>
-                                        <h4 class="font-bold text-gray-900 dark:text-white mb-2 text-sm sm:text-base">Auto-Copy Trades</h4>
+                                        <h4 class="font-bold text-gray-100 dark:text-white mb-2 text-sm sm:text-base">Auto-Copy Trades</h4>
                                         <p class="text-gray-600 dark:text-gray-400 text-sm">Our system automatically copies the expert's trades to your account in real-time, proportional to your investment.</p>
                                     </div>
                                 </div>
@@ -922,14 +918,14 @@
                                         <span class="text-white font-bold text-sm sm:text-base">4</span>
                                     </div>
                                     <div>
-                                        <h4 class="font-bold text-gray-900 dark:text-white mb-2 text-sm sm:text-base">Monitor & Profit</h4>
+                                        <h4 class="font-bold text-gray-100 dark:text-white mb-2 text-sm sm:text-base">Monitor & Profit</h4>
                                         <p class="text-gray-600 dark:text-gray-400 text-sm">Track your performance in real-time and watch your investment grow as the expert trader makes profitable trades.</p>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="bg-gradient-to-br from-red-50 to-red-50 dark:from-red-900/20 dark:to-red-900/20 rounded-xl p-4 sm:p-6">
-                                <h4 class="font-bold text-gray-900 dark:text-white mb-4 text-sm sm:text-base">Benefits of Copy Trading</h4>
+                                <h4 class="font-bold text-gray-100 dark:text-white mb-4 text-sm sm:text-base">Benefits of Copy Trading</h4>
                                 <ul class="space-y-3">
                                     <li class="flex items-center space-x-3">
                                         <i data-lucide="check" class="w-4 h-4 sm:w-5 sm:h-5 text-green-500 flex-shrink-0"></i>
@@ -976,7 +972,7 @@
 
     <div class="fixed bottom-0 w-full z-30 md:hidden" x-data="{ fabOpen: false }" x-cloak>
         <!-- Bottom Navigation Bar with Glassmorphism -->
-        <div class="flex justify-between items-center bg-white/80 dark:bg-zinc-950/80 backdrop-blur-lg px-6 py-4 shadow-[0_-8px_30px_rgba(0,0,0,0.12)] relative border-t border-gray-200/20 dark:border-gray-700/20">
+        <div class="flex justify-between items-center bg-black/80 dark:bg-zinc-950/80 backdrop-blur-lg px-6 py-4 shadow-[0_-8px_30px_rgba(0,0,0,0.12)] relative border-t border-gray-800/20 dark:border-gray-700/20">
             <!-- Language Selector (Mobile) -->
             <div class="group flex flex-col items-center relative">
                 <div class="relative">
@@ -1029,7 +1025,7 @@
                             bottom: 80px !important;
                             left: 50% !important;
                             transform: translateX(-50%) !important;
-                            background: white !important;
+                            background: #000000 !important;
                             border: 1px solid #e5e7eb !important;
                             border-radius: 12px !important;
                             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
@@ -1107,7 +1103,7 @@
 
             <a href="/dashboard/deposits.html" class="group flex flex-col items-center relative">
                 <div class="p-2 rounded-xl transition-all duration-300 ease-out
-                  hover:bg-gray-100 dark:hover:bg-gray-800">
+                  hover:bg-zinc-950 dark:hover:bg-gray-800">
                     <i data-lucide="banknote" class="w-6 h-6
            text-gray-500 group-hover:text-red-600 dark:text-gray-400 dark:group-hover:text-red-400
            transition-colors duration-300"></i>
@@ -1119,7 +1115,7 @@
 
             <a href="/dashboard/account-settings.html" class="group flex flex-col items-center relative">
                 <div class="p-2 rounded-xl transition-all duration-300 ease-out
-                  hover:bg-gray-100 dark:hover:bg-gray-800">
+                  hover:bg-zinc-950 dark:hover:bg-gray-800">
                     <i data-lucide="user" class="w-6 h-6
            text-gray-500 group-hover:text-red-600 dark:text-gray-400 dark:group-hover:text-red-400
            transition-colors duration-300"></i>
@@ -1474,24 +1470,24 @@
                         document.getElementById('detailsContent').innerHTML = `
                             <div class="space-y-6">
                                 <!-- Expert Info -->
-                                <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6">
+                                <div class="bg-zinc-950 dark:bg-zinc-900/50 rounded-xl p-6">
                                     <div class="flex items-center space-x-4 mb-4">
                                         <div class="w-16 h-16 rounded-full bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center text-white font-bold text-xl">
                                             ${copyTrade.name ? copyTrade.name.charAt(0) : 'E'}
                                         </div>
                                         <div>
-                                            <h4 class="text-xl font-bold text-gray-900 dark:text-white">${copyTrade.name || 'Expert Trader'}</h4>
+                                            <h4 class="text-xl font-bold text-gray-100 dark:text-white">${copyTrade.name || 'Expert Trader'}</h4>
                                             <p class="text-gray-600 dark:text-gray-400">${copyTrade.tag || 'Professional Trader'}</p>
                                         </div>
                                     </div>
 
                                     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                                         <div class="text-center">
-                                            <div class="text-2xl font-bold text-gray-900 dark:text-white">$${Number(copyTrade.price || 0).toLocaleString()}</div>
+                                            <div class="text-2xl font-bold text-gray-100 dark:text-white">$${Number(copyTrade.price || 0).toLocaleString()}</div>
                                             <div class="text-sm text-gray-600 dark:text-gray-400">Investment</div>
                                         </div>
                                         <div class="text-center">
-                                            <div class="text-2xl font-bold text-gray-900 dark:text-white">$${Number(copyTrade.current_balance || 0).toLocaleString()}</div>
+                                            <div class="text-2xl font-bold text-gray-100 dark:text-white">$${Number(copyTrade.current_balance || 0).toLocaleString()}</div>
                                             <div class="text-sm text-gray-600 dark:text-gray-400">Current Value</div>
                                         </div>
                                         <div class="text-center">
@@ -1507,8 +1503,8 @@
 
                                 <!-- Performance Chart -->
                                 <div>
-                                    <h5 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Performance History</h5>
-                                    <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-4">
+                                    <h5 class="text-lg font-bold text-gray-100 dark:text-white mb-4">Performance History</h5>
+                                    <div class="bg-zinc-950 dark:bg-zinc-900/50 rounded-xl p-4">
                                         <p class="text-sm text-gray-600 dark:text-gray-400 text-center">
                                             Days Active: ${data.daysActive || 0} days
                                         </p>
@@ -1520,7 +1516,7 @@
                                                         <span class="font-medium ${day.change >= 0 ? 'text-green-600' : 'text-red-600'}">
                                                             ${day.change >= 0 ? '+' : ''}${day.change}%
                                                         </span>
-                                                        <span class="font-bold text-gray-900 dark:text-white">$${Number(day.balance).toLocaleString()}</span>
+                                                        <span class="font-bold text-gray-100 dark:text-white">$${Number(day.balance).toLocaleString()}</span>
                                                     </div>
                                                 `).join('')}
                                             </div>
@@ -1618,6 +1614,34 @@
     <script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e015649a086a447c938670e44be9d448","r":1,"spa":2}'
         crossorigin="anonymous"></script>
+
+<script>
+// Firebase-ready identity hook: preview defaults to User; authenticated integrations can provide a displayName.
+(function () {
+  function getDisplayName() {
+    var candidates = [];
+    if (window.currentUser && window.currentUser.displayName) candidates.push(window.currentUser.displayName);
+    if (window.authUser && window.authUser.displayName) candidates.push(window.authUser.displayName);
+    if (window.firebaseUser && window.firebaseUser.displayName) candidates.push(window.firebaseUser.displayName);
+    try {
+      if (window.firebase && typeof window.firebase.auth === 'function' && window.firebase.auth().currentUser) {
+        candidates.push(window.firebase.auth().currentUser.displayName);
+      }
+    } catch (e) {}
+    for (var i = 0; i < candidates.length; i++) {
+      if (typeof candidates[i] === 'string' && candidates[i].trim()) return candidates[i].trim();
+    }
+    return 'User';
+  }
+  function updateUserName() {
+    var name = getDisplayName();
+    document.querySelectorAll('[data-user-name]').forEach(function (node) { node.textContent = name; });
+  }
+  window.vantageSetUser = function (user) { window.currentUser = user || null; updateUserName(); };
+  document.addEventListener('DOMContentLoaded', updateUserName);
+  window.addEventListener('firebase-auth-ready', updateUserName);
+})();
+</script>
 </body>
 
 </html>

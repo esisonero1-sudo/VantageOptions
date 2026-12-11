@@ -1,1 +1,29 @@
-<!doctype html><html lang="en" class="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My portfolio | VantageOptions</title><script src="https://cdn.tailwindcss.com"></script><script>tailwind.config={darkMode:'class',theme:{extend:{colors:{primary:{500:'#c1121f',600:'#a30f1a',700:'#1a1a1a'}}}}}</script></head><body class="min-h-screen bg-black text-gray-100"><header class="border-b border-gray-800 bg-zinc-950"><div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5"><a href="/dashboard.html" class="font-semibold tracking-tight text-white">VantageOptions <span class="text-sm font-normal text-gray-400">Professional Trading</span></a><nav class="flex gap-4 text-sm text-gray-300"><a href="/dashboard.html" class="hover:text-red-400">Dashboard</a><a href="/market.html" class="hover:text-red-400">Markets</a><a href="/contact.html" class="hover:text-red-400">Support</a></nav></div></header><main class="mx-auto max-w-6xl px-6 py-16"><div class="max-w-3xl rounded-2xl border border-gray-800 bg-zinc-950 p-8 shadow-2xl"><p class="mb-3 text-sm font-medium uppercase tracking-[.2em] text-red-400">VantageOptions account area</p><h1 class="text-3xl font-semibold text-white">My portfolio</h1><p class="mt-4 leading-7 text-gray-300">This section is included in the VantageOptions navigation and is ready for the corresponding account workflow. The visual layout and navigation are preserved in this preview while live account actions remain connected to the application backend.</p><div class="mt-8 flex flex-wrap gap-3"><a href="/dashboard.html" class="rounded-lg bg-red-600 px-4 py-2 font-medium text-white hover:bg-red-700">Back to dashboard</a><a href="/contact.html" class="rounded-lg border border-gray-700 px-4 py-2 font-medium text-gray-200 hover:border-red-500">Contact support</a></div></div></main></body></html>
+<!doctype html><html lang="en" class="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My portfolio | VantageOptions</title><script src="https://cdn.tailwindcss.com"></script><script>tailwind.config={darkMode:'class',theme:{extend:{colors:{primary:{500:'#c1121f',600:'#a30f1a',700:'#1a1a1a'}}}}}</script></head><body class="min-h-screen bg-black text-gray-100"><header class="border-b border-gray-800 bg-zinc-950"><div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5"><a href="/dashboard.html" class="font-semibold tracking-tight text-white">VantageOptions <span class="text-sm font-normal text-gray-400">Professional Trading</span></a><nav class="flex gap-4 text-sm text-gray-300"><a href="/dashboard.html" class="hover:text-red-400">Dashboard</a><a href="/market.html" class="hover:text-red-400">Markets</a><a href="/contact.html" class="hover:text-red-400">Support</a></nav></div></header><main class="mx-auto max-w-6xl px-6 py-16"><div class="max-w-3xl rounded-2xl border border-gray-800 bg-zinc-950 p-8 shadow-2xl"><p class="mb-3 text-sm font-medium uppercase tracking-[.2em] text-red-400">VantageOptions account area</p><h1 class="text-3xl font-semibold text-white">My portfolio</h1><p class="mt-4 leading-7 text-gray-300">This section is included in the VantageOptions navigation and is ready for the corresponding account workflow. The visual layout and navigation are preserved in this preview while live account actions remain connected to the application backend.</p><div class="mt-8 flex flex-wrap gap-3"><a href="/dashboard.html" class="rounded-lg bg-red-600 px-4 py-2 font-medium text-white hover:bg-red-700">Back to dashboard</a><a href="/contact.html" class="rounded-lg border border-gray-700 px-4 py-2 font-medium text-gray-200 hover:border-red-500">Contact support</a></div></div></main>
+<script>
+// Firebase-ready identity hook: preview defaults to User; authenticated integrations can provide a displayName.
+(function () {
+  function getDisplayName() {
+    var candidates = [];
+    if (window.currentUser && window.currentUser.displayName) candidates.push(window.currentUser.displayName);
+    if (window.authUser && window.authUser.displayName) candidates.push(window.authUser.displayName);
+    if (window.firebaseUser && window.firebaseUser.displayName) candidates.push(window.firebaseUser.displayName);
+    try {
+      if (window.firebase && typeof window.firebase.auth === 'function' && window.firebase.auth().currentUser) {
+        candidates.push(window.firebase.auth().currentUser.displayName);
+      }
+    } catch (e) {}
+    for (var i = 0; i < candidates.length; i++) {
+      if (typeof candidates[i] === 'string' && candidates[i].trim()) return candidates[i].trim();
+    }
+    return 'User';
+  }
+  function updateUserName() {
+    var name = getDisplayName();
+    document.querySelectorAll('[data-user-name]').forEach(function (node) { node.textContent = name; });
+  }
+  window.vantageSetUser = function (user) { window.currentUser = user || null; updateUserName(); };
+  document.addEventListener('DOMContentLoaded', updateUserName);
+  window.addEventListener('firebase-auth-ready', updateUserName);
+})();
+</script>
+</body></html>
