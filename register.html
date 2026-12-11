@@ -183,6 +183,12 @@ EXPERTISE.???">
 
     <!-- <link href="404" rel="stylesheet" /> -->
 
+
+<style>
+.auth-status { margin: 0 0 1.25rem; padding: .8rem 1rem; border-radius: .5rem; }
+.auth-status-error { color: #fecaca; background: #450a0a; }
+.auth-status-success { color: #bbf7d0; background: #052e16; }
+</style>
 </head>
 
 
@@ -243,7 +249,7 @@ EXPERTISE.???">
 </style>
 </head>
 
-<body class="h-full bg-gray-300 font-sans antialiased transition-colors duration-300 text-gray-100" x-data="{ darkMode: true }" :class="{ 'dark': darkMode }" x-cloak>
+<body data-auth-page="register" class="h-full bg-gray-300 font-sans antialiased transition-colors duration-300 text-gray-100" x-data="{ darkMode: true }" :class="{ 'dark': darkMode }" x-cloak>
 
 
     <!-- Theme Toggle (Hidden but accessible) -->
@@ -333,7 +339,8 @@ EXPERTISE.???">
                             </div>
 
                             <!-- Registration Form -->
-                            <form action="/register.html" method="POST" class="space-y-6" id="register" x-cloak>
+                            <div class="auth-status auth-status-error" data-auth-status hidden role="alert"></div>
+                            <form class="space-y-6" id="register" data-auth-form x-cloak>
                                 <input type="hidden" name="_token" value="yav4yPpl3boqaNgF5EOKr3Zv1uPW83CG6m48ZerF">
                                 <!-- Step 1: Personal Information -->
                                 <div x-show="currentStep === 0" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 transform translate-x-4" x-transition:enter-end="opacity-100 transform translate-x-0">
@@ -1079,6 +1086,7 @@ EXPERTISE.???">
                     });
                 </script>
 
+                <script type="module" src="/firebase-auth.js"></script>
                 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e015649a086a447c938670e44be9d448","r":1,"spa":2}'
                     crossorigin="anonymous"></script>
 </body>

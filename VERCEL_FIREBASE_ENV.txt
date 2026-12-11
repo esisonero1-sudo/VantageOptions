@@ -1,0 +1,16 @@
+In Vercel: Project Settings -> Environment Variables -> add these for Production, Preview, and Development:
+
+FIREBASE_API_KEY=PASTE_THE_COMPLETE_WEB_API_KEY_FROM_FIREBASE_CONSOLE
+FIREBASE_AUTH_DOMAIN=vantageoptions-c3da4.firebaseapp.com
+FIREBASE_PROJECT_ID=vantageoptions-c3da4
+FIREBASE_STORAGE_BUCKET=vantageoptions-c3da4.firebasestorage.app
+FIREBASE_MESSAGING_SENDER_ID=277677042514
+FIREBASE_APP_ID=1:277677042514:web:a489b039771c9f9056288b
+FIREBASE_MEASUREMENT_ID=G-LLBF14LMKF
+
+Important:
+1. The API key in the original message was masked as AIz*****3U, so it must be replaced with the complete Firebase Web API key. It cannot be reconstructed from the masked value.
+2. In Firebase Console -> Authentication -> Sign-in method, enable Email/Password.
+3. In Firebase Console -> Authentication -> Settings -> Authorized domains, add the exact Vercel deployment domain and your custom domain, if any.
+4. The service-account JSON is not used by this browser auth flow. If you add it to Vercel for future server-side code, keep it in a server-only variable and never expose it as a public frontend variable or commit it to Git.
+5. Redeploy after adding or changing the variables. The endpoint /api/firebase-config exposes only the public Firebase Web SDK configuration.

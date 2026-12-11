@@ -1,1 +1,45 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign in to VantageOptions</title><link rel="stylesheet" href="/ventixoptions.live/front/css/styles.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"><style>body{background:var(--bg);color:var(--text)}.vantage-content-page .brand-link{color:var(--primary-dark);font-weight:800;text-decoration:none;font-size:1.2rem}.vantage-content-page .brand-link:hover{color:var(--primary)}.vantage-content-page .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:3rem;gap:1rem;flex-wrap:wrap}.vantage-content-page .topbar nav{display:flex;gap:1rem;flex-wrap:wrap}.vantage-content-page .topbar nav a{color:var(--text);text-decoration:none}.vantage-content-page .topbar nav a:hover{color:var(--primary)}.vantage-content-page .page-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:2.5rem;align-items:center}@media(max-width:768px){.vantage-content-page .page-grid{grid-template-columns:1fr}}</style></head><body><main class="vantage-content-page"><div class="container"><div class="topbar"><a class="brand-link" href="/index.html">VantageOptions</a><nav><a href="/index.html">Home</a><a href="/market.html">Market</a><a href="/register.html">Register</a><a href="/contact.html">Contact</a></nav></div><div class="page-grid"><section><span class="section-eyebrow">VantageOptions</span><h1 class="display-5 fw-bold">Access your account</h1><p class="lead">Sign in to continue to your dashboard. This static preview includes the page content and layout; live authentication remains connected to the original application backend until it is replaced.</p><div class="content-card"><h2>Account access</h2><p>Use the credentials and authentication flow configured for your deployment. If you need help, contact support rather than sharing login details with anyone.</p></div></section><section><img class="vantage-light-visual" src="/ventixoptions.live/front/img/vantage-security-light.png" alt="Subtle VantageOptions visual"></section></div></div></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in to VantageOptions</title>
+  <link rel="stylesheet" href="/ventixoptions.live/front/css/styles.css">
+  <style>
+    body { background: #070707; color: #f4f4f5; }
+    .auth-shell { max-width: 460px; margin: 4rem auto; padding: 2rem; }
+    .auth-card { background: #111113; border: 1px solid #27272a; border-radius: 1rem; padding: 2rem; box-shadow: 0 20px 60px #0008; }
+    .auth-card h1 { margin: 0 0 .5rem; }
+    .auth-card p { color: #a1a1aa; }
+    .auth-card label { display: block; margin-top: 1.25rem; color: #d4d4d8; font-weight: 600; }
+    .auth-card input { box-sizing: border-box; width: 100%; margin-top: .5rem; padding: .85rem 1rem; color: #fff; background: #09090b; border: 1px solid #3f3f46; border-radius: .65rem; }
+    .auth-card button { width: 100%; margin-top: 1.5rem; padding: .9rem 1rem; border: 0; border-radius: .65rem; color: #fff; background: #c1121f; font-weight: 700; cursor: pointer; }
+    .auth-card button:disabled { opacity: .65; cursor: wait; }
+    .auth-status { margin-top: 1rem; padding: .8rem 1rem; border-radius: .5rem; }
+    .auth-status-error { color: #fecaca; background: #450a0a; }
+    .auth-status-success { color: #bbf7d0; background: #052e16; }
+    .auth-links { margin-top: 1.25rem; text-align: center; }
+    a { color: #f87171; }
+  </style>
+</head>
+<body data-auth-page="login">
+  <main class="auth-shell">
+    <div class="auth-card">
+      <a href="/index.html">VantageOptions</a>
+      <h1>Sign in</h1>
+      <p>Access your trading dashboard.</p>
+      <div class="auth-status auth-status-error" data-auth-status hidden role="alert"></div>
+      <form data-auth-form novalidate>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Sign in</button>
+      </form>
+      <div class="auth-links">No account yet? <a href="/register.html">Create one</a></div>
+    </div>
+  </main>
+  <script type="module" src="/firebase-auth.js"></script>
+</body>
+</html>
