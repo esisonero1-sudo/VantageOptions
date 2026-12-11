@@ -222,7 +222,8 @@ async function settleRequestAtomically(id, nextStatus) {
     const amount = Number(requestData.amount ?? requestData.iamount);
     if (!Number.isFinite(amount) || amount <= 0) throw new Error('The request amount must be a positive number.');
     const userData = userSnapshot.data();
-    const balanceBefore = Number(userData.balance ?? 0);
+    const balanceBefore = Number(userData.balance);
+    if (!Number.isFinite(balanceBefore)) throw new Error('The user balance is missing or invalid; approval was not posted.');
     const signedAmount = state.collection === 'withdrawals' ? -amount : amount;
     const balanceAfter = balanceBefore + signedAmount;
     if (balanceAfter < 0) throw new Error('Withdrawal rejected: the user balance is insufficient.');
