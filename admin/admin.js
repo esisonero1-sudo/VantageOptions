@@ -15,8 +15,8 @@ import {
   getDocs,
   getFirestore,
   serverTimestamp,
+  runTransaction,
   setDoc,
-  updateDoc,
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const collections = [
@@ -24,6 +24,7 @@ const collections = [
   ['admins', 'Admins', 'Admin profile metadata; claims remain in Firebase Auth'],
   ['deposits', 'Deposits', 'Deposit requests awaiting review'],
   ['withdrawals', 'Withdrawals', 'Withdrawal requests awaiting review'],
+  ['wallets', 'Wallets', 'User wallet connections'],
   ['trades', 'Trades', 'Trade requests and executed trade records'],
   ['transactions', 'Transactions', 'Account transaction history'],
   ['pnlRecords', 'P&L records', 'Profit and loss entries'],
@@ -182,17 +183,63 @@ async function handleAction(action, id) {
   if (action === 'approve' || action === 'reject') {
     const nextStatus = action === 'approve' ? 'approved' : 'rejected';
     try {
-      await updateDoc(doc(state.db, state.collection, id), {
-        status: nextStatus,
-        reviewedBy: state.auth.currentUser.uid,
-        reviewedAt: serverTimestamp(),
-      });
-      setStatus(`Request ${nextStatus} in Firebase.`, 'success', '#app-status');
+      await settleRequestAtomically(id, nextStatus);
+      setStatus(`Request ${nextStatus}; balance, ledger, and audit updates committed atomically in Firebase.`, 'success', '#app-status');
       await loadCollection();
     } catch (error) {
       setStatus(error.message || 'Unable to update approval status.', 'error', '#app-status');
     }
   }
+}
+
+async function settleRequestAtomically(id, nextStatus) {
+  const requestRef = doc(state.db, state.collection, id);
+  const transactionRef = doc(collection(state.db, 'transactions'));
+  const auditRef = doc(collection(state.db, 'auditLogs'));
+  await runTransaction(state.db, async (transaction) => {
+    const requestSnapshot = await transaction.get(requestRef);
+    if (!requestSnapshot.exists()) throw new Error('The request no longer exists.');
+    const requestData = requestSnapshot.data();
+    if (requestData.status !== 'pending') throw new Error('This request has already been reviewed.');
+
+    const userId = requestData.userId;
+    if (!userId) throw new Error('The request has no userId and cannot update an account.');
+    const userRef = doc(state.db, 'users', userId);
+    const userSnapshot = await transaction.get(userRef);
+    if (!userSnapshot.exists()) throw new Error(`User profile ${userId} does not exist.`);
+
+    const now = serverTimestamp();
+    const commonReview = { status: nextStatus, reviewedBy: state.auth.currentUser.uid, reviewedAt: now };
+    if (nextStatus === 'rejected') {
+      transaction.update(requestRef, commonReview);
+      transaction.set(auditRef, {
+        action: 'request_rejected', collection: state.collection, recordId: id,
+        userId, adminId: state.auth.currentUser.uid, createdAt: now,
+      });
+      return;
+    }
+
+    const amount = Number(requestData.amount ?? requestData.iamount);
+    if (!Number.isFinite(amount) || amount <= 0) throw new Error('The request amount must be a positive number.');
+    const userData = userSnapshot.data();
+    const balanceBefore = Number(userData.balance ?? 0);
+    const signedAmount = state.collection === 'withdrawals' ? -amount : amount;
+    const balanceAfter = balanceBefore + signedAmount;
+    if (balanceAfter < 0) throw new Error('Withdrawal rejected: the user balance is insufficient.');
+
+    transaction.update(userRef, { balance: balanceAfter, updatedAt: now });
+    transaction.update(requestRef, commonReview);
+    transaction.set(transactionRef, {
+      userId, type: state.collection === 'deposits' ? 'deposit' : 'withdrawal',
+      amount: signedAmount, balanceBefore, balanceAfter, sourceCollection: state.collection,
+      sourceId: id, status: 'posted', createdBy: state.auth.currentUser.uid, createdAt: now,
+    });
+    transaction.set(auditRef, {
+      action: 'request_approved', collection: state.collection, recordId: id,
+      userId, amount: signedAmount, balanceBefore, balanceAfter,
+      adminId: state.auth.currentUser.uid, createdAt: now,
+    });
+  });
 }
 
 async function loadConfig() {

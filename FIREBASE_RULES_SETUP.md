@@ -31,6 +31,7 @@ The repository contains the same configuration in `firebase.json`, `firestore.ru
 - `botInvestments/{botInvestmentId}` — pending bot requests; only admins can change or delete them.
 - `copySubscriptions/{subscriptionId}` — pending copy-trading requests; only admins can change or delete them.
 - `supportTickets/{ticketId}` — user tickets; users can update their own message, while admins manage status and resolution.
+- `wallets/{walletId}` — public wallet metadata connected by the account owner; users can manage only their own records and admins can review them.
 - `auditLogs/{logId}` — admin-only audit records.
 
 User-created request documents must include:
@@ -44,6 +45,22 @@ User-created request documents must include:
 ```
 
 The rules require `createdAt` to equal `request.time`, which prevents clients from backdating requests. Financial fields such as balances, approvals, returns, and completed statuses are intentionally admin/server-only.
+
+Wallet records contain metadata only, for example:
+
+```js
+{
+  userId: currentUser.uid,
+  label: 'MetaMask',
+  providerType: 'EVM / EIP-1193',
+  address: '0x... or a Solana public key',
+  chainId: '0x1', // EVM records only
+  status: 'connected',
+  createdAt: serverTimestamp()
+}
+```
+
+The wallet page supports injected EVM providers (MetaMask, Trust Wallet, Coinbase Wallet, Binance Web3 Wallet, and Exodus where their provider is available) and Phantom on Solana. WalletConnect QR and Bitcoin-specific providers are listed but remain disabled until their provider SDKs are configured. Never request or store seed phrases or private keys. A connected wallet is only a saved public address; it does not authorize withdrawals, change balances, or bypass admin approval.
 
 ## Admin claim
 
