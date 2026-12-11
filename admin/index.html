@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VantageOptions Admin</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <main id="login-screen" class="auth-shell">
+    <section class="auth-card">
+      <span class="eyebrow">Restricted access</span>
+      <h1>VantageOptions Admin</h1>
+      <p>Sign in with a Firebase account that has the <code>admin: true</code> custom claim.</p>
+      <div id="auth-status" class="status error" hidden role="alert"></div>
+      <form id="login-form">
+        <label for="email">Admin email</label>
+        <input id="email" name="email" type="email" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button primary" type="submit">Sign in</button>
+      </form>
+      <p class="muted small">This admin app does not create or store admin credentials.</p>
+    </section>
+  </main>
+
+  <div id="admin-app" hidden>
+    <header class="topbar">
+      <div><span class="eyebrow">Operations console</span><h1>VantageOptions Admin</h1></div>
+      <div class="topbar-actions"><span id="admin-email" class="muted"></span><button id="sign-out" class="button secondary">Sign out</button></div>
+    </header>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <h2>Collections</h2>
+        <nav id="collection-nav" aria-label="Firestore collections"></nav>
+      </aside>
+      <section class="content">
+        <div class="section-heading"><div><span class="eyebrow">Firebase data</span><h2 id="collection-title">Users</h2><p id="collection-description" class="muted"></p></div><button id="new-record" class="button primary">New record</button></div>
+        <div id="app-status" class="status" hidden role="status"></div>
+        <div class="table-wrap"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="record-dialog">
+    <form method="dialog" class="dialog-card" id="record-form">
+      <div class="dialog-heading"><div><span class="eyebrow">Firestore record</span><h2 id="dialog-title">New record</h2></div><button value="cancel" class="icon-button" aria-label="Close">×</button></div>
+      <input type="hidden" id="record-id">
+      <label for="record-json">Document JSON</label>
+      <textarea id="record-json" rows="18" spellcheck="false" required></textarea>
+      <p class="muted small">Use <code>{"__serverTimestamp": true}</code> for server timestamps. Financial balances and approvals should be edited only by authorized admins.</p>
+      <div class="dialog-actions"><button value="cancel" class="button secondary">Cancel</button><button id="save-record" class="button primary" value="default">Save record</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="/admin/admin.js"></script>
+</body>
+</html>
