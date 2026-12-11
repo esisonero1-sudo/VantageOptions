@@ -1,0 +1,25 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name square-sparkles
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMSAxNUg3IiAvPiAgPHBhdGggZD0iTTE1LjQxIDIuNDlhLjYuNiAwIDAgMSAxLjE4IDBsLjYzIDMuMzM0YTEuMiAxLjIgMCAwIDAgLjk1Ni45NTVsMy4zMzQuNjMxYS42LjYgMCAwIDEgMCAxLjE4bC0zLjMzNC42M2ExLjIgMS4yIDAgMCAwLS45NTUuOTU2bC0uNjMxIDMuMzM0YS42LjYgMCAwIDEtMS4xOCAwbC0uNjMtMy4zMzRhMS4yIDEuMiAwIDAgMC0uOTU2LS45NTVMMTAuNDkgOC41OWEuNi42IDAgMCAxIDAtMS4xOGwzLjMzNC0uNjNhMS4yIDEuMiAwIDAgMCAuOTU1LS45NTZ6IiAvPiAgPHBhdGggZD0iTTIxIDEzdjZhMiAyIDAgMCAxLTIgMkg1YTIgMiAwIDAgMS0yLTJWNWEyIDIgMCAwIDEgMi0yaDYiIC8+ICA8cGF0aCBkPSJNOSAxM3Y0IiAvPjwvc3ZnPg==) - https://lucide.dev/icons/square-sparkles
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const SquareSparkles: IconNode = [
+  ['path', { d: 'M11 15H7' }],
+  [
+    'path',
+    {
+      d: 'M15.41 2.49a.6.6 0 0 1 1.18 0l.63 3.334a1.2 1.2 0 0 0 .956.955l3.334.631a.6.6 0 0 1 0 1.18l-3.334.63a1.2 1.2 0 0 0-.955.956l-.631 3.334a.6.6 0 0 1-1.18 0l-.63-3.334a1.2 1.2 0 0 0-.956-.955L10.49 8.59a.6.6 0 0 1 0-1.18l3.334-.63a1.2 1.2 0 0 0 .955-.956z',
+    },
+  ],
+  ['path', { d: 'M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6' }],
+  ['path', { d: 'M9 13v4' }],
+];
+
+export default SquareSparkles;

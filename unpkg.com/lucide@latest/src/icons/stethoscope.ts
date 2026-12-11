@@ -1,0 +1,21 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name stethoscope
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMSAydjIiIC8+ICA8cGF0aCBkPSJNNSAydjIiIC8+ICA8cGF0aCBkPSJNNSAzSDRhMiAyIDAgMCAwLTIgMnY0YTYgNiAwIDAgMCAxMiAwVjVhMiAyIDAgMCAwLTItMmgtMSIgLz4gIDxwYXRoIGQ9Ik04IDE1YTYgNiAwIDAgMCAxMiAwdi0zIiAvPiAgPGNpcmNsZSBjeD0iMjAiIGN5PSIxMCIgcj0iMiIgLz48L3N2Zz4=) - https://lucide.dev/icons/stethoscope
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const Stethoscope: IconNode = [
+  ['path', { d: 'M11 2v2' }],
+  ['path', { d: 'M5 2v2' }],
+  ['path', { d: 'M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1' }],
+  ['path', { d: 'M8 15a6 6 0 0 0 12 0v-3' }],
+  ['circle', { cx: '20', cy: '10', r: '2' }],
+];
+
+export default Stethoscope;

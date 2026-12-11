@@ -1,0 +1,25 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name hand-fist
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMi4wMzUgMTcuMDEyYTMgMyAwIDAgMC0zLTNsLS4zMTEtLjAwMmEuNzIuNzIgMCAwIDEtLjUwNS0xLjIyOWwxLjE5NS0xLjE5NUEyIDIgMCAwIDEgMTAuODI4IDExSDEyYTIgMiAwIDAgMCAwLTRIOS4yNDNhMyAzIDAgMCAwLTIuMTIyLjg3OWwtMi43MDcgMi43MDdBNC44MyA0LjgzIDAgMCAwIDMgMTRhOCA4IDAgMCAwIDggOGgyYTggOCAwIDAgMCA4LThWN2EyIDIgMCAxIDAtNCAwdjJhMiAyIDAgMSAwIDQgMCIgLz4gIDxwYXRoIGQ9Ik0xMy44ODggOS42NjJBMiAyIDAgMCAwIDE3IDhWNWEyIDIgMCAxIDAtNCAwIiAvPiAgPHBhdGggZD0iTTkgNWEyIDIgMCAxIDAtNCAwdjUiIC8+ICA8cGF0aCBkPSJNOSA3VjRhMiAyIDAgMSAxIDQgMHYzLjI2OCIgLz48L3N2Zz4=) - https://lucide.dev/icons/hand-fist
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const HandFist: IconNode = [
+  [
+    'path',
+    {
+      d: 'M12.035 17.012a3 3 0 0 0-3-3l-.311-.002a.72.72 0 0 1-.505-1.229l1.195-1.195A2 2 0 0 1 10.828 11H12a2 2 0 0 0 0-4H9.243a3 3 0 0 0-2.122.879l-2.707 2.707A4.83 4.83 0 0 0 3 14a8 8 0 0 0 8 8h2a8 8 0 0 0 8-8V7a2 2 0 1 0-4 0v2a2 2 0 1 0 4 0',
+    },
+  ],
+  ['path', { d: 'M13.888 9.662A2 2 0 0 0 17 8V5a2 2 0 1 0-4 0' }],
+  ['path', { d: 'M9 5a2 2 0 1 0-4 0v5' }],
+  ['path', { d: 'M9 7V4a2 2 0 1 1 4 0v3.268' }],
+];
+
+export default HandFist;

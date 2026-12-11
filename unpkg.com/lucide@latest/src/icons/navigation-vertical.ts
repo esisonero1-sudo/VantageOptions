@@ -1,0 +1,22 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name navigation-vertical
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik01LjQzIDIwLjlhMSAxIDAgMCAxLTEuMzYtMS4yOGw3LTE3YTEgMSAwIDAgMSAxLjg1IDBsNyAxN2ExIDEgMCAwIDEtMS4zNSAxLjI4bC01LjI4LTIuNWEzIDMgMCAwIDAtMi41OCAweiIgLz48L3N2Zz4=) - https://lucide.dev/icons/navigation-vertical
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const NavigationVertical: IconNode = [
+  [
+    'path',
+    {
+      d: 'M5.43 20.9a1 1 0 0 1-1.36-1.28l7-17a1 1 0 0 1 1.85 0l7 17a1 1 0 0 1-1.35 1.28l-5.28-2.5a3 3 0 0 0-2.58 0z',
+    },
+  ],
+];
+
+export default NavigationVertical;

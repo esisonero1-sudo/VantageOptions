@@ -1,0 +1,18 @@
+.dialog-fz_Oq8Ei {
+    max-width: 380px;
+    min-width: 280px;
+    position: fixed;
+    width: 100%
+}
+
+.dialog-fz_Oq8Ei [data-dragg-area=true] {
+    cursor: grab
+}
+
+html[data-theme=dark] .dialog-fz_Oq8Ei.mobile-fz_Oq8Ei {
+    background-color: var(--color-background-dialog-fullscreen)
+}
+
+html[data-theme=dark] .dialog-fz_Oq8Ei.mobile-fz_Oq8Ei:not(.fullscreen-fz_Oq8Ei) {
+    box-shadow: 0 4px 16px 0 var(--color-other-shadow-primary-neutral-light), 0 0 2px 0 var(--color-other-shadow-primary-neutral-light)
+}

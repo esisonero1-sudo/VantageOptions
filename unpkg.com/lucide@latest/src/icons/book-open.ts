@@ -1,0 +1,23 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name book-open
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMiA1djE2IiAvPiAgPHBhdGggZD0iTTIwLjAwMSAxOUEyIDIgMCAwIDAgMjIgMTdWNWEyIDIgMCAwIDAtMS45OTktMkwxNiAzLjAwMkE1IDUgMCAwIDAgMTIgNWE1IDUgMCAwIDAtNC0ySDRhMiAyIDAgMCAwLTIgMnYxMmEyIDIgMCAwIDAgMS45OTkgMkg4YTUgNSAwIDAgMSA0IDIgNSA1IDAgMCAxIDQtMnoiIC8+PC9zdmc+) - https://lucide.dev/icons/book-open
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const BookOpen: IconNode = [
+  ['path', { d: 'M12 5v16' }],
+  [
+    'path',
+    {
+      d: 'M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z',
+    },
+  ],
+];
+
+export default BookOpen;

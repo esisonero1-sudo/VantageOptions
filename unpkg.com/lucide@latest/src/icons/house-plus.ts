@@ -1,0 +1,25 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name house-plus
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMi4zNSAyMUg1YTIgMiAwIDAgMS0yLTJ2LTlhMiAyIDAgMCAxIC43MS0xLjUzbDctNmEyIDIgMCAwIDEgMi41OCAwbDcgNkEyIDIgMCAwIDEgMjEgMTB2Mi4zNSIgLz4gIDxwYXRoIGQ9Ik0xNC44IDEyLjRhMSAxIDAgMCAwLS44LS40aC00YTEgMSAwIDAgMC0xIDF2OCIgLz4gIDxwYXRoIGQ9Ik0xNSAxOGg2IiAvPiAgPHBhdGggZD0iTTE4IDE1djYiIC8+PC9zdmc+) - https://lucide.dev/icons/house-plus
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const HousePlus: IconNode = [
+  [
+    'path',
+    {
+      d: 'M12.35 21H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v2.35',
+    },
+  ],
+  ['path', { d: 'M14.8 12.4a1 1 0 0 0-.8-.4h-4a1 1 0 0 0-1 1v8' }],
+  ['path', { d: 'M15 18h6' }],
+  ['path', { d: 'M18 15v6' }],
+];
+
+export default HousePlus;

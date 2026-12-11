@@ -1,0 +1,6 @@
+.favoritesIconButtonToggled-YFXVJNEQ.primary-YFXVJNEQ,
+.favoritesIconButtonToggled-YFXVJNEQ.secondary-YFXVJNEQ,
+.favoritesIconButtonToggled-YFXVJNEQ.tertiary-YFXVJNEQ {
+    --ui-lib-iconButton-icon-color-default: var(--color-container-fill-primary-neutral-extra-bold);
+    --ui-lib-iconButton-icon-color-hover: var(--color-container-fill-primary-neutral-extra-bold)
+}

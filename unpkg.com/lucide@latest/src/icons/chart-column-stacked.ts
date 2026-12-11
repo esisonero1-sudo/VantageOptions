@@ -1,0 +1,21 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name chart-column-stacked
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMSAxM0g3IiAvPiAgPHBhdGggZD0iTTE5IDloLTQiIC8+ICA8cGF0aCBkPSJNMyAzdjE2YTIgMiAwIDAgMCAyIDJoMTYiIC8+ICA8cmVjdCB4PSIxNSIgeT0iNSIgd2lkdGg9IjQiIGhlaWdodD0iMTIiIHJ4PSIxIiAvPiAgPHJlY3QgeD0iNyIgeT0iOCIgd2lkdGg9IjQiIGhlaWdodD0iOSIgcng9IjEiIC8+PC9zdmc+) - https://lucide.dev/icons/chart-column-stacked
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const ChartColumnStacked: IconNode = [
+  ['path', { d: 'M11 13H7' }],
+  ['path', { d: 'M19 9h-4' }],
+  ['path', { d: 'M3 3v16a2 2 0 0 0 2 2h16' }],
+  ['rect', { x: '15', y: '5', width: '4', height: '12', rx: '1' }],
+  ['rect', { x: '7', y: '8', width: '4', height: '9', rx: '1' }],
+];
+
+export default ChartColumnStacked;

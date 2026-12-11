@@ -1,0 +1,23 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name chart-candlestick
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik05IDV2NCIgLz4gIDxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjYiIHg9IjciIHk9IjkiIHJ4PSIxIiAvPiAgPHBhdGggZD0iTTkgMTV2MiIgLz4gIDxwYXRoIGQ9Ik0xNyAzdjIiIC8+ICA8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI4IiB4PSIxNSIgeT0iNSIgcng9IjEiIC8+ICA8cGF0aCBkPSJNMTcgMTN2MyIgLz4gIDxwYXRoIGQ9Ik0zIDN2MTZhMiAyIDAgMCAwIDIgMmgxNiIgLz48L3N2Zz4=) - https://lucide.dev/icons/chart-candlestick
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const ChartCandlestick: IconNode = [
+  ['path', { d: 'M9 5v4' }],
+  ['rect', { width: '4', height: '6', x: '7', y: '9', rx: '1' }],
+  ['path', { d: 'M9 15v2' }],
+  ['path', { d: 'M17 3v2' }],
+  ['rect', { width: '4', height: '8', x: '15', y: '5', rx: '1' }],
+  ['path', { d: 'M17 13v3' }],
+  ['path', { d: 'M3 3v16a2 2 0 0 0 2 2h16' }],
+];
+
+export default ChartCandlestick;

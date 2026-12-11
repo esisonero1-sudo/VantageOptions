@@ -1,0 +1,23 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name chart-quadrant
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMyAzdjE4IiAvPiAgPHBhdGggZD0iTTMgMTJoMTgiIC8+ICA8cGF0aCBkPSJNMyAzdjE2YTIgMiAwIDAgMCAyIDJoMTYiIC8+ICA8Y2lyY2xlIGN4PSIxNy41IiBjeT0iNS41IiByPSIuNSIgZmlsbD0iY3VycmVudENvbG9yIiAvPiAgPGNpcmNsZSBjeD0iMTkuNSIgY3k9IjE2LjUiIHI9Ii41IiBmaWxsPSJjdXJyZW50Q29sb3IiIC8+ICA8Y2lyY2xlIGN4PSI3LjUiIGN5PSIxNi41IiByPSIuNSIgZmlsbD0iY3VycmVudENvbG9yIiAvPiAgPGNpcmNsZSBjeD0iNy41IiBjeT0iNy41IiByPSIuNSIgZmlsbD0iY3VycmVudENvbG9yIiAvPjwvc3ZnPg==) - https://lucide.dev/icons/chart-quadrant
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const ChartQuadrant: IconNode = [
+  ['path', { d: 'M13 3v18' }],
+  ['path', { d: 'M3 12h18' }],
+  ['path', { d: 'M3 3v16a2 2 0 0 0 2 2h16' }],
+  ['circle', { cx: '17.5', cy: '5.5', r: '.5', fill: 'currentColor' }],
+  ['circle', { cx: '19.5', cy: '16.5', r: '.5', fill: 'currentColor' }],
+  ['circle', { cx: '7.5', cy: '16.5', r: '.5', fill: 'currentColor' }],
+  ['circle', { cx: '7.5', cy: '7.5', r: '.5', fill: 'currentColor' }],
+];
+
+export default ChartQuadrant;

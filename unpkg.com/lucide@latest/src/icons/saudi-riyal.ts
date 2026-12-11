@@ -1,0 +1,20 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name saudi-riyal
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMCAyLjk3N3YxMy4xOWEyIDIgMCAwIDEtMS4yMyAxLjg0Nkw0IDE5Ljk5OSIgLz4gIDxwYXRoIGQ9Ik0xNCA0djkuNTIzYTEgMSAwIDAgMCAxLjM3MS45MjhMMTkgMTMiIC8+ICA8cGF0aCBkPSJtMTkgMTgtNSAyIiAvPiAgPHBhdGggZD0iTTE5IDggNCAxNCIgLz48L3N2Zz4=) - https://lucide.dev/icons/saudi-riyal
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const SaudiRiyal: IconNode = [
+  ['path', { d: 'M10 2.977v13.19a2 2 0 0 1-1.23 1.846L4 19.999' }],
+  ['path', { d: 'M14 4v9.523a1 1 0 0 0 1.371.928L19 13' }],
+  ['path', { d: 'm19 18-5 2' }],
+  ['path', { d: 'M19 8 4 14' }],
+];
+
+export default SaudiRiyal;

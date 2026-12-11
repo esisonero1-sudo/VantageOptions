@@ -1,0 +1,22 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name cloud-sun
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMiAydjIiIC8+ICA8cGF0aCBkPSJtNC45MyA0LjkzIDEuNDEgMS40MSIgLz4gIDxwYXRoIGQ9Ik0yMCAxMmgyIiAvPiAgPHBhdGggZD0ibTE5LjA3IDQuOTMtMS40MSAxLjQxIiAvPiAgPHBhdGggZD0iTTE1Ljk0NyAxMi42NWE0IDQgMCAwIDAtNS45MjUtNC4xMjgiIC8+ICA8cGF0aCBkPSJNMTMgMjJIN2E1IDUgMCAxIDEgNC45LTZIMTNhMyAzIDAgMCAxIDAgNiIgLz48L3N2Zz4=) - https://lucide.dev/icons/cloud-sun
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const CloudSun: IconNode = [
+  ['path', { d: 'M12 2v2' }],
+  ['path', { d: 'm4.93 4.93 1.41 1.41' }],
+  ['path', { d: 'M20 12h2' }],
+  ['path', { d: 'm19.07 4.93-1.41 1.41' }],
+  ['path', { d: 'M15.947 12.65a4 4 0 0 0-5.925-4.128' }],
+  ['path', { d: 'M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6' }],
+];
+
+export default CloudSun;

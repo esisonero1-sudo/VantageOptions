@@ -1,0 +1,25 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name layer-arrow-down
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMiAxMHYxMCIgLz4gIDxwYXRoIGQ9Ik0yMiAxMGExIDEgMCAwIDEtLjU5LjkybC01LjA3NyAyLjMwOCIgLz4gIDxwYXRoIGQ9Ik0yMi4wMTcgMTAuMDA1YTEgMSAwIDAgMC0uNTk3LS45MTZsLTguNTktMy45MWEyIDIgMCAwIDAtMS42Ni4wMDFMMi42IDkuMDhhMSAxIDAgMCAwLS4wMiAxLjgzMWw1LjA5MyAyLjMxNiIgLz4gIDxwYXRoIGQ9Im05IDE3IDMgMyAzLTMiIC8+PC9zdmc+) - https://lucide.dev/icons/layer-arrow-down
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const LayerArrowDown: IconNode = [
+  ['path', { d: 'M12 10v10' }],
+  ['path', { d: 'M22 10a1 1 0 0 1-.59.92l-5.077 2.308' }],
+  [
+    'path',
+    {
+      d: 'M22.017 10.005a1 1 0 0 0-.597-.916l-8.59-3.91a2 2 0 0 0-1.66.001L2.6 9.08a1 1 0 0 0-.02 1.831l5.093 2.316',
+    },
+  ],
+  ['path', { d: 'm9 17 3 3 3-3' }],
+];
+
+export default LayerArrowDown;

@@ -1,0 +1,25 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name laser
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Im0xMyA4IC45NS0uOTUiIC8+ICA8cGF0aCBkPSJNMTMuOTUgMTYuOTUgMTMgMTYiIC8+ICA8cGF0aCBkPSJNMjIgMTJoLTkiIC8+ICA8cGF0aCBkPSJNNCAxMkgyIiAvPiAgPHBhdGggZD0iTTQuMDUgMTYuOTUgNSAxNiIgLz4gIDxwYXRoIGQ9Im01IDgtLjk1LS45NSIgLz4gIDxwYXRoIGQ9Ik05IDEyaC4wMSIgLz4gIDxwYXRoIGQ9Ik05IDE5di0yIiAvPiAgPHBhdGggZD0iTTkgN1Y1IiAvPjwvc3ZnPg==) - https://lucide.dev/icons/laser
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const Laser: IconNode = [
+  ['path', { d: 'm13 8 .95-.95' }],
+  ['path', { d: 'M13.95 16.95 13 16' }],
+  ['path', { d: 'M22 12h-9' }],
+  ['path', { d: 'M4 12H2' }],
+  ['path', { d: 'M4.05 16.95 5 16' }],
+  ['path', { d: 'm5 8-.95-.95' }],
+  ['path', { d: 'M9 12h.01' }],
+  ['path', { d: 'M9 19v-2' }],
+  ['path', { d: 'M9 7V5' }],
+];
+
+export default Laser;

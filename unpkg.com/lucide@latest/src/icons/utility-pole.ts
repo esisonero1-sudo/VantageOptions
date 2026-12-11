@@ -1,0 +1,23 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name utility-pole
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMiAydjIwIiAvPiAgPHBhdGggZD0iTTIgNWgyMCIgLz4gIDxwYXRoIGQ9Ik0zIDN2MiIgLz4gIDxwYXRoIGQ9Ik03IDN2MiIgLz4gIDxwYXRoIGQ9Ik0xNyAzdjIiIC8+ICA8cGF0aCBkPSJNMjEgM3YyIiAvPiAgPHBhdGggZD0ibTE5IDUtNyA3LTctNyIgLz48L3N2Zz4=) - https://lucide.dev/icons/utility-pole
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const UtilityPole: IconNode = [
+  ['path', { d: 'M12 2v20' }],
+  ['path', { d: 'M2 5h20' }],
+  ['path', { d: 'M3 3v2' }],
+  ['path', { d: 'M7 3v2' }],
+  ['path', { d: 'M17 3v2' }],
+  ['path', { d: 'M21 3v2' }],
+  ['path', { d: 'm19 5-7 7-7-7' }],
+];
+
+export default UtilityPole;

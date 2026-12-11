@@ -1,0 +1,26 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name gamepad-2
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxsaW5lIHgxPSI2IiB4Mj0iMTAiIHkxPSIxMSIgeTI9IjExIiAvPiAgPGxpbmUgeDE9IjgiIHgyPSI4IiB5MT0iOSIgeTI9IjEzIiAvPiAgPGxpbmUgeDE9IjE1IiB4Mj0iMTUuMDEiIHkxPSIxMiIgeTI9IjEyIiAvPiAgPGxpbmUgeDE9IjE4IiB4Mj0iMTguMDEiIHkxPSIxMCIgeTI9IjEwIiAvPiAgPHBhdGggZD0iTTE3LjMyIDVINi42OGE0IDQgMCAwIDAtMy45NzggMy41OWwtLjAxNy4xNTJDMi42MDQgOS40MTYgMiAxNC40NTYgMiAxNmEzIDMgMCAwIDAgMyAzYzEgMCAxLjUtLjUgMi0xbDEuNDE0LTEuNDE0QTIgMiAwIDAgMSA5LjgyOCAxNmg0LjM0NGEyIDIgMCAwIDEgMS40MTQuNTg2TDE3IDE4Yy41LjUgMSAxIDIgMWEzIDMgMCAwIDAgMy0zYzAtMS41NDUtLjYwNC02LjU4NC0uNjg1LTcuMjU4cS0uMDEtLjA3NS0uMDE3LS4xNTFBNCA0IDAgMCAwIDE3LjMyIDUiIC8+PC9zdmc+) - https://lucide.dev/icons/gamepad-2
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const Gamepad2: IconNode = [
+  ['line', { x1: '6', x2: '10', y1: '11', y2: '11' }],
+  ['line', { x1: '8', x2: '8', y1: '9', y2: '13' }],
+  ['line', { x1: '15', x2: '15.01', y1: '12', y2: '12' }],
+  ['line', { x1: '18', x2: '18.01', y1: '10', y2: '10' }],
+  [
+    'path',
+    {
+      d: 'M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5',
+    },
+  ],
+];
+
+export default Gamepad2;

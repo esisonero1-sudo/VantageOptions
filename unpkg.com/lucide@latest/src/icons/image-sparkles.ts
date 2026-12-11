@@ -1,0 +1,23 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name image-sparkles
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMyAzaDIiIC8+ICA8cGF0aCBkPSJNMTQgMnYyIiAvPiAgPHBhdGggZD0iTTE4IDZoNCIgLz4gIDxwYXRoIGQ9Ik0yMCA0djQiIC8+ICA8cGF0aCBkPSJNMjEgMTEuODczVjE5YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0yVjVhMiAyIDAgMCAxIDItMmg0IiAvPiAgPHBhdGggZD0ibTYgMjEgOS4wODYtOS4wODZhMiAyIDAgMCAxIDIuODI4IDBMMjEgMTUiIC8+ICA8Y2lyY2xlIGN4PSI5IiBjeT0iOSIgcj0iMiIgLz48L3N2Zz4=) - https://lucide.dev/icons/image-sparkles
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const ImageSparkles: IconNode = [
+  ['path', { d: 'M13 3h2' }],
+  ['path', { d: 'M14 2v2' }],
+  ['path', { d: 'M18 6h4' }],
+  ['path', { d: 'M20 4v4' }],
+  ['path', { d: 'M21 11.873V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4' }],
+  ['path', { d: 'm6 21 9.086-9.086a2 2 0 0 1 2.828 0L21 15' }],
+  ['circle', { cx: '9', cy: '9', r: '2' }],
+];
+
+export default ImageSparkles;

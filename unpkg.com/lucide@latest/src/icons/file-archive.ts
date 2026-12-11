@@ -1,0 +1,27 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name file-archive
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMy42NTkgMjJIMThhMiAyIDAgMCAwIDItMlY4YTIuNCAyLjQgMCAwIDAtLjcwNi0xLjcwNmwtMy41ODgtMy41ODhBMi40IDIuNCAwIDAgMCAxNCAySDZhMiAyIDAgMCAwLTIgMnYxMS41IiAvPiAgPHBhdGggZD0iTTE0IDJ2NWExIDEgMCAwIDAgMSAxaDUiIC8+ICA8cGF0aCBkPSJNOCAxMnYtMSIgLz4gIDxwYXRoIGQ9Ik04IDE4di0yIiAvPiAgPHBhdGggZD0iTTggN1Y2IiAvPiAgPGNpcmNsZSBjeD0iOCIgY3k9IjIwIiByPSIyIiAvPjwvc3ZnPg==) - https://lucide.dev/icons/file-archive
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const FileArchive: IconNode = [
+  [
+    'path',
+    {
+      d: 'M13.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v11.5',
+    },
+  ],
+  ['path', { d: 'M14 2v5a1 1 0 0 0 1 1h5' }],
+  ['path', { d: 'M8 12v-1' }],
+  ['path', { d: 'M8 18v-2' }],
+  ['path', { d: 'M8 7V6' }],
+  ['circle', { cx: '8', cy: '20', r: '2' }],
+];
+
+export default FileArchive;

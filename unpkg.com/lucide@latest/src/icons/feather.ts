@@ -1,0 +1,24 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name feather
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xNC4wODYgMTguNDEyQTIgMiAwIDAgMSAxMi42NyAxOUg1di03LjY3MmEyIDIgMCAwIDEgLjU4Ni0xLjQxNEwxMS43NSAzLjc1YTYgNiAwIDEgMSA4LjQ5IDguNDl6IiAvPiAgPHBhdGggZD0iTTE2IDggMiAyMiIgLz4gIDxwYXRoIGQ9Ik0xNy40ODggMTVIOSIgLz48L3N2Zz4=) - https://lucide.dev/icons/feather
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const Feather: IconNode = [
+  [
+    'path',
+    {
+      d: 'M14.086 18.412A2 2 0 0 1 12.67 19H5v-7.672a2 2 0 0 1 .586-1.414L11.75 3.75a6 6 0 1 1 8.49 8.49z',
+    },
+  ],
+  ['path', { d: 'M16 8 2 22' }],
+  ['path', { d: 'M17.488 15H9' }],
+];
+
+export default Feather;

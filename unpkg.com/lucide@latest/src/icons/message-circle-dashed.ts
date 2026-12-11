@@ -1,0 +1,24 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name message-circle-dashed
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMC4xIDIuMTgyYTEwIDEwIDAgMCAxIDMuOCAwIiAvPiAgPHBhdGggZD0iTTEzLjkgMjEuODE4YTEwIDEwIDAgMCAxLTMuOCAwIiAvPiAgPHBhdGggZD0iTTE3LjYwOSAzLjcyYTEwIDEwIDAgMCAxIDIuNjkgMi43IiAvPiAgPHBhdGggZD0iTTIuMTgyIDEzLjlhMTAgMTAgMCAwIDEgMC0zLjgiIC8+ICA8cGF0aCBkPSJNMjAuMjggMTcuNjFhMTAgMTAgMCAwIDEtMi43IDIuNjkiIC8+ICA8cGF0aCBkPSJNMjEuODE4IDEwLjFhMTAgMTAgMCAwIDEgMCAzLjgiIC8+ICA8cGF0aCBkPSJNMy43MjEgNi4zOTFhMTAgMTAgMCAwIDEgMi43LTIuNjkiIC8+ICA8cGF0aCBkPSJtNi4xNjMgMjEuMTE3LTIuOTA2Ljg1YTEgMSAwIDAgMS0xLjIzNi0xLjE2OWwuOTY1LTIuOTgiIC8+PC9zdmc+) - https://lucide.dev/icons/message-circle-dashed
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const MessageCircleDashed: IconNode = [
+  ['path', { d: 'M10.1 2.182a10 10 0 0 1 3.8 0' }],
+  ['path', { d: 'M13.9 21.818a10 10 0 0 1-3.8 0' }],
+  ['path', { d: 'M17.609 3.72a10 10 0 0 1 2.69 2.7' }],
+  ['path', { d: 'M2.182 13.9a10 10 0 0 1 0-3.8' }],
+  ['path', { d: 'M20.28 17.61a10 10 0 0 1-2.7 2.69' }],
+  ['path', { d: 'M21.818 10.1a10 10 0 0 1 0 3.8' }],
+  ['path', { d: 'M3.721 6.391a10 10 0 0 1 2.7-2.69' }],
+  ['path', { d: 'm6.163 21.117-2.906.85a1 1 0 0 1-1.236-1.169l.965-2.98' }],
+];
+
+export default MessageCircleDashed;

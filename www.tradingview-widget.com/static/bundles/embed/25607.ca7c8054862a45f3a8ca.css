@@ -1,0 +1,19 @@
+.action-CbvKGEBF {
+    align-items: center;
+    display: flex;
+    position: relative
+}
+
+.showOnHover-CbvKGEBF {
+    --menu-item-is-hovered-or-focused: calc(min(1, var(--ui-lib-private-listItem-is-hovered, 0) + var(--ui-lib-private-listItem-is-focused-visible, 0)))
+}
+
+@media not (any-pointer:coarse) {
+    .showOnHover-CbvKGEBF {
+        opacity: calc(min(1, var(--menu-item-is-hovered-or-focused, 0) + var(--menu-item-action-forceVisible, 0)))
+    }
+}
+
+.showOnHover-CbvKGEBF:has(:focus-visible) {
+    --menu-item-action-forceVisible: 1
+}

@@ -1,0 +1,25 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name person-cycling
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMiAxNy41di0yLjY3MmEyIDIgMCAwIDAtLjU4Ni0xLjQxNGwtMi4wMDYtMi4wMDZhLjUuNSAwIDAgMSAuMDUzLS43NTRsMy4xMTYtMi4zMzdhLjUuNSAwIDAgMSAuNzE2LjEyM2wxLjExMyAxLjY3YTIgMiAwIDAgMCAxLjY2NC44OUgxNyIgLz4gIDxjaXJjbGUgY3g9IjE2IiBjeT0iNSIgcj0iMSIgZmlsbD0iY3VycmVudENvbG9yIiAvPiAgPGNpcmNsZSBjeD0iMTguNSIgY3k9IjE3LjUiIHI9IjMuNSIgLz4gIDxjaXJjbGUgY3g9IjUuNSIgY3k9IjE3LjUiIHI9IjMuNSIgLz48L3N2Zz4=) - https://lucide.dev/icons/person-cycling
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const PersonCycling: IconNode = [
+  [
+    'path',
+    {
+      d: 'M12 17.5v-2.672a2 2 0 0 0-.586-1.414l-2.006-2.006a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17',
+    },
+  ],
+  ['circle', { cx: '16', cy: '5', r: '1', fill: 'currentColor' }],
+  ['circle', { cx: '18.5', cy: '17.5', r: '3.5' }],
+  ['circle', { cx: '5.5', cy: '17.5', r: '3.5' }],
+];
+
+export default PersonCycling;

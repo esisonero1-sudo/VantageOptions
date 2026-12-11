@@ -1,0 +1,27 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name book-dashed
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMiAxN2gxLjUiIC8+ICA8cGF0aCBkPSJNMTIgMjJoMS41IiAvPiAgPHBhdGggZD0iTTEyIDJoMS41IiAvPiAgPHBhdGggZD0iTTE3LjUgMjJIMTlhMSAxIDAgMCAwIDEtMSIgLz4gIDxwYXRoIGQ9Ik0xNy41IDJIMTlhMSAxIDAgMCAxIDEgMXYxLjUiIC8+ICA8cGF0aCBkPSJNMjAgMTR2M2gtMi41IiAvPiAgPHBhdGggZD0iTTIwIDguNVYxMCIgLz4gIDxwYXRoIGQ9Ik00IDEwVjguNSIgLz4gIDxwYXRoIGQ9Ik00IDE5LjVWMTQiIC8+ICA8cGF0aCBkPSJNNCA0LjVBMi41IDIuNSAwIDAgMSA2LjUgMkg4IiAvPiAgPHBhdGggZD0iTTggMjJINi41YTEgMSAwIDAgMSAwLTVIOCIgLz48L3N2Zz4=) - https://lucide.dev/icons/book-dashed
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const BookDashed: IconNode = [
+  ['path', { d: 'M12 17h1.5' }],
+  ['path', { d: 'M12 22h1.5' }],
+  ['path', { d: 'M12 2h1.5' }],
+  ['path', { d: 'M17.5 22H19a1 1 0 0 0 1-1' }],
+  ['path', { d: 'M17.5 2H19a1 1 0 0 1 1 1v1.5' }],
+  ['path', { d: 'M20 14v3h-2.5' }],
+  ['path', { d: 'M20 8.5V10' }],
+  ['path', { d: 'M4 10V8.5' }],
+  ['path', { d: 'M4 19.5V14' }],
+  ['path', { d: 'M4 4.5A2.5 2.5 0 0 1 6.5 2H8' }],
+  ['path', { d: 'M8 22H6.5a1 1 0 0 1 0-5H8' }],
+];
+
+export default BookDashed;

@@ -1,0 +1,23 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name train-front-tunnel
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0yIDIyVjEyYTEwIDEwIDAgMSAxIDIwIDB2MTAiIC8+ICA8cGF0aCBkPSJNMTUgNi44djEuNGEzIDIuOCAwIDEgMS02IDBWNi44IiAvPiAgPHBhdGggZD0iTTEwIDE1aC4wMSIgLz4gIDxwYXRoIGQ9Ik0xNCAxNWguMDEiIC8+ICA8cGF0aCBkPSJNMTAgMTlhNCA0IDAgMCAxLTQtNHYtM2E2IDYgMCAxIDEgMTIgMHYzYTQgNCAwIDAgMS00IDRaIiAvPiAgPHBhdGggZD0ibTkgMTktMiAzIiAvPiAgPHBhdGggZD0ibTE1IDE5IDIgMyIgLz48L3N2Zz4=) - https://lucide.dev/icons/train-front-tunnel
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const TrainFrontTunnel: IconNode = [
+  ['path', { d: 'M2 22V12a10 10 0 1 1 20 0v10' }],
+  ['path', { d: 'M15 6.8v1.4a3 2.8 0 1 1-6 0V6.8' }],
+  ['path', { d: 'M10 15h.01' }],
+  ['path', { d: 'M14 15h.01' }],
+  ['path', { d: 'M10 19a4 4 0 0 1-4-4v-3a6 6 0 1 1 12 0v3a4 4 0 0 1-4 4Z' }],
+  ['path', { d: 'm9 19-2 3' }],
+  ['path', { d: 'm15 19 2 3' }],
+];
+
+export default TrainFrontTunnel;

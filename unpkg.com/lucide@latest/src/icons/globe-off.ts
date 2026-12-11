@@ -1,0 +1,23 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name globe-off
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMC4xMTQgNC40NjJBMTQuNSAxNC41IDAgMCAxIDEyIDJhMTAgMTAgMCAwIDEgOS4zMTMgMTMuNjQzIiAvPiAgPHBhdGggZD0iTTE1LjU1NyAxNS41NTZBMTQuNSAxNC41IDAgMCAxIDEyIDIyIDEwIDEwIDAgMCAxIDQuOTI5IDQuOTI5IiAvPiAgPHBhdGggZD0iTTE1Ljg5MiAxMC4yMzRBMTQuNSAxNC41IDAgMCAwIDEyIDJhMTAgMTAgMCAwIDAtMy42NDMuNjg3IiAvPiAgPHBhdGggZD0iTTE3LjY1NiAxMkgyMiIgLz4gIDxwYXRoIGQ9Ik0xOS4wNzEgMTkuMDcxQTEwIDEwIDAgMCAxIDEyIDIyIDE0LjUgMTQuNSAwIDAgMSA4LjQ0IDguNDUiIC8+ICA8cGF0aCBkPSJNMiAxMmgxMCIgLz4gIDxwYXRoIGQ9Im0yIDIgMjAgMjAiIC8+PC9zdmc+) - https://lucide.dev/icons/globe-off
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const GlobeOff: IconNode = [
+  ['path', { d: 'M10.114 4.462A14.5 14.5 0 0 1 12 2a10 10 0 0 1 9.313 13.643' }],
+  ['path', { d: 'M15.557 15.556A14.5 14.5 0 0 1 12 22 10 10 0 0 1 4.929 4.929' }],
+  ['path', { d: 'M15.892 10.234A14.5 14.5 0 0 0 12 2a10 10 0 0 0-3.643.687' }],
+  ['path', { d: 'M17.656 12H22' }],
+  ['path', { d: 'M19.071 19.071A10 10 0 0 1 12 22 14.5 14.5 0 0 1 8.44 8.45' }],
+  ['path', { d: 'M2 12h10' }],
+  ['path', { d: 'm2 2 20 20' }],
+];
+
+export default GlobeOff;

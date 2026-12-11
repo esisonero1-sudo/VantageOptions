@@ -1,0 +1,23 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name database-x
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Im0xNyAxNyA1IDUiIC8+ICA8cGF0aCBkPSJNMTkuMzIzIDEzLjc0NEE5IDMgMCAwIDAgMjEgMTIiIC8+ICA8cGF0aCBkPSJNMjEgMTMuMTI3VjUiIC8+ICA8cGF0aCBkPSJtMjIgMTctNSA1IiAvPiAgPHBhdGggZD0iTTMgMTJhOSAzIDAgMCAwIDEwLjU2MyAyLjk1NCIgLz4gIDxwYXRoIGQ9Ik0zIDV2MTRhOSAzIDAgMCAwIDEwIDIuOTgxIiAvPiAgPGVsbGlwc2UgY3g9IjEyIiBjeT0iNSIgcng9IjkiIHJ5PSIzIiAvPjwvc3ZnPg==) - https://lucide.dev/icons/database-x
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const DatabaseX: IconNode = [
+  ['path', { d: 'm17 17 5 5' }],
+  ['path', { d: 'M19.323 13.744A9 3 0 0 0 21 12' }],
+  ['path', { d: 'M21 13.127V5' }],
+  ['path', { d: 'm22 17-5 5' }],
+  ['path', { d: 'M3 12a9 3 0 0 0 10.563 2.954' }],
+  ['path', { d: 'M3 5v14a9 3 0 0 0 10 2.981' }],
+  ['ellipse', { cx: '12', cy: '5', rx: '9', ry: '3' }],
+];
+
+export default DatabaseX;

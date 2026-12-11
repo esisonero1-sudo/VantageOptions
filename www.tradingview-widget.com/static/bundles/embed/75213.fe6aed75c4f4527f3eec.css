@@ -1,0 +1,23 @@
+[data-theme=light] {
+    --_0-tgKk: url(mock-light.d201313017eb2c1b989f.svg)
+}
+
+[data-theme=dark] {
+    --_0-tgKk: url(mock-dark.16b5f3a431f502b03ae3.svg)
+}
+
+.icon-WRM8DFtu {
+    border-radius: 50%;
+    overflow: hidden
+}
+
+:where(.placeholder-WRM8DFtu) {
+    display: inline-block;
+    height: 18px;
+    width: 18px
+}
+
+.placeholder-WRM8DFtu {
+    background-image: var(--_0-tgKk);
+    background-size: cover
+}

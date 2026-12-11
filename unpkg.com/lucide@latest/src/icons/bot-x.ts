@@ -1,0 +1,23 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name bot-x
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMiA4VjRIOCIgLz4gIDxwYXRoIGQ9Ik0xNSAxM3YxLjUiIC8+ICA8cGF0aCBkPSJtMTggMTcgNCA0IiAvPiAgPHBhdGggZD0iTTIgMTRoMiIgLz4gIDxwYXRoIGQ9Ik0yMCAxMy41VjEwYTIgMiAwIDAgMC0yLTJINmEyIDIgMCAwIDAtMiAydjhhMiAyIDAgMCAwIDIgMmg4IiAvPiAgPHBhdGggZD0ibTIyIDE3LTQgNCIgLz4gIDxwYXRoIGQ9Ik05IDEzdjIiIC8+PC9zdmc+) - https://lucide.dev/icons/bot-x
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const BotX: IconNode = [
+  ['path', { d: 'M12 8V4H8' }],
+  ['path', { d: 'M15 13v1.5' }],
+  ['path', { d: 'm18 17 4 4' }],
+  ['path', { d: 'M2 14h2' }],
+  ['path', { d: 'M20 13.5V10a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8' }],
+  ['path', { d: 'm22 17-4 4' }],
+  ['path', { d: 'M9 13v2' }],
+];
+
+export default BotX;

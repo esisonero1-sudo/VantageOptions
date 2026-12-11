@@ -1,0 +1,23 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name aperture
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjEwIiAvPiAgPHBhdGggZD0ibTE0LjMxIDggNS43NCA5Ljk0IiAvPiAgPHBhdGggZD0iTTkuNjkgOGgxMS40OCIgLz4gIDxwYXRoIGQ9Im03LjM4IDEyIDUuNzQtOS45NCIgLz4gIDxwYXRoIGQ9Ik05LjY5IDE2IDMuOTUgNi4wNiIgLz4gIDxwYXRoIGQ9Ik0xNC4zMSAxNkgyLjgzIiAvPiAgPHBhdGggZD0ibTE2LjYyIDEyLTUuNzQgOS45NCIgLz48L3N2Zz4=) - https://lucide.dev/icons/aperture
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const Aperture: IconNode = [
+  ['circle', { cx: '12', cy: '12', r: '10' }],
+  ['path', { d: 'm14.31 8 5.74 9.94' }],
+  ['path', { d: 'M9.69 8h11.48' }],
+  ['path', { d: 'm7.38 12 5.74-9.94' }],
+  ['path', { d: 'M9.69 16 3.95 6.06' }],
+  ['path', { d: 'M14.31 16H2.83' }],
+  ['path', { d: 'm16.62 12-5.74 9.94' }],
+];
+
+export default Aperture;

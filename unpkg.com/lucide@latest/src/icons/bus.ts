@@ -1,0 +1,28 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name bus
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik04IDZ2NiIgLz4gIDxwYXRoIGQ9Ik0xNSA2djYiIC8+ICA8cGF0aCBkPSJNMiAxMmgxOS42IiAvPiAgPHBhdGggZD0iTTE4IDE4aDNzLjUtMS43LjgtMi44Yy4xLS40LjItLjguMi0xLjJzLS4xLS44LS4yLTEuMmwtMS40LTVDMjAuMSA2LjggMTkuMSA2IDE4IDZINGEyIDIgMCAwIDAtMiAydjEwaDMiIC8+ICA8Y2lyY2xlIGN4PSI3IiBjeT0iMTgiIHI9IjIiIC8+ICA8cGF0aCBkPSJNOSAxOGg1IiAvPiAgPGNpcmNsZSBjeD0iMTYiIGN5PSIxOCIgcj0iMiIgLz48L3N2Zz4=) - https://lucide.dev/icons/bus
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const Bus: IconNode = [
+  ['path', { d: 'M8 6v6' }],
+  ['path', { d: 'M15 6v6' }],
+  ['path', { d: 'M2 12h19.6' }],
+  [
+    'path',
+    {
+      d: 'M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3',
+    },
+  ],
+  ['circle', { cx: '7', cy: '18', r: '2' }],
+  ['path', { d: 'M9 18h5' }],
+  ['circle', { cx: '16', cy: '18', r: '2' }],
+];
+
+export default Bus;

@@ -1,0 +1,27 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name mosque
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMi4yNjggMmEyIDIgMCAwIDAgMy40NjUgMiIgLz4gIDxwYXRoIGQ9Ik0xNCA1djMiIC8+ICA8cGF0aCBkPSJNMTYgMjJ2LTNhMiAyIDAgMCAwLTQgMHYzIiAvPiAgPHBhdGggZD0iTTIxIDEzYy0uNjYyLTEuNDk3LTEuNjY2LTIuNzUzLTIuOS0zLjYzQzE2LjgyNSA4LjQ3IDE1LjQyMiA4IDE0IDhzLTIuODI2LjQ3LTQuMSAxLjM3QzguNjY4IDEwLjI0OCA3LjY2MyAxMS41MDQgNyAxM3oiIC8+ICA8cGF0aCBkPSJNMyA5aDQiIC8+ICA8cGF0aCBkPSJNNyAyMlY2YTUgNSAwIDAgMC0yLTQgNSA1IDAgMCAwLTIgNHYxNGEyIDIgMCAwIDAgMiAyaDE0YTIgMiAwIDAgMCAyLTJ2LTciIC8+PC9zdmc+) - https://lucide.dev/icons/mosque
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const Mosque: IconNode = [
+  ['path', { d: 'M12.268 2a2 2 0 0 0 3.465 2' }],
+  ['path', { d: 'M14 5v3' }],
+  ['path', { d: 'M16 22v-3a2 2 0 0 0-4 0v3' }],
+  [
+    'path',
+    {
+      d: 'M21 13c-.662-1.497-1.666-2.753-2.9-3.63C16.825 8.47 15.422 8 14 8s-2.826.47-4.1 1.37C8.668 10.248 7.663 11.504 7 13z',
+    },
+  ],
+  ['path', { d: 'M3 9h4' }],
+  ['path', { d: 'M7 22V6a5 5 0 0 0-2-4 5 5 0 0 0-2 4v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7' }],
+];
+
+export default Mosque;

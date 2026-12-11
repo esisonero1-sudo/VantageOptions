@@ -1,0 +1,26 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name brain-off
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMiAxOHYtNiIgLz4gIDxwYXRoIGQ9Ik0xMiA1djEuMzQ0IiAvPiAgPHBhdGggZD0iTTE3LjcwNyA2LjI5M0EzIDMgMCAxIDAgMTIgNWEzIDMgMCAwIDAtNC4xMjQtMi43ODEiIC8+ICA8cGF0aCBkPSJNMTcuOTk3IDUuMTI1YTQgNCAwIDAgMSAyLjUyNiA1Ljc3IiAvPiAgPHBhdGggZD0iTTE5LjY0NCAxOS42NDRBNCA0IDAgMCAxIDEyIDE4YTQgNCAwIDEgMS03Ljk2Ny0uNTE3IiAvPiAgPHBhdGggZD0ibTIgMiAyMCAyMCIgLz4gIDxwYXRoIGQ9Ik0yMCAxMC41MzZhNCA0IDAgMCAxIDEuNTMzIDUuMzQiIC8+ICA8cGF0aCBkPSJNMy40NzcgMTAuODk1YTQgNCAwIDAgMSAxLjg3Ni01LjU0MiIgLz4gIDxwYXRoIGQ9Ik02IDE4YTQgNCAwIDAgMS0yLTcuNDY0IiAvPiAgPHBhdGggZD0iTTkgMTNhNC4xNyA0LjE3IDAgMCAwIDIuMTY2LTEuNSA0IDQgMCAwIDAgLjEzOC0uMTk2IiAvPjwvc3ZnPg==) - https://lucide.dev/icons/brain-off
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const BrainOff: IconNode = [
+  ['path', { d: 'M12 18v-6' }],
+  ['path', { d: 'M12 5v1.344' }],
+  ['path', { d: 'M17.707 6.293A3 3 0 1 0 12 5a3 3 0 0 0-4.124-2.781' }],
+  ['path', { d: 'M17.997 5.125a4 4 0 0 1 2.526 5.77' }],
+  ['path', { d: 'M19.644 19.644A4 4 0 0 1 12 18a4 4 0 1 1-7.967-.517' }],
+  ['path', { d: 'm2 2 20 20' }],
+  ['path', { d: 'M20 10.536a4 4 0 0 1 1.533 5.34' }],
+  ['path', { d: 'M3.477 10.895a4 4 0 0 1 1.876-5.542' }],
+  ['path', { d: 'M6 18a4 4 0 0 1-2-7.464' }],
+  ['path', { d: 'M9 13a4.17 4.17 0 0 0 2.166-1.5 4 4 0 0 0 .138-.196' }],
+];
+
+export default BrainOff;

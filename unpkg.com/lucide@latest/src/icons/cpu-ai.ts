@@ -1,0 +1,32 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name cpu-ai
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMiAyMHYyIiAvPiAgPHBhdGggZD0iTTEyIDJ2MiIgLz4gIDxwYXRoIGQ9Ik0xNiA5djYiIC8+ICA8cGF0aCBkPSJNMTcgMjB2MiIgLz4gIDxwYXRoIGQ9Ik0xNyAydjIiIC8+ICA8cGF0aCBkPSJNMiAxMmgyIiAvPiAgPHBhdGggZD0iTTIgMTdoMiIgLz4gIDxwYXRoIGQ9Ik0yIDdoMiIgLz4gIDxwYXRoIGQ9Ik0yMCAxMmgyIiAvPiAgPHBhdGggZD0iTTIwIDE3aDIiIC8+ICA8cGF0aCBkPSJNMjAgN2gyIiAvPiAgPHBhdGggZD0iTTcgMjB2MiIgLz4gIDxwYXRoIGQ9Ik03IDJ2MiIgLz4gIDxwYXRoIGQ9Ik04IDEzaDQiIC8+ICA8cGF0aCBkPSJNOCAxNXYtNGEyIDIgMCAwIDEgNCAwdjQiIC8+ICA8cmVjdCB4PSI0IiB5PSI0IiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHJ4PSIyIiAvPjwvc3ZnPg==) - https://lucide.dev/icons/cpu-ai
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const CpuAi: IconNode = [
+  ['path', { d: 'M12 20v2' }],
+  ['path', { d: 'M12 2v2' }],
+  ['path', { d: 'M16 9v6' }],
+  ['path', { d: 'M17 20v2' }],
+  ['path', { d: 'M17 2v2' }],
+  ['path', { d: 'M2 12h2' }],
+  ['path', { d: 'M2 17h2' }],
+  ['path', { d: 'M2 7h2' }],
+  ['path', { d: 'M20 12h2' }],
+  ['path', { d: 'M20 17h2' }],
+  ['path', { d: 'M20 7h2' }],
+  ['path', { d: 'M7 20v2' }],
+  ['path', { d: 'M7 2v2' }],
+  ['path', { d: 'M8 13h4' }],
+  ['path', { d: 'M8 15v-4a2 2 0 0 1 4 0v4' }],
+  ['rect', { x: '4', y: '4', width: '16', height: '16', rx: '2' }],
+];
+
+export default CpuAi;

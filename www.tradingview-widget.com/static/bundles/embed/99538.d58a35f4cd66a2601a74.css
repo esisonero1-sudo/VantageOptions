@@ -1,0 +1,30 @@
+.dialog-vA8AYCb3 {
+    overflow: hidden;
+    width: 100%
+}
+
+.tabletDialog-vA8AYCb3 {
+    height: 562px;
+    max-width: 560px
+}
+
+.desktopDialog-vA8AYCb3 {
+    height: 680px;
+    max-width: 840px;
+    min-width: 719px;
+    width: 100%
+}
+
+@media (max-width:768px) {
+    .desktopDialog-vA8AYCb3 {
+        max-width: 640px;
+        min-width: 480px
+    }
+}
+
+@media (max-width:519px) {
+    .desktopDialog-vA8AYCb3 {
+        max-width: 479px;
+        min-width: 380px
+    }
+}

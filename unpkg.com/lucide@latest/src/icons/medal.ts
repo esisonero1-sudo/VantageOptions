@@ -1,0 +1,27 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name medal
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik03LjIxIDE1IDIuNjYgNy4xNGEyIDIgMCAwIDEgLjEzLTIuMkw0LjQgMi44QTIgMiAwIDAgMSA2IDJoMTJhMiAyIDAgMCAxIDEuNi44bDEuNiAyLjE0YTIgMiAwIDAgMSAuMTQgMi4yTDE2Ljc5IDE1IiAvPiAgPHBhdGggZD0iTTExIDEyIDUuMTIgMi4yIiAvPiAgPHBhdGggZD0ibTEzIDEyIDUuODgtOS44IiAvPiAgPHBhdGggZD0iTTggN2g4IiAvPiAgPGNpcmNsZSBjeD0iMTIiIGN5PSIxNyIgcj0iNSIgLz4gIDxwYXRoIGQ9Ik0xMiAxOHYtMmgtLjUiIC8+PC9zdmc+) - https://lucide.dev/icons/medal
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const Medal: IconNode = [
+  [
+    'path',
+    {
+      d: 'M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15',
+    },
+  ],
+  ['path', { d: 'M11 12 5.12 2.2' }],
+  ['path', { d: 'm13 12 5.88-9.8' }],
+  ['path', { d: 'M8 7h8' }],
+  ['circle', { cx: '12', cy: '17', r: '5' }],
+  ['path', { d: 'M12 18v-2h-.5' }],
+];
+
+export default Medal;

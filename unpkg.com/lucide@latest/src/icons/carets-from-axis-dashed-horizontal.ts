@@ -1,0 +1,28 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name carets-from-axis-dashed-horizontal
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMCAxMkg4IiAvPiAgPHBhdGggZD0iTTE2IDEyaC0yIiAvPiAgPHBhdGggZD0iTTIyIDEyaC0yIiAvPiAgPHBhdGggZD0iTTQgMTJIMiIgLz4gIDxwYXRoIGQ9Ik03LjI5OCAxNy43MTJBMSAxIDAgMCAxIDggMTZoOGExIDEgMCAwIDEgLjcwMyAxLjcxMmwtMy45OTEgMy45OWExIDEgMCAwIDEtMS40MjQuMDAxeiIgLz4gIDxwYXRoIGQ9Ik03LjI5OCA2LjI4OEExIDEgMCAwIDAgOCA4aDhhMSAxIDAgMCAwIC43MDMtMS43MTJsLTMuOTkxLTMuOTlhMSAxIDAgMCAwLTEuNDI0LS4wMDF6IiAvPjwvc3ZnPg==) - https://lucide.dev/icons/carets-from-axis-dashed-horizontal
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const CaretsFromAxisDashedHorizontal: IconNode = [
+  ['path', { d: 'M10 12H8' }],
+  ['path', { d: 'M16 12h-2' }],
+  ['path', { d: 'M22 12h-2' }],
+  ['path', { d: 'M4 12H2' }],
+  [
+    'path',
+    { d: 'M7.298 17.712A1 1 0 0 1 8 16h8a1 1 0 0 1 .703 1.712l-3.991 3.99a1 1 0 0 1-1.424.001z' },
+  ],
+  [
+    'path',
+    { d: 'M7.298 6.288A1 1 0 0 0 8 8h8a1 1 0 0 0 .703-1.712l-3.991-3.99a1 1 0 0 0-1.424-.001z' },
+  ],
+];
+
+export default CaretsFromAxisDashedHorizontal;

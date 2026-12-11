@@ -1,0 +1,21 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name display-port
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0yIDEyLjE2N2EyIDIgMCAwIDAgLjU5IDEuNDIxIiAvPiAgPHBhdGggZD0ibTIuNzA4IDEzLjcwNiAxLjU4OCAxLjU4OCIgLz4gIDxwYXRoIGQ9Ik00LjQxNCAxNS40MTJhMiAyIDAgMCAwIDEuNDIuNTg4IiAvPiAgPHBhdGggZD0iTTYgMTZoMTVhMSAxIDAgMCAwIDEtMVY5YTEgMSAwIDAgMC0xLTFIM2ExIDEgMCAwIDAtMSAxdjMiIC8+ICA8cGF0aCBkPSJNNyAxMmgxMCIgLz48L3N2Zz4=) - https://lucide.dev/icons/display-port
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const DisplayPort: IconNode = [
+  ['path', { d: 'M2 12.167a2 2 0 0 0 .59 1.421' }],
+  ['path', { d: 'm2.708 13.706 1.588 1.588' }],
+  ['path', { d: 'M4.414 15.412a2 2 0 0 0 1.42.588' }],
+  ['path', { d: 'M6 16h15a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v3' }],
+  ['path', { d: 'M7 12h10' }],
+];
+
+export default DisplayPort;

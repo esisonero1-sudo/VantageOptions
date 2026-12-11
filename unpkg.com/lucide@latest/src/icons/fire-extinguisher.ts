@@ -1,0 +1,22 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name fire-extinguisher
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xNSA2LjVWM2ExIDEgMCAwIDAtMS0xaC0yYTEgMSAwIDAgMC0xIDF2My41IiAvPiAgPHBhdGggZD0iTTkgMThoOCIgLz4gIDxwYXRoIGQ9Ik0xOCAzaC0zIiAvPiAgPHBhdGggZD0iTTExIDNhNiA2IDAgMCAwLTYgNnYxMSIgLz4gIDxwYXRoIGQ9Ik01IDEzaDQiIC8+ICA8cGF0aCBkPSJNMTcgMTBhNCA0IDAgMCAwLTggMHYxMGEyIDIgMCAwIDAgMiAyaDRhMiAyIDAgMCAwIDItMloiIC8+PC9zdmc+) - https://lucide.dev/icons/fire-extinguisher
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const FireExtinguisher: IconNode = [
+  ['path', { d: 'M15 6.5V3a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3.5' }],
+  ['path', { d: 'M9 18h8' }],
+  ['path', { d: 'M18 3h-3' }],
+  ['path', { d: 'M11 3a6 6 0 0 0-6 6v11' }],
+  ['path', { d: 'M5 13h4' }],
+  ['path', { d: 'M17 10a4 4 0 0 0-8 0v10a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2Z' }],
+];
+
+export default FireExtinguisher;

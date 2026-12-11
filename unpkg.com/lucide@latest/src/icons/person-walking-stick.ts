@@ -1,0 +1,26 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name person-walking-stick
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Im0xNSAyMS0xLjc3NC00LjExOWEyIDIgMCAwIDAtLjY5NC0uODVsLTIuMjc1LTEuNTg0YTIgMiAwIDAgMS0uNzQtMi4zMTdMMTEgOCIgLz4gIDxwYXRoIGQ9Ik0xOSAyMXYtOSIgLz4gIDxwYXRoIGQ9Im00IDIxIDIuNDI5LTEuNjJhMiAyIDAgMCAwIC43ODgtMS4wMzFsLjQ0Mi0xLjMyNSIgLz4gIDxwYXRoIGQ9Im01IDEyIDEuMTYtMi4zMmEyIDIgMCAwIDEgMS4wNDYtLjk2MmwxLjQzNi0uNTc1QTIgMiAwIDAgMSA5LjM4NSA4aDIuMzc5YTIgMiAwIDAgMSAxLjc4OSAxLjEwNmwxLjAzNiAyLjA3MWEyIDIgMCAwIDAgMS4zMDMgMS4wNDZMMTkgMTMiIC8+ICA8Y2lyY2xlIGN4PSIxMiIgY3k9IjQiIHI9IjEiIGZpbGw9ImN1cnJlbnRDb2xvciIgLz48L3N2Zz4=) - https://lucide.dev/icons/person-walking-stick
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const PersonWalkingStick: IconNode = [
+  ['path', { d: 'm15 21-1.774-4.119a2 2 0 0 0-.694-.85l-2.275-1.584a2 2 0 0 1-.74-2.317L11 8' }],
+  ['path', { d: 'M19 21v-9' }],
+  ['path', { d: 'm4 21 2.429-1.62a2 2 0 0 0 .788-1.031l.442-1.325' }],
+  [
+    'path',
+    {
+      d: 'm5 12 1.16-2.32a2 2 0 0 1 1.046-.962l1.436-.575A2 2 0 0 1 9.385 8h2.379a2 2 0 0 1 1.789 1.106l1.036 2.071a2 2 0 0 0 1.303 1.046L19 13',
+    },
+  ],
+  ['circle', { cx: '12', cy: '4', r: '1', fill: 'currentColor' }],
+];
+
+export default PersonWalkingStick;

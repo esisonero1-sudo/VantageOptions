@@ -1,0 +1,23 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name persons-holding-hands
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Im0xMCAyMS0uNTc4LTEuNzM0QTI2LjYgMjYuNiAwIDAgMCA3IDE0YTI2LjYgMjYuNiAwIDAgMC0yLjQyMiA1LjI2Nkw0IDIxIiAvPiAgPHBhdGggZD0iTTE3IDh2NiIgLz4gIDxwYXRoIGQ9Ik0yIDEzczIuNDE1LTUgNS01IDUgNSA1IDUgMi40MTUtNSA1LTUgNSA1IDUgNSIgLz4gIDxwYXRoIGQ9Im0yMCAyMS0uNTc4LTEuNzM0QTI2LjYgMjYuNiAwIDAgMCAxNyAxNGEyNi42IDI2LjYgMCAwIDAtMi40MjIgNS4yNjZMMTQgMjEiIC8+ICA8cGF0aCBkPSJNNyA4djYiIC8+ICA8Y2lyY2xlIGN4PSIxNyIgY3k9IjQiIHI9IjEiIGZpbGw9ImN1cnJlbnRDb2xvciIgLz4gIDxjaXJjbGUgY3g9IjciIGN5PSI0IiByPSIxIiBmaWxsPSJjdXJyZW50Q29sb3IiIC8+PC9zdmc+) - https://lucide.dev/icons/persons-holding-hands
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const PersonsHoldingHands: IconNode = [
+  ['path', { d: 'm10 21-.578-1.734A26.6 26.6 0 0 0 7 14a26.6 26.6 0 0 0-2.422 5.266L4 21' }],
+  ['path', { d: 'M17 8v6' }],
+  ['path', { d: 'M2 13s2.415-5 5-5 5 5 5 5 2.415-5 5-5 5 5 5 5' }],
+  ['path', { d: 'm20 21-.578-1.734A26.6 26.6 0 0 0 17 14a26.6 26.6 0 0 0-2.422 5.266L14 21' }],
+  ['path', { d: 'M7 8v6' }],
+  ['circle', { cx: '17', cy: '4', r: '1', fill: 'currentColor' }],
+  ['circle', { cx: '7', cy: '4', r: '1', fill: 'currentColor' }],
+];
+
+export default PersonsHoldingHands;

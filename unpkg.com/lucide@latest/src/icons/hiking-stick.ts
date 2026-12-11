@@ -1,0 +1,24 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name hiking-stick
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMy41IDEwLjUgMiAyMiIgLz4gIDxwYXRoIGQ9Ik0xNi4zNTIgMTEuNjQ4YTEuMjA1IDEuMjA1IDAgMCAxLTEuNzA0IDBsLTIuMjk2LTIuMjk2YTEuMjA1IDEuMjA1IDAgMCAxIDAtMS43MDRsLjcyLS43MmEyIDIgMCAwIDEgMS4wMjItLjU0NmwuNTk5LS4xMmEyIDIgMCAwIDAgMS41NjktMS41N2wuMTItLjU5OGEyIDIgMCAwIDEgLjU0Ni0xLjAyMmwuNzItLjcyYTEuMjA1IDEuMjA1IDAgMCAxIDEuNzA0IDBsMi4yOTYgMi4yOTZhMS4yMDUgMS4yMDUgMCAwIDEgMCAxLjcwNGwtNi4wMiA2LjAyYTEgMSAwIDEgMCAzIDNsLjIwMS0uMjAxQTcuNCA3LjQgMCAwIDAgMjEgOS45M1Y3IiAvPiAgPHBhdGggZD0ibTYgMjEtMy0zIiAvPjwvc3ZnPg==) - https://lucide.dev/icons/hiking-stick
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const HikingStick: IconNode = [
+  ['path', { d: 'M13.5 10.5 2 22' }],
+  [
+    'path',
+    {
+      d: 'M16.352 11.648a1.205 1.205 0 0 1-1.704 0l-2.296-2.296a1.205 1.205 0 0 1 0-1.704l.72-.72a2 2 0 0 1 1.022-.546l.599-.12a2 2 0 0 0 1.569-1.57l.12-.598a2 2 0 0 1 .546-1.022l.72-.72a1.205 1.205 0 0 1 1.704 0l2.296 2.296a1.205 1.205 0 0 1 0 1.704l-6.02 6.02a1 1 0 1 0 3 3l.201-.201A7.4 7.4 0 0 0 21 9.93V7',
+    },
+  ],
+  ['path', { d: 'm6 21-3-3' }],
+];
+
+export default HikingStick;

@@ -1,0 +1,27 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name sun-snow
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMCAyMXYtMSIgLz4gIDxwYXRoIGQ9Ik0xMCA0VjMiIC8+ICA8cGF0aCBkPSJNMTAgOWEzIDMgMCAwIDAgMCA2IiAvPiAgPHBhdGggZD0ibTE0IDIwIDEuMjUtMi41TDE4IDE4IiAvPiAgPHBhdGggZD0ibTE0IDQgMS4yNSAyLjVMMTggNiIgLz4gIDxwYXRoIGQ9Im0xNyAyMS0zLTYgMS41LTNIMjIiIC8+ICA8cGF0aCBkPSJtMTcgMy0zIDYgMS41IDMiIC8+ICA8cGF0aCBkPSJNMiAxMmgxIiAvPiAgPHBhdGggZD0ibTIwIDEwLTEuNSAyIDEuNSAyIiAvPiAgPHBhdGggZD0ibTMuNjQgMTguMzYuNy0uNyIgLz4gIDxwYXRoIGQ9Im00LjM0IDYuMzQtLjctLjciIC8+PC9zdmc+) - https://lucide.dev/icons/sun-snow
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const SunSnow: IconNode = [
+  ['path', { d: 'M10 21v-1' }],
+  ['path', { d: 'M10 4V3' }],
+  ['path', { d: 'M10 9a3 3 0 0 0 0 6' }],
+  ['path', { d: 'm14 20 1.25-2.5L18 18' }],
+  ['path', { d: 'm14 4 1.25 2.5L18 6' }],
+  ['path', { d: 'm17 21-3-6 1.5-3H22' }],
+  ['path', { d: 'm17 3-3 6 1.5 3' }],
+  ['path', { d: 'M2 12h1' }],
+  ['path', { d: 'm20 10-1.5 2 1.5 2' }],
+  ['path', { d: 'm3.64 18.36.7-.7' }],
+  ['path', { d: 'm4.34 6.34-.7-.7' }],
+];
+
+export default SunSnow;

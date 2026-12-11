@@ -1,0 +1,28 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name snowflake
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Im0xMCAyMC0xLjI1LTIuNUw2IDE4IiAvPiAgPHBhdGggZD0iTTEwIDQgOC43NSA2LjUgNiA2IiAvPiAgPHBhdGggZD0ibTE0IDIwIDEuMjUtMi41TDE4IDE4IiAvPiAgPHBhdGggZD0ibTE0IDQgMS4yNSAyLjVMMTggNiIgLz4gIDxwYXRoIGQ9Im0xNyAyMS0zLTZoLTQiIC8+ICA8cGF0aCBkPSJtMTcgMy0zIDYgMS41IDMiIC8+ICA8cGF0aCBkPSJNMiAxMmg2LjVMMTAgOSIgLz4gIDxwYXRoIGQ9Im0yMCAxMC0xLjUgMiAxLjUgMiIgLz4gIDxwYXRoIGQ9Ik0yMiAxMmgtNi41TDE0IDE1IiAvPiAgPHBhdGggZD0ibTQgMTAgMS41IDJMNCAxNCIgLz4gIDxwYXRoIGQ9Im03IDIxIDMtNi0xLjUtMyIgLz4gIDxwYXRoIGQ9Im03IDMgMyA2aDQiIC8+PC9zdmc+) - https://lucide.dev/icons/snowflake
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const Snowflake: IconNode = [
+  ['path', { d: 'm10 20-1.25-2.5L6 18' }],
+  ['path', { d: 'M10 4 8.75 6.5 6 6' }],
+  ['path', { d: 'm14 20 1.25-2.5L18 18' }],
+  ['path', { d: 'm14 4 1.25 2.5L18 6' }],
+  ['path', { d: 'm17 21-3-6h-4' }],
+  ['path', { d: 'm17 3-3 6 1.5 3' }],
+  ['path', { d: 'M2 12h6.5L10 9' }],
+  ['path', { d: 'm20 10-1.5 2 1.5 2' }],
+  ['path', { d: 'M22 12h-6.5L14 15' }],
+  ['path', { d: 'm4 10 1.5 2L4 14' }],
+  ['path', { d: 'm7 21 3-6-1.5-3' }],
+  ['path', { d: 'm7 3 3 6h4' }],
+];
+
+export default Snowflake;

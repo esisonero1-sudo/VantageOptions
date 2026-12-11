@@ -1,0 +1,25 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name package-arrow-bend-up-left
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMiAxNS4zNDNWMTJsOC43MS01IiAvPiAgPHBhdGggZD0ibTE3IDIyLTMtMyAzLTMiIC8+ICA8cGF0aCBkPSJNMjEgMTVWOGEyIDIgMCAwIDAtMS0xLjczbC03LTRhMiAyIDAgMCAwLTIgMGwtNyA0QTIgMiAwIDAgMCAzIDh2OGEyIDIgMCAwIDAgMSAxLjczbDcgNCIgLz4gIDxwYXRoIGQ9Ik0yMiAyMnYtMWEyIDIgMCAwIDAtMi0yaC02IiAvPiAgPHBhdGggZD0iTTMuMjkgNyAxMiAxMiIgLz4gIDxwYXRoIGQ9Im03LjUgNC4yNyA5IDUuMTUiIC8+PC9zdmc+) - https://lucide.dev/icons/package-arrow-bend-up-left
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const PackageArrowBendUpLeft: IconNode = [
+  ['path', { d: 'M12 15.343V12l8.71-5' }],
+  ['path', { d: 'm17 22-3-3 3-3' }],
+  [
+    'path',
+    { d: 'M21 15V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4' },
+  ],
+  ['path', { d: 'M22 22v-1a2 2 0 0 0-2-2h-6' }],
+  ['path', { d: 'M3.29 7 12 12' }],
+  ['path', { d: 'm7.5 4.27 9 5.15' }],
+];
+
+export default PackageArrowBendUpLeft;

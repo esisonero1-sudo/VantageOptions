@@ -1,0 +1,24 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name calendar-sync
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMSAxMHY0aDQiIC8+ICA8cGF0aCBkPSJtMTEgMTQgMS41MzUtMS42MDVhNSA1IDAgMCAxIDggMS41IiAvPiAgPHBhdGggZD0iTTE2IDJ2MyIgLz4gIDxwYXRoIGQ9Im0yMSAxOC0xLjUzNSAxLjYwNWE1IDUgMCAwIDEtOC0xLjUiIC8+ICA8cGF0aCBkPSJNMjEgMjJ2LTRoLTQiIC8+ICA8cGF0aCBkPSJNMjEgOC41MTdWNWEyIDIgMCAwIDAtMi0ySDVhMiAyIDAgMCAwLTIgMnYxNGEyIDIgMCAwIDAgMiAyaDMuNTE3IiAvPiAgPHBhdGggZD0iTTMgOWg0IiAvPiAgPHBhdGggZD0iTTggMnYzIiAvPjwvc3ZnPg==) - https://lucide.dev/icons/calendar-sync
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const CalendarSync: IconNode = [
+  ['path', { d: 'M11 10v4h4' }],
+  ['path', { d: 'm11 14 1.535-1.605a5 5 0 0 1 8 1.5' }],
+  ['path', { d: 'M16 2v3' }],
+  ['path', { d: 'm21 18-1.535 1.605a5 5 0 0 1-8-1.5' }],
+  ['path', { d: 'M21 22v-4h-4' }],
+  ['path', { d: 'M21 8.517V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.517' }],
+  ['path', { d: 'M3 9h4' }],
+  ['path', { d: 'M8 2v3' }],
+];
+
+export default CalendarSync;

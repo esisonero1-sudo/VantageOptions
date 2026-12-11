@@ -1,0 +1,24 @@
+import type { IconNode } from '../types';
+
+/**
+ * @name squircle-dashed
+ * @description Lucide SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiAgd2lkdGg9IjI0IiAgaGVpZ2h0PSIyNCIgIHZpZXdCb3g9IjAgMCAyNCAyNCIgIGZpbGw9Im5vbmUiICBzdHJva2U9IiMwMDAiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmOyBib3JkZXItcmFkaXVzOiAycHgiICBzdHJva2Utd2lkdGg9IjIiICBzdHJva2UtbGluZWNhcD0icm91bmQiICBzdHJva2UtbGluZWpvaW49InJvdW5kIj4gIDxwYXRoIGQ9Ik0xMy43NyAzLjA0M2EzNCAzNCAwIDAgMC0zLjU0IDAiIC8+ICA8cGF0aCBkPSJNMTMuNzcxIDIwLjk1NmEzMyAzMyAwIDAgMS0zLjU0MS4wMDEiIC8+ICA8cGF0aCBkPSJNMjAuMTggMTcuNzRjLS41MSAxLjE1LTEuMjkgMS45My0yLjQzOSAyLjQ0IiAvPiAgPHBhdGggZD0iTTIwLjE4IDYuMjU5Yy0uNTEtMS4xNDgtMS4yOTEtMS45MjktMi40NC0yLjQzOCIgLz4gIDxwYXRoIGQ9Ik0yMC45NTcgMTAuMjNhMzMgMzMgMCAwIDEgMCAzLjU0IiAvPiAgPHBhdGggZD0iTTMuMDQzIDEwLjIzYTM0IDM0IDAgMCAwIC4wMDEgMy41NDEiIC8+ICA8cGF0aCBkPSJNNi4yNiAyMC4xNzljLTEuMTUtLjUwOC0xLjkzLTEuMjktMi40NC0yLjQzOCIgLz4gIDxwYXRoIGQ9Ik02LjI2IDMuODJjLTEuMTQ5LjUxLTEuOTMgMS4yOTEtMi40NCAyLjQ0IiAvPjwvc3ZnPg==) - https://lucide.dev/icons/squircle-dashed
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+const SquircleDashed: IconNode = [
+  ['path', { d: 'M13.77 3.043a34 34 0 0 0-3.54 0' }],
+  ['path', { d: 'M13.771 20.956a33 33 0 0 1-3.541.001' }],
+  ['path', { d: 'M20.18 17.74c-.51 1.15-1.29 1.93-2.439 2.44' }],
+  ['path', { d: 'M20.18 6.259c-.51-1.148-1.291-1.929-2.44-2.438' }],
+  ['path', { d: 'M20.957 10.23a33 33 0 0 1 0 3.54' }],
+  ['path', { d: 'M3.043 10.23a34 34 0 0 0 .001 3.541' }],
+  ['path', { d: 'M6.26 20.179c-1.15-.508-1.93-1.29-2.44-2.438' }],
+  ['path', { d: 'M6.26 3.82c-1.149.51-1.93 1.291-2.44 2.44' }],
+];
+
+export default SquircleDashed;
