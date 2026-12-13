@@ -431,6 +431,14 @@ function firebaseErrorMessage(error) {
   return error?.message || 'Unable to sign in to Firebase.';
 }
 
+function withTimeout(promise, milliseconds, message) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = window.setTimeout(() => reject(new Error(message)), milliseconds);
+  });
+  return Promise.race([promise, timeout]).finally(() => window.clearTimeout(timer));
+}
+
 async function initialize() {
   const config = await loadConfig();
   state.config = config;
@@ -446,7 +454,12 @@ async function initialize() {
         $('#admin-app').hidden = true;
         return;
       }
-      const token = await user.getIdTokenResult(true);
+      setStatus('Checking Firebase admin authorization…', 'success');
+      const token = await withTimeout(
+        user.getIdTokenResult(true),
+        15000,
+        'Firebase authorization timed out. Check the Firebase Auth domain and network connection, then try again.',
+      );
       if (token.claims.admin !== true) {
         await signOut(state.auth);
         setStatus(`The signed-in account ${user.email || user.uid} is authenticated but does not have the admin: true claim in Firebase project ${config.projectId}.`);
@@ -456,7 +469,12 @@ async function initialize() {
       $('#admin-app').hidden = false;
       $('#admin-email').textContent = user.email || user.uid;
       renderNavigation();
-      await loadCollection();
+      setStatus('Admin authorization confirmed. Loading Firebase data…', 'success', '#app-status');
+      await withTimeout(
+        loadCollection(),
+        15000,
+        'Admin authorization succeeded, but Firestore did not respond. Deploy the latest Firestore rules and try again.',
+      );
     } catch (error) {
       $('#login-screen').hidden = false;
       $('#admin-app').hidden = true;
@@ -477,9 +495,13 @@ $('#login-form').addEventListener('submit', async (event) => {
   button.disabled = true;
   setStatus('Connecting to Firebase…', 'success');
   try {
-    await authReady;
+    await withTimeout(authReady, 15000, 'Firebase initialization timed out. Check the Firebase configuration and network connection.');
     if (!state.auth) throw new Error('Firebase Auth is not ready. Refresh the page and try again.');
-    await signInWithEmailAndPassword(state.auth, form.email.value.trim(), form.password.value);
+    await withTimeout(
+      signInWithEmailAndPassword(state.auth, form.email.value.trim(), form.password.value),
+      15000,
+      'Firebase sign-in timed out. Confirm the Firebase Auth domain is authorized and try again.',
+    );
   } catch (error) {
     setStatus(firebaseErrorMessage(error));
   } finally {
