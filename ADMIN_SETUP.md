@@ -22,6 +22,16 @@ FIREBASE_MEASUREMENT_ID=G-LLBF14LMKF
 5. Add the separate admin Vercel hostname to Firebase Authentication → Settings → Authorized domains.
 6. The admin URL will be the Vercel domain generated for this second project. It cannot be known until Vercel creates the project; the route inside this repository is `/admin/`.
 
+## Synchronize Firebase Auth users into Firestore
+
+After authorization, the admin console calls `/api/admin/sync-users` and also provides a **Sync Auth users** button. The endpoint verifies the Firebase ID token and the `admin: true` custom claim server-side, lists Firebase Authentication users with the Firebase Admin SDK, and upserts matching profile documents at `users/{uid}`. Add this server-only Vercel variable to the deployment serving the admin console:
+
+```env
+FIREBASE_SERVICE_ACCOUNT_JSON={"type":"service_account","project_id":"vantageoptions-c3da4","private_key_id":"...","private_key":"-----BEGIN PRIVATE KEY-----\\n...\\n-----END PRIVATE KEY-----\\n","client_email":"firebase-adminsdk-...@vantageoptions-c3da4.iam.gserviceaccount.com","client_id":"...","auth_uri":"https://accounts.google.com/o/oauth2/auth","token_uri":"https://oauth2.googleapis.com/token","auth_provider_x509_cert_url":"https://www.googleapis.com/oauth2/v1/certs","client_x509_cert_url":"..."}
+```
+
+Paste the complete downloaded service-account JSON as the value, preserving escaped `\n` characters if Vercel displays it in one line. Never prefix this variable with `NEXT_PUBLIC_` or `VITE_`, never expose it in browser JavaScript, and never commit it to Git. The endpoint is also present under `admin/api/admin/sync-users.js` for a standalone Vercel project rooted at `admin`.
+
 ## Create an admin account correctly
 
 Firebase Authentication, not Firestore, authenticates email and password. Create the admin email/password user in **Firebase Console → Authentication → Users**. Then set the custom claim from trusted server-side code. A Firestore document alone cannot grant admin access.

@@ -421,6 +421,18 @@ async function loadConfig() {
   return config;
 }
 
+async function syncAuthUsers() {
+  if (!state.auth?.currentUser) throw new Error('The admin session is not ready.');
+  const token = await state.auth.currentUser.getIdToken(true);
+  const response = await fetch('/api/admin/sync-users', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.error || 'Unable to synchronize Firebase Auth users.');
+  return result;
+}
+
 function firebaseErrorMessage(error) {
   const code = error?.code || '';
   if (code === 'auth/invalid-credential' || code === 'auth/invalid-login-credentials' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
@@ -469,7 +481,13 @@ async function initialize() {
       $('#admin-app').hidden = false;
       $('#admin-email').textContent = user.email || user.uid;
       renderNavigation();
-      setStatus('Admin authorization confirmed. Loading Firebase data…', 'success', '#app-status');
+      setStatus('Admin authorization confirmed. Syncing Firebase Auth users…', 'success', '#app-status');
+      try {
+        const result = await withTimeout(syncAuthUsers(), 30000, 'Firebase Auth user synchronization timed out.');
+        setStatus(`Admin authorization confirmed. Synced ${result.synced} Firebase Auth user${result.synced === 1 ? '' : 's'} into the users collection.`, 'success', '#app-status');
+      } catch (error) {
+        setStatus(`Auth user sync could not complete: ${error.message}`, 'error', '#app-status');
+      }
       await withTimeout(
         loadCollection(),
         15000,
@@ -510,6 +528,19 @@ $('#login-form').addEventListener('submit', async (event) => {
 });
 
 $('#sign-out').addEventListener('click', () => signOut(state.auth));
+$('#sync-users').addEventListener('click', async () => {
+  const button = $('#sync-users');
+  button.disabled = true;
+  try {
+    const result = await withTimeout(syncAuthUsers(), 30000, 'Firebase Auth user synchronization timed out.');
+    setStatus(`Synced ${result.synced} Firebase Auth user${result.synced === 1 ? '' : 's'} into the users collection.`, 'success', '#app-status');
+    if (state.collection === 'users') await loadCollection();
+  } catch (error) {
+    setStatus(error.message || 'Unable to synchronize Firebase Auth users.', 'error', '#app-status');
+  } finally {
+    button.disabled = false;
+  }
+});
 $('#new-record').addEventListener('click', () => openEditor());
 $('#record-form').addEventListener('submit', saveRecord);
 $('#bonus-form').addEventListener('submit', postBonus);
