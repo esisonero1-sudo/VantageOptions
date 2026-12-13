@@ -13,7 +13,7 @@
       <h1>VantageOptions Admin</h1>
       <p>Sign in with a Firebase account that has the <code>admin: true</code> custom claim.</p>
       <div id="auth-status" class="status error" hidden role="alert"></div>
-      <form id="login-form">
+      <form id="login-form" method="post" action="/admin/" onsubmit="return false" autocomplete="off">
         <label for="email">Admin email</label>
         <input id="email" name="email" type="email" autocomplete="username" required>
         <label for="password">Password</label>
@@ -54,6 +54,10 @@
   </dialog>
   <dialog id="bonus-dialog"><form class="dialog-card" id="bonus-form"><h2>Post bonus</h2><input id="bonus-user-id" name="userId" type="hidden"><label>Amount</label><input name="amount" type="number" min="0.01" step="0.01" required><label>Reason</label><textarea name="note" rows="4" required></textarea><div class="dialog-actions"><button type="button" class="button secondary" onclick="this.closest('dialog').close()">Cancel</button><button type="submit" class="button primary">Post bonus</button></div></form></dialog>
   <dialog id="pnl-dialog"><form class="dialog-card" id="pnl-form"><h2>Post trade P&amp;L</h2><input id="pnl-trade-id" name="tradeId" type="hidden"><input id="pnl-user-id" name="userId" type="hidden"><label>Profit</label><input name="profit" type="number" min="0" step="0.01" value="0"><label>Loss</label><input name="loss" type="number" min="0" step="0.01" value="0"><label>Note</label><textarea name="note" rows="3"></textarea><div class="dialog-actions"><button type="button" class="button secondary" onclick="this.closest('dialog').close()">Cancel</button><button type="submit" class="button primary">Post P&amp;L</button></div></form></dialog>
+  <script>
+    // Never retain credentials or arbitrary form values in the admin URL.
+    if (window.location.search) window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+  </script>
   <script type="module" src="admin.js"></script>
 </body>
 </html>
