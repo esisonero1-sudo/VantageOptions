@@ -4,7 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VantageOptions Admin</title>
-  <link rel="stylesheet" href="admin.css">
+  <link id="admin-stylesheet" rel="stylesheet" href="">
+  <script>
+    const adminAssetBase = window.location.pathname === '/admin' || window.location.pathname.startsWith('/admin/') ? '/admin/' : '/';
+    document.getElementById('admin-stylesheet').href = `${adminAssetBase}admin.css`;
+  </script>
 </head>
 <body>
   <main id="login-screen" class="auth-shell">
@@ -58,6 +62,9 @@
     // Never retain credentials or arbitrary form values in the admin URL.
     if (window.location.search) window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
   </script>
-  <script type="module" src="admin.js"></script>
+  <script type="module">
+    const adminAssetBase = window.location.pathname === '/admin' || window.location.pathname.startsWith('/admin/') ? '/admin/' : '/';
+    import(`${adminAssetBase}admin.js`);
+  </script>
 </body>
 </html>
