@@ -82,7 +82,9 @@ The current admin interface supports Firebase-backed CRUD for:
 - support tickets
 - audit logs
 
-Pending deposits and withdrawals have dedicated Approve and Reject actions. Every other collection can be created, edited, or deleted by a user with the admin claim, subject to the Firestore rules.
+Pending deposits, withdrawals, and internal transfers have dedicated Approve and Reject actions. Approved transfers move both account balances and create paired ledger records atomically. User rows have an audited Add bonus action, and open trade rows have an audited Post P&L action that creates a linked `pnlRecords/{id}` document. Every manual create, edit, and delete is written with before/after data to `auditLogs` in the same batch.
+
+The JSON editor supports typed timestamps. Use `{"__serverTimestamp": true}` for the current trusted server time or `{"__timestamp": "2026-01-15T12:00:00Z"}` for an explicitly backdated Firestore Timestamp. Backdating is restricted to admins and should only be used for correcting an authorized historical record.
 
 ## Data model guidance
 

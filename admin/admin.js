@@ -8,15 +8,17 @@ import {
   signOut,
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import {
-  addDoc,
   collection,
-  deleteDoc,
   doc,
+  getDoc,
   getDocs,
   getFirestore,
+  query,
   serverTimestamp,
   runTransaction,
-  setDoc,
+  Timestamp,
+  where,
+  writeBatch,
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const collections = [
@@ -75,13 +77,34 @@ function convertSentinels(value) {
   if (Array.isArray(value)) return value.map(convertSentinels);
   if (value && typeof value === 'object') {
     if (value.__serverTimestamp === true) return serverTimestamp();
+    if (typeof value.__timestamp === 'string') {
+      const date = new Date(value.__timestamp);
+      if (Number.isNaN(date.getTime())) throw new Error(`Invalid timestamp: ${value.__timestamp}`);
+      return Timestamp.fromDate(date);
+    }
     return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, convertSentinels(item)]));
   }
   return value;
 }
 
 function isApprovalCollection() {
-  return ['deposits', 'withdrawals'].includes(state.collection);
+  return ['deposits', 'withdrawals', 'transferRequests'].includes(state.collection);
+}
+
+function validateManualRecord(data) {
+  if (!data || Array.isArray(data) || typeof data !== 'object') throw new Error('A Firestore record must be a JSON object.');
+  const numericFields = ['amount', 'iamount', 'balance', 'profit', 'loss', 'quantity', 'price'];
+  for (const field of numericFields) {
+    if (field in data && (!Number.isFinite(Number(data[field])) || Number(data[field]) < 0)) {
+      throw new Error(`${field} must be a non-negative number.`);
+    }
+  }
+  if (['deposits', 'withdrawals', 'transferRequests'].includes(state.collection) && data.status && data.status !== 'pending') {
+    throw new Error('Use the dedicated approval or rejection action to change a request status.');
+  }
+  if (state.collection === 'pnlRecords' && (!data.userId || !data.tradeId)) {
+    throw new Error('P&L records must include both userId and tradeId.');
+  }
 }
 
 function renderNavigation() {
@@ -111,7 +134,9 @@ function renderTable() {
     const approval = isApprovalCollection() && data.status === 'pending'
       ? `<button class="button primary" data-action="approve" data-id="${escapeHtml(id)}">Approve</button><button class="button secondary" data-action="reject" data-id="${escapeHtml(id)}">Reject</button>`
       : '';
-    return `<tr><td><code>${escapeHtml(id)}</code></td><td>${escapeHtml(user)}</td><td>${escapeHtml(data.status || '—')}</td><td>${escapeHtml(displayValue(amount))}</td><td>${escapeHtml(created)}</td><td><div class="row-actions">${approval}<button class="button secondary" data-action="edit" data-id="${escapeHtml(id)}">Edit</button><button class="button secondary" data-action="delete" data-id="${escapeHtml(id)}">Delete</button></div></td></tr>`;
+    const bonus = state.collection === 'users' ? `<button class="button secondary" data-action="bonus" data-id="${escapeHtml(id)}">Add bonus</button>` : '';
+    const pnl = state.collection === 'trades' && data.status === 'open' ? `<button class="button secondary" data-action="pnl" data-id="${escapeHtml(id)}">Post P&L</button>` : '';
+    return `<tr><td><code>${escapeHtml(id)}</code></td><td>${escapeHtml(user)}</td><td>${escapeHtml(data.status || '—')}</td><td>${escapeHtml(displayValue(amount))}</td><td>${escapeHtml(created)}</td><td><div class="row-actions">${approval}${bonus}${pnl}<button class="button secondary" data-action="edit" data-id="${escapeHtml(id)}">Edit</button><button class="button secondary" data-action="delete" data-id="${escapeHtml(id)}">Delete</button></div></td></tr>`;
   }).join('');
 
   document.querySelectorAll('[data-action]').forEach((button) => {
@@ -147,15 +172,27 @@ async function saveRecord(event) {
   let data;
   try {
     data = convertSentinels(JSON.parse($('#record-json').value));
+    validateManualRecord(data);
   } catch {
-    setStatus('The record must contain valid JSON.', 'error', '#app-status');
+    setStatus('The record is invalid. Check JSON, numeric fields, timestamps, and required user/trade IDs.', 'error', '#app-status');
     return;
   }
   const button = $('#save-record');
   button.disabled = true;
   try {
-    if (id) await setDoc(doc(state.db, state.collection, id), data);
-    else await addDoc(collection(state.db, state.collection), data);
+    const recordRef = id ? doc(state.db, state.collection, id) : doc(collection(state.db, state.collection));
+    const auditRef = doc(collection(state.db, 'auditLogs'));
+    const previousSnapshot = id ? await getDoc(recordRef) : null;
+    const batch = writeBatch(state.db);
+    batch.set(recordRef, data);
+    batch.set(auditRef, {
+      action: id ? 'manual_update' : 'manual_create', collection: state.collection,
+      recordId: recordRef.id, adminId: state.auth.currentUser.uid,
+      changedFields: Object.keys(data),
+      before: previousSnapshot?.exists() ? previousSnapshot.data() : null,
+      after: data, createdAt: serverTimestamp(),
+    });
+    await batch.commit();
     $('#record-dialog').close();
     setStatus('Record saved in Firebase.', 'success', '#app-status');
     await loadCollection();
@@ -170,10 +207,18 @@ async function handleAction(action, id) {
   const row = state.rows.find((item) => item.id === id);
   if (!row) return;
   if (action === 'edit') return openEditor(id);
+  if (action === 'bonus') return openBonusEditor(id);
+  if (action === 'pnl') return openPnlEditor(id);
   if (action === 'delete') {
     if (!window.confirm(`Delete ${state.collection}/${id} from Firebase?`)) return;
     try {
-      await deleteDoc(doc(state.db, state.collection, id));
+      const batch = writeBatch(state.db);
+      batch.delete(doc(state.db, state.collection, id));
+      batch.set(doc(collection(state.db, 'auditLogs')), {
+        action: 'manual_delete', collection: state.collection, recordId: id,
+        adminId: state.auth.currentUser.uid, deletedRecord: row.data, createdAt: serverTimestamp(),
+      });
+      await batch.commit();
       setStatus('Record deleted from Firebase.', 'success', '#app-status');
       await loadCollection();
     } catch (error) {
@@ -194,6 +239,7 @@ async function handleAction(action, id) {
 }
 
 async function settleRequestAtomically(id, nextStatus) {
+  if (state.collection === 'transferRequests') return settleTransferAtomically(id, nextStatus);
   const requestRef = doc(state.db, state.collection, id);
   const transactionRef = doc(collection(state.db, 'transactions'));
   const auditRef = doc(collection(state.db, 'auditLogs'));
@@ -241,6 +287,129 @@ async function settleRequestAtomically(id, nextStatus) {
       userId, amount: signedAmount, balanceBefore, balanceAfter,
       adminId: state.auth.currentUser.uid, createdAt: now,
     });
+  });
+}
+
+function openBonusEditor(userId) {
+  $('#bonus-form').reset();
+  $('#bonus-user-id').value = userId;
+  $('#bonus-dialog').showModal();
+}
+
+function openPnlEditor(tradeId) {
+  const trade = state.rows.find((item) => item.id === tradeId)?.data || {};
+  $('#pnl-form').reset();
+  $('#pnl-trade-id').value = tradeId;
+  $('#pnl-user-id').value = trade.userId || '';
+  $('#pnl-dialog').showModal();
+}
+
+async function postBonus(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const amount = Number(form.elements.amount.value);
+  const userId = form.elements.userId.value;
+  if (!Number.isFinite(amount) || amount <= 0 || !userId) return setStatus('Bonus amount and user ID are required.', 'error', '#app-status');
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  try {
+    const userRef = doc(state.db, 'users', userId);
+    const transactionRef = doc(collection(state.db, 'transactions'));
+    const auditRef = doc(collection(state.db, 'auditLogs'));
+    await runTransaction(state.db, async (transaction) => {
+      const userSnapshot = await transaction.get(userRef);
+      if (!userSnapshot.exists()) throw new Error('User profile does not exist.');
+      const before = Number(userSnapshot.data().balance);
+      if (!Number.isFinite(before)) throw new Error('User balance is missing or invalid.');
+      const after = before + amount;
+      const now = serverTimestamp();
+      transaction.update(userRef, { balance: after, updatedAt: now });
+      transaction.set(transactionRef, { userId, type: 'bonus', amount, balanceBefore: before, balanceAfter: after, note: form.elements.note.value.trim() || null, status: 'posted', createdBy: state.auth.currentUser.uid, createdAt: now });
+      transaction.set(auditRef, { action: 'bonus_posted', collection: 'users', recordId: userId, userId, amount, balanceBefore: before, balanceAfter: after, adminId: state.auth.currentUser.uid, createdAt: now });
+    });
+    $('#bonus-dialog').close();
+    setStatus('Bonus posted with an atomic balance, ledger, and audit update.', 'success', '#app-status');
+    await loadCollection();
+  } catch (error) { setStatus(error.message || 'Unable to post bonus.', 'error', '#app-status'); }
+  finally { button.disabled = false; }
+}
+
+async function postPnl(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const tradeId = form.elements.tradeId.value;
+  const userId = form.elements.userId.value;
+  const profit = Number(form.elements.profit.value || 0);
+  const loss = Number(form.elements.loss.value || 0);
+  if (!tradeId || !userId || profit < 0 || loss < 0 || (profit === 0 && loss === 0)) return setStatus('Trade, user, and a positive profit or loss value are required.', 'error', '#app-status');
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  try {
+    const tradeRef = doc(state.db, 'trades', tradeId);
+    const pnlRef = doc(collection(state.db, 'pnlRecords'));
+    const auditRef = doc(collection(state.db, 'auditLogs'));
+    await runTransaction(state.db, async (transaction) => {
+      const tradeSnapshot = await transaction.get(tradeRef);
+      if (!tradeSnapshot.exists()) throw new Error('The trade no longer exists.');
+      if (tradeSnapshot.data().status !== 'open') throw new Error('P&L can only be posted to an open trade.');
+      const now = serverTimestamp();
+      transaction.set(pnlRef, { userId, tradeId, profit, loss, status: 'posted', note: form.elements.note.value.trim() || null, createdBy: state.auth.currentUser.uid, createdAt: now });
+      transaction.update(tradeRef, { realizedProfit: profit, realizedLoss: loss, pnlRecordId: pnlRef.id, pnlStatus: 'posted', updatedAt: now });
+      transaction.set(auditRef, { action: 'trade_pnl_posted', collection: 'trades', recordId: tradeId, userId, profit, loss, pnlRecordId: pnlRef.id, adminId: state.auth.currentUser.uid, createdAt: now });
+    });
+    $('#pnl-dialog').close();
+    setStatus('Trade-linked P&L posted and audited.', 'success', '#app-status');
+    await loadCollection();
+  } catch (error) { setStatus(error.message || 'Unable to post P&L.', 'error', '#app-status'); }
+  finally { button.disabled = false; }
+}
+
+async function settleTransferAtomically(id, nextStatus) {
+  const requestRef = doc(state.db, 'transferRequests', id);
+  const initialSnapshot = await getDoc(requestRef);
+  if (!initialSnapshot.exists()) throw new Error('The transfer request no longer exists.');
+  const initial = initialSnapshot.data();
+  const recipientValue = String(initial.recipientUserId || initial.recipient || '').trim();
+  if (!recipientValue) throw new Error('The transfer has no recipient.');
+  let recipientId = initial.recipientUserId || recipientValue;
+  if (!initial.recipientUserId && recipientValue.includes('@')) {
+    const matches = await getDocs(query(collection(state.db, 'users'), where('email', '==', recipientValue)));
+    if (matches.empty) throw new Error('No user was found for the recipient email.');
+    recipientId = matches.docs[0].id;
+  }
+  const senderId = initial.userId;
+  if (!senderId || senderId === recipientId) throw new Error('The transfer sender and recipient must be different users.');
+  const senderRef = doc(state.db, 'users', senderId);
+  const recipientRef = doc(state.db, 'users', recipientId);
+  const debitRef = doc(collection(state.db, 'transactions'));
+  const creditRef = doc(collection(state.db, 'transactions'));
+  const auditRef = doc(collection(state.db, 'auditLogs'));
+  await runTransaction(state.db, async (transaction) => {
+    const requestSnapshot = await transaction.get(requestRef);
+    const senderSnapshot = await transaction.get(senderRef);
+    const recipientSnapshot = await transaction.get(recipientRef);
+    if (!requestSnapshot.exists() || requestSnapshot.data().status !== 'pending') throw new Error('This transfer has already been reviewed.');
+    if (!senderSnapshot.exists() || !recipientSnapshot.exists()) throw new Error('Sender or recipient profile does not exist.');
+    const now = serverTimestamp();
+    if (nextStatus === 'rejected') {
+      transaction.update(requestRef, { status: 'rejected', reviewedBy: state.auth.currentUser.uid, reviewedAt: now });
+      transaction.set(auditRef, { action: 'transfer_rejected', collection: 'transferRequests', recordId: id, userId: senderId, recipientId, adminId: state.auth.currentUser.uid, createdAt: now });
+      return;
+    }
+    const amount = Number(initial.amount);
+    const before = Number(senderSnapshot.data().balance);
+    const recipientBefore = Number(recipientSnapshot.data().balance);
+    if (!Number.isFinite(amount) || amount <= 0) throw new Error('Transfer amount must be positive.');
+    if (!Number.isFinite(before) || !Number.isFinite(recipientBefore)) throw new Error('Sender or recipient balance is invalid.');
+    if (before < amount) throw new Error('Transfer rejected: sender balance is insufficient.');
+    const after = before - amount;
+    const recipientAfter = recipientBefore + amount;
+    transaction.update(senderRef, { balance: after, updatedAt: now });
+    transaction.update(recipientRef, { balance: recipientAfter, updatedAt: now });
+    transaction.update(requestRef, { status: 'approved', reviewedBy: state.auth.currentUser.uid, reviewedAt: now, recipientUserId: recipientId });
+    transaction.set(debitRef, { userId: senderId, type: 'transfer_debit', amount: -amount, balanceBefore: before, balanceAfter: after, relatedRequestId: id, status: 'posted', createdBy: state.auth.currentUser.uid, createdAt: now });
+    transaction.set(creditRef, { userId: recipientId, type: 'transfer_credit', amount, balanceBefore: recipientBefore, balanceAfter: recipientAfter, relatedRequestId: id, status: 'posted', createdBy: state.auth.currentUser.uid, createdAt: now });
+    transaction.set(auditRef, { action: 'transfer_approved', collection: 'transferRequests', recordId: id, userId: senderId, recipientId, amount, adminId: state.auth.currentUser.uid, createdAt: now });
   });
 }
 
@@ -295,5 +464,7 @@ $('#login-form').addEventListener('submit', async (event) => {
 $('#sign-out').addEventListener('click', () => signOut(state.auth));
 $('#new-record').addEventListener('click', () => openEditor());
 $('#record-form').addEventListener('submit', saveRecord);
+$('#bonus-form').addEventListener('submit', postBonus);
+$('#pnl-form').addEventListener('submit', postPnl);
 
 initialize().catch((error) => setStatus(error.message || 'Unable to initialize Firebase.'));

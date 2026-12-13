@@ -48,10 +48,12 @@
       <input type="hidden" id="record-id">
       <label for="record-json">Document JSON</label>
       <textarea id="record-json" rows="18" spellcheck="false" required></textarea>
-      <p class="muted small">Use <code>{"__serverTimestamp": true}</code> for server timestamps. Financial balances and approvals should be edited only by authorized admins.</p>
+      <p class="muted small">Use <code>{"__serverTimestamp": true}</code> for the current server time or <code>{"__timestamp": "2026-01-15T12:00:00Z"}</code> for an explicitly backdated Firestore Timestamp. Financial balances and approvals should use the dedicated audited actions.</p>
       <div class="dialog-actions"><button value="cancel" class="button secondary">Cancel</button><button id="save-record" class="button primary" value="default">Save record</button></div>
     </form>
   </dialog>
+  <dialog id="bonus-dialog"><form class="dialog-card" id="bonus-form"><h2>Post bonus</h2><input id="bonus-user-id" name="userId" type="hidden"><label>Amount</label><input name="amount" type="number" min="0.01" step="0.01" required><label>Reason</label><textarea name="note" rows="4" required></textarea><div class="dialog-actions"><button type="button" class="button secondary" onclick="this.closest('dialog').close()">Cancel</button><button type="submit" class="button primary">Post bonus</button></div></form></dialog>
+  <dialog id="pnl-dialog"><form class="dialog-card" id="pnl-form"><h2>Post trade P&amp;L</h2><input id="pnl-trade-id" name="tradeId" type="hidden"><input id="pnl-user-id" name="userId" type="hidden"><label>Profit</label><input name="profit" type="number" min="0" step="0.01" value="0"><label>Loss</label><input name="loss" type="number" min="0" step="0.01" value="0"><label>Note</label><textarea name="note" rows="3"></textarea><div class="dialog-actions"><button type="button" class="button secondary" onclick="this.closest('dialog').close()">Cancel</button><button type="submit" class="button primary">Post P&amp;L</button></div></form></dialog>
   <script type="module" src="admin.js"></script>
 </body>
 </html>
