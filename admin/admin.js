@@ -39,7 +39,8 @@ const collections = [
   ['auditLogs', 'Audit logs', 'Admin-only operational history'],
 ];
 
-const state = { auth: null, db: null, collection: 'users', rows: [] };
+const state = { auth: null, db: null, config: null, collection: 'users', rows: [] };
+let authReady;
 const $ = (selector) => document.querySelector(selector);
 
 function setStatus(message, kind = 'error', target = '#auth-status') {
@@ -420,42 +421,67 @@ async function loadConfig() {
   return config;
 }
 
+function firebaseErrorMessage(error) {
+  const code = error?.code || '';
+  if (code === 'auth/invalid-credential' || code === 'auth/invalid-login-credentials' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+    return 'Invalid admin email or password.';
+  }
+  if (code === 'auth/too-many-requests') return 'Too many sign-in attempts. Wait a few minutes and try again.';
+  if (code === 'auth/network-request-failed') return 'Firebase could not be reached. Check the connection and try again.';
+  return error?.message || 'Unable to sign in to Firebase.';
+}
+
 async function initialize() {
   const config = await loadConfig();
+  state.config = config;
   const app = initializeApp(config);
   state.auth = getAuth(app);
   await setPersistence(state.auth, inMemoryPersistence);
   state.db = getFirestore(app);
 
   onAuthStateChanged(state.auth, async (user) => {
-    if (!user) {
+    try {
+      if (!user) {
+        $('#login-screen').hidden = false;
+        $('#admin-app').hidden = true;
+        return;
+      }
+      const token = await user.getIdTokenResult(true);
+      if (token.claims.admin !== true) {
+        await signOut(state.auth);
+        setStatus(`The signed-in account ${user.email || user.uid} is authenticated but does not have the admin: true claim in Firebase project ${config.projectId}.`);
+        return;
+      }
+      $('#login-screen').hidden = true;
+      $('#admin-app').hidden = false;
+      $('#admin-email').textContent = user.email || user.uid;
+      renderNavigation();
+      await loadCollection();
+    } catch (error) {
       $('#login-screen').hidden = false;
       $('#admin-app').hidden = true;
-      return;
+      setStatus(firebaseErrorMessage(error));
     }
-    const token = await user.getIdTokenResult(true);
-    if (token.claims.admin !== true) {
-      await signOut(state.auth);
-      setStatus(`The signed-in account ${user.email || user.uid} does not have admin authorization in Firebase project ${config.projectId}.`);
-      return;
-    }
-    $('#login-screen').hidden = true;
-    $('#admin-app').hidden = false;
-    $('#admin-email').textContent = user.email || user.uid;
-    renderNavigation();
-    await loadCollection();
   });
 }
+
+authReady = initialize().catch((error) => {
+  setStatus(firebaseErrorMessage(error));
+  return null;
+});
 
 $('#login-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
   const button = form.querySelector('button');
   button.disabled = true;
+  setStatus('Connecting to Firebase…', 'success');
   try {
+    await authReady;
+    if (!state.auth) throw new Error('Firebase Auth is not ready. Refresh the page and try again.');
     await signInWithEmailAndPassword(state.auth, form.email.value.trim(), form.password.value);
   } catch (error) {
-    setStatus(error.code === 'auth/invalid-credential' ? 'Invalid admin email or password.' : error.message);
+    setStatus(firebaseErrorMessage(error));
   } finally {
     button.disabled = false;
   }
@@ -466,5 +492,3 @@ $('#new-record').addEventListener('click', () => openEditor());
 $('#record-form').addEventListener('submit', saveRecord);
 $('#bonus-form').addEventListener('submit', postBonus);
 $('#pnl-form').addEventListener('submit', postPnl);
-
-initialize().catch((error) => setStatus(error.message || 'Unable to initialize Firebase.'));
