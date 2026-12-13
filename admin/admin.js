@@ -3,6 +3,7 @@ import {
   getAuth,
   inMemoryPersistence,
   onAuthStateChanged,
+  sendPasswordResetEmail,
   setPersistence,
   signInWithEmailAndPassword,
   signOut,
@@ -435,9 +436,10 @@ async function syncAuthUsers() {
 
 function firebaseErrorMessage(error) {
   const code = error?.code || '';
-  if (code === 'auth/invalid-credential' || code === 'auth/invalid-login-credentials' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
-    return 'Invalid admin email or password.';
-  }
+  if (code === 'auth/invalid-credential' || code === 'auth/invalid-login-credentials' || code === 'auth/wrong-password') return 'Firebase rejected this email/password. Confirm that the admin account exists under Authentication → Users in project vantageoptions-c3da4, then reset its password if needed.';
+  if (code === 'auth/user-not-found') return 'No Firebase Auth account exists for this email in project vantageoptions-c3da4. Create the admin account in Firebase Authentication → Users first.';
+  if (code === 'auth/invalid-email') return 'Enter the exact email address of the Firebase Auth admin account.';
+  if (code === 'auth/operation-not-allowed') return 'Email/password sign-in is disabled. Enable it in Firebase Console → Authentication → Sign-in method.';
   if (code === 'auth/too-many-requests') return 'Too many sign-in attempts. Wait a few minutes and try again.';
   if (code === 'auth/network-request-failed') return 'Firebase could not be reached. Check the connection and try again.';
   return error?.message || 'Unable to sign in to Firebase.';
@@ -520,6 +522,26 @@ $('#login-form').addEventListener('submit', async (event) => {
       15000,
       'Firebase sign-in timed out. Confirm the Firebase Auth domain is authorized and try again.',
     );
+  } catch (error) {
+    setStatus(firebaseErrorMessage(error));
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$('#reset-password').addEventListener('click', async () => {
+  const email = $('#email').value.trim();
+  if (!email) {
+    setStatus('Enter the Firebase admin email first, then choose Reset password.');
+    $('#email').focus();
+    return;
+  }
+  const button = $('#reset-password');
+  button.disabled = true;
+  try {
+    await withTimeout(authReady, 15000, 'Firebase initialization timed out.');
+    await withTimeout(sendPasswordResetEmail(state.auth, email), 15000, 'Password reset request timed out.');
+    setStatus(`Password reset instructions were sent to ${email}. Check that inbox and spam folder.`, 'success');
   } catch (error) {
     setStatus(firebaseErrorMessage(error));
   } finally {
