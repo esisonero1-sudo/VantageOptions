@@ -21,7 +21,9 @@ async function requireAdmin(req, app) {
   const header = req.headers.authorization || '';
   if (!header.startsWith('Bearer ')) throw new Error('Missing Firebase ID token.');
   const token = await admin.auth(app).verifyIdToken(header.slice(7), true);
-  if (token.admin !== true) throw new Error('Admin authorization required.');
+  if (token.admin === true) return token;
+  const adminProfile = await admin.firestore(app).collection('admins').doc(token.uid).get();
+  if (!adminProfile.exists || adminProfile.data().active === false) throw new Error('Admin authorization required: no active admins/{uid} profile was found.');
   return token;
 }
 

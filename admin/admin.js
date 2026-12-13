@@ -474,9 +474,12 @@ async function initialize() {
         15000,
         'Firebase authorization timed out. Check the Firebase Auth domain and network connection, then try again.',
       );
-      if (token.claims.admin !== true) {
+      const adminProfile = await getDoc(doc(state.db, 'admins', user.uid));
+      const hasAdminClaim = token.claims.admin === true;
+      const hasActiveAdminProfile = adminProfile.exists() && adminProfile.data().active !== false;
+      if (!hasAdminClaim && !hasActiveAdminProfile) {
         await signOut(state.auth);
-        setStatus(`The signed-in account ${user.email || user.uid} is authenticated but does not have the admin: true claim in Firebase project ${config.projectId}.`);
+        setStatus(`The signed-in account ${user.email || user.uid} is authenticated, but no active admins/${user.uid} document was found in Firebase project ${config.projectId}.`);
         return;
       }
       $('#login-screen').hidden = true;

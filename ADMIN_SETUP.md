@@ -6,7 +6,7 @@ The admin console lives under `/admin` and is designed to be deployed as a separ
 
 1. Create a second Vercel project from the same GitHub repository.
 2. Set **Root Directory** to `admin`.
-3. Use the default static deployment settings; the `admin/api/firebase-config.js` file supplies the Firebase public configuration.
+3. Use the default deployment settings; the `admin/api/firebase-config.js` file supplies the Firebase public configuration and `admin/api/admin/sync-users.js` provides the protected Auth-user synchronization endpoint.
 4. Add the same Firebase web environment variables used by the user app:
 
 ```env
@@ -34,7 +34,7 @@ Paste the complete downloaded service-account JSON as the value, preserving esca
 
 ## Create an admin account correctly
 
-Firebase Authentication, not Firestore, authenticates email and password. Create the admin email/password user in **Firebase Console → Authentication → Users**. Then set the custom claim from trusted server-side code. A Firestore document alone cannot grant admin access.
+Firebase Authentication verifies the email and password. Admin authorization is then checked against an active `admins/{uid}` Firestore document matching the authenticated Firebase UID. A custom `admin: true` claim remains supported as an optional trusted override, but a document in the ordinary `users` collection is not an admin record.
 
 Example using the Firebase Admin SDK in a trusted environment:
 
@@ -58,7 +58,7 @@ admins/{uid}
   createdAt: serverTimestamp()
 ```
 
-The `admins` document is metadata only. The security boundary is the Firebase Auth custom claim `admin: true`.
+The `admins` document is the admin authorization record. Its document ID must equal the Firebase Auth UID, and `active: false` disables access. Only a trusted server or an already authorized admin claim can create or modify admin records.
 
 ## User documents
 

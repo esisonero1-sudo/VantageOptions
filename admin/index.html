@@ -15,7 +15,7 @@
     <section class="auth-card">
       <span class="eyebrow">Restricted access</span>
       <h1>VantageOptions Admin</h1>
-      <p>Sign in with a Firebase account that has the <code>admin: true</code> custom claim.</p>
+      <p>Sign in with a Firebase account whose UID has an active <code>admins/{uid}</code> profile in Firestore.</p>
       <div id="auth-status" class="status error" hidden role="alert"></div>
       <form id="login-form" method="post" action="/admin/" onsubmit="return false" autocomplete="off">
         <label for="email">Admin email</label>
