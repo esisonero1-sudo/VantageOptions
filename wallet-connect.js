@@ -1,8 +1,9 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getAuth, inMemoryPersistence, onAuthStateChanged, setPersistence } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { browserLocalPersistence, getAuth, onAuthStateChanged, setPersistence } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { addDoc, collection, getDocs, getFirestore, query, serverTimestamp, where } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const statusNode = document.querySelector('[data-wallet-status]');
+const listNode = document.querySelector('[data-wallet-list]');
 let db;
 let currentUser;
 
@@ -12,66 +13,93 @@ function status(message, error = false) {
   statusNode.className = `status ${error ? 'error' : 'success'}`;
 }
 
-async function config() {
+function escapeHtml(value) {
+  return String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;');
+}
+
+async function loadConfig() {
   const response = await fetch('/api/firebase-config', { headers: { Accept: 'application/json' } });
   const body = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(body.error || 'Firebase is not configured.');
   return body;
 }
 
+function providerFor(label) {
+  const providers = window.ethereum?.providers;
+  if (Array.isArray(providers)) {
+    const matchers = {
+      'MetaMask': (p) => p.isMetaMask && !p.isBraveWallet,
+      'Coinbase Wallet': (p) => p.isCoinbaseWallet,
+      'Trust Wallet': (p) => p.isTrust,
+      'Binance Web3 Wallet': (p) => p.isBinance,
+      'Exodus': (p) => p.isExodus,
+    };
+    const match = providers.find(matchers[label] || (() => false));
+    if (match) return match;
+  }
+  return window.ethereum;
+}
+
 async function saveWallet(wallet) {
   if (!currentUser) throw new Error('Sign in before connecting a wallet.');
   const existing = await getDocs(query(collection(db, 'wallets'), where('userId', '==', currentUser.uid)));
-  if (existing.docs.some((item) => item.data().address === wallet.address)) {
-    status('This wallet is already connected to your Firebase account.');
+  if (existing.docs.some((item) => item.data().address === wallet.address && item.data().chainId === wallet.chainId)) {
+    status('This wallet address is already connected to your Firebase account.');
     return;
   }
   await addDoc(collection(db, 'wallets'), {
     userId: currentUser.uid,
-    ...wallet,
+    label: wallet.label,
+    providerType: wallet.providerType,
+    address: wallet.address,
+    chainId: wallet.chainId || null,
+    network: wallet.network || null,
     status: 'connected',
     createdAt: serverTimestamp(),
   });
-  status(`${wallet.label} connected. The connection record is stored in Firebase.`);
+  status(`${wallet.label} connected. Only its public address and network metadata were saved.`);
   await loadWallets();
 }
 
 async function connectEvm(label) {
-  if (!window.ethereum) throw new Error(`No EVM wallet provider detected. Open this page inside ${label} or install its browser extension.`);
-  const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
-  if (!accounts?.[0]) throw new Error('The wallet did not return an account.');
-  const chainId = await window.ethereum.request({ method: 'eth_chainId' });
-  await saveWallet({ label, providerType: 'EVM / EIP-1193', address: accounts[0], chainId });
+  const provider = providerFor(label);
+  if (!provider?.request) throw new Error(`No ${label} provider detected. Install its extension or open this page in its wallet browser.`);
+  const accounts = await provider.request({ method: 'eth_requestAccounts' });
+  if (!accounts?.[0]) throw new Error('The wallet did not return a public account.');
+  const chainId = await provider.request({ method: 'eth_chainId' });
+  await saveWallet({ label, providerType: 'EVM / EIP-1193', address: accounts[0], chainId, network: `EVM network ${chainId}` });
 }
 
 async function connectPhantom() {
   const provider = window.phantom?.solana || window.solana;
-  if (!provider?.isPhantom) throw new Error('Phantom was not detected. Install Phantom or open this page in its in-app browser.');
+  if (!provider?.isPhantom || typeof provider.connect !== 'function') throw new Error('Phantom was not detected. Install Phantom or open this page in its in-app browser.');
   const response = await provider.connect();
-  await saveWallet({ label: 'Phantom', providerType: 'Solana', address: response.publicKey.toString() });
+  const address = response?.publicKey?.toString();
+  if (!address) throw new Error('Phantom did not return a public address.');
+  await saveWallet({ label: 'Phantom', providerType: 'Solana', address, network: 'Solana' });
 }
 
 async function loadWallets() {
   if (!currentUser) return;
   const snapshot = await getDocs(query(collection(db, 'wallets'), where('userId', '==', currentUser.uid)));
-  const list = document.querySelector('[data-wallet-list]');
   if (!snapshot.size) {
-    list.innerHTML = '<p class="muted">No wallets connected yet.</p>';
+    listNode.innerHTML = '<p class="muted">No wallets connected yet.</p>';
     return;
   }
-  list.innerHTML = snapshot.docs.map((item) => {
+  listNode.innerHTML = snapshot.docs.map((item) => {
     const wallet = item.data();
-    return `<div class="wallet-record"><div><strong>${wallet.label || 'Wallet'}</strong><span class="muted">${wallet.providerType || ''}</span></div><code>${wallet.address || ''}</code></div>`;
+    return `<div class="wallet-record"><div><strong>${escapeHtml(wallet.label || 'Wallet')}</strong><span class="muted">${escapeHtml(wallet.providerType || '')} · ${escapeHtml(wallet.network || wallet.chainId || 'network unavailable')}</span></div><code>${escapeHtml(wallet.address || '')}</code></div>`;
   }).join('');
 }
 
 document.querySelectorAll('[data-wallet]').forEach((button) => {
   button.addEventListener('click', async () => {
+    if (!currentUser) return status('Sign in to VantageOptions before connecting a wallet.', true);
     button.disabled = true;
     try {
       if (button.dataset.wallet === 'Phantom') await connectPhantom();
       else if (['WalletConnect', 'Bitcoin wallet'].includes(button.dataset.wallet)) {
-        status(`${button.dataset.wallet} is listed for compatibility, but its provider SDK is not installed in this build. Use an EVM wallet extension or configure the provider SDK before accepting connections.`, true);
+        status(`${button.dataset.wallet} is not enabled in this build. No wallet data was requested or stored.`, true);
       } else await connectEvm(button.dataset.wallet);
     } catch (error) {
       status(error.message || 'Unable to connect wallet.', true);
@@ -82,16 +110,16 @@ document.querySelectorAll('[data-wallet]').forEach((button) => {
 });
 
 try {
-  const app = initializeApp(await config());
+  const app = initializeApp(await loadConfig());
   const auth = getAuth(app);
-  await setPersistence(auth, inMemoryPersistence);
+  await setPersistence(auth, browserLocalPersistence);
   db = getFirestore(app);
   onAuthStateChanged(auth, async (user) => {
     currentUser = user;
+    document.querySelectorAll('[data-wallet]').forEach((button) => { button.disabled = !user; });
     if (!user) {
-      statusNode.hidden = false;
       status('Sign in to VantageOptions before connecting a wallet.', true);
-      document.querySelectorAll('[data-wallet]').forEach((button) => { button.disabled = true; });
+      listNode.innerHTML = '<p class="muted">Sign in to view connected wallets.</p>';
       return;
     }
     await loadWallets();

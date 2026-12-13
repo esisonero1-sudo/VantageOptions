@@ -1,6 +1,6 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {
-  getAuth, inMemoryPersistence, onAuthStateChanged, setPersistence,
+  getAuth, browserLocalPersistence, onAuthStateChanged, setPersistence,
   signInWithEmailAndPassword,
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import {
@@ -97,7 +97,7 @@ form.addEventListener('submit', async (event) => {
 try {
   const app = initializeApp(await loadConfig());
   auth = getAuth(app);
-  await setPersistence(auth, inMemoryPersistence);
+  await setPersistence(auth, browserLocalPersistence);
   db = getFirestore(app);
   onAuthStateChanged(auth, async (user) => {
     currentUser = user;

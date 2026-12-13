@@ -136,7 +136,7 @@ function renderTable() {
     const approval = isApprovalCollection() && data.status === 'pending'
       ? `<button class="button primary" data-action="approve" data-id="${escapeHtml(id)}">Approve</button><button class="button secondary" data-action="reject" data-id="${escapeHtml(id)}">Reject</button>`
       : '';
-    const bonus = state.collection === 'users' ? `<button class="button secondary" data-action="bonus" data-id="${escapeHtml(id)}">Add bonus</button>` : '';
+    const bonus = state.collection === 'users' ? `<button class="button secondary" data-action="bonus" data-id="${escapeHtml(id)}">Add bonus</button><button class="button primary" data-action="balance" data-id="${escapeHtml(id)}">Adjust balance</button>` : '';
     const pnl = state.collection === 'trades' && data.status === 'open' ? `<button class="button secondary" data-action="pnl" data-id="${escapeHtml(id)}">Post P&L</button>` : '';
     return `<tr><td><code>${escapeHtml(id)}</code></td><td>${escapeHtml(user)}</td><td>${escapeHtml(data.status || '—')}</td><td>${escapeHtml(displayValue(amount))}</td><td>${escapeHtml(created)}</td><td><div class="row-actions">${approval}${bonus}${pnl}<button class="button secondary" data-action="edit" data-id="${escapeHtml(id)}">Edit</button><button class="button secondary" data-action="delete" data-id="${escapeHtml(id)}">Delete</button></div></td></tr>`;
   }).join('');
@@ -210,6 +210,7 @@ async function handleAction(action, id) {
   if (!row) return;
   if (action === 'edit') return openEditor(id);
   if (action === 'bonus') return openBonusEditor(id);
+  if (action === 'balance') return openBalanceEditor(id);
   if (action === 'pnl') return openPnlEditor(id);
   if (action === 'delete') {
     if (!window.confirm(`Delete ${state.collection}/${id} from Firebase?`)) return;
@@ -298,6 +299,12 @@ function openBonusEditor(userId) {
   $('#bonus-dialog').showModal();
 }
 
+function openBalanceEditor(userId) {
+  $('#balance-form').reset();
+  $('#balance-user-id').value = userId;
+  $('#balance-dialog').showModal();
+}
+
 function openPnlEditor(tradeId) {
   const trade = state.rows.find((item) => item.id === tradeId)?.data || {};
   $('#pnl-form').reset();
@@ -334,6 +341,46 @@ async function postBonus(event) {
     await loadCollection();
   } catch (error) { setStatus(error.message || 'Unable to post bonus.', 'error', '#app-status'); }
   finally { button.disabled = false; }
+}
+
+async function postBalanceAdjustment(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const userId = form.elements.userId.value.trim();
+  const amount = Number(form.elements.amount.value);
+  const direction = form.elements.direction.value;
+  const reason = form.elements.reason.value.trim();
+  if (!userId || !Number.isFinite(amount) || amount <= 0 || !['credit', 'debit'].includes(direction) || !reason) {
+    setStatus('User, a positive amount, an adjustment direction, and a reason are required.', 'error', '#app-status');
+    return;
+  }
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  try {
+    const userRef = doc(state.db, 'users', userId);
+    const transactionRef = doc(collection(state.db, 'transactions'));
+    const auditRef = doc(collection(state.db, 'auditLogs'));
+    await runTransaction(state.db, async (transaction) => {
+      const userSnapshot = await transaction.get(userRef);
+      if (!userSnapshot.exists()) throw new Error('User profile does not exist.');
+      const before = Number(userSnapshot.data().balance);
+      if (!Number.isFinite(before)) throw new Error('User balance is missing or invalid.');
+      const signedAmount = direction === 'debit' ? -amount : amount;
+      const after = before + signedAmount;
+      if (after < 0) throw new Error('The debit would make the user balance negative.');
+      const now = serverTimestamp();
+      transaction.update(userRef, { balance: after, updatedAt: now });
+      transaction.set(transactionRef, { userId, type: 'admin_balance_adjustment', direction, amount: signedAmount, balanceBefore: before, balanceAfter: after, reason, status: 'posted', createdBy: state.auth.currentUser.uid, createdAt: now });
+      transaction.set(auditRef, { action: 'balance_adjusted', collection: 'users', recordId: userId, userId, direction, amount: signedAmount, balanceBefore: before, balanceAfter: after, reason, adminId: state.auth.currentUser.uid, createdAt: now });
+    });
+    $('#balance-dialog').close();
+    setStatus('Balance adjustment posted with an atomic ledger and audit update.', 'success', '#app-status');
+    await loadCollection();
+  } catch (error) {
+    setStatus(error.message || 'Unable to adjust balance.', 'error', '#app-status');
+  } finally {
+    button.disabled = false;
+  }
 }
 
 async function postPnl(event) {
@@ -569,4 +616,5 @@ $('#sync-users').addEventListener('click', async () => {
 $('#new-record').addEventListener('click', () => openEditor());
 $('#record-form').addEventListener('submit', saveRecord);
 $('#bonus-form').addEventListener('submit', postBonus);
+$('#balance-form').addEventListener('submit', postBalanceAdjustment);
 $('#pnl-form').addEventListener('submit', postPnl);

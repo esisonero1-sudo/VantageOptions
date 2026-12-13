@@ -65,7 +65,7 @@ The wallet page supports injected EVM providers (MetaMask, Trust Wallet, Coinbas
 
 ## Admin claim
 
-The admin panel must check the Firebase Auth custom claim, not a client-editable Firestore role. A trusted server-side script will eventually set the claim:
+The admin panel accepts either an active `admins/{uid}` profile or the optional Firebase Auth custom claim. The `admins` profile is checked directly by the admin UI and Firestore rules; ordinary `users/{uid}` profiles do not grant admin access. A trusted server-side script may set the claim:
 
 ```js
 await getAuth().setCustomUserClaims(uid, { admin: true });
@@ -75,6 +75,6 @@ After setting or changing a claim, the admin user must sign out and sign in agai
 
 ## No local persistence
 
-`firebase-auth.js` calls `setPersistence(auth, inMemoryPersistence)`. This means a page refresh signs the user out rather than restoring auth from IndexedDB/local storage. That is intentional for the requested policy. The Firebase SDK itself remains the authority during the active page session.
+`firebase-auth.js` and the dashboard workflow modules call `setPersistence(auth, browserLocalPersistence)`. Firebase restores the authenticated session across page navigation and refreshes without the application storing credentials or application data in browser storage. Admin console authentication remains in-memory by design.
 
 The repository contains archived third-party captures and widgets that may use their own browser storage for themes, translation, chat, charts, or analytics. Those are not application data stores and are not used for auth, balances, trades, deposits, investments, or admin state. They should be removed or self-hosted later if a strict zero-storage browser policy must cover third-party embeds as well.
