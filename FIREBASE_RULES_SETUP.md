@@ -27,6 +27,7 @@ The repository contains the same configuration in `firebase.json`, `firestore.ru
 - `trades/{tradeId}` — user-created pending trade requests; only admins can change or delete them.
 - `deposits/{depositId}` — pending deposit requests; only admins can change or delete them.
 - `withdrawals/{withdrawalId}` — pending withdrawal requests; only admins can change or delete them.
+- `transferRequests/{transferId}` — pending internal transfer requests; submitting one does not change balances.
 - `investments/{investmentId}` — pending investment requests; only admins can change or delete them.
 - `botInvestments/{botInvestmentId}` — pending bot requests; only admins can change or delete them.
 - `copySubscriptions/{subscriptionId}` — pending copy-trading requests; only admins can change or delete them.

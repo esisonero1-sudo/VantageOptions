@@ -24,6 +24,7 @@ const collections = [
   ['admins', 'Admins', 'Admin profile metadata; claims remain in Firebase Auth'],
   ['deposits', 'Deposits', 'Deposit requests awaiting review'],
   ['withdrawals', 'Withdrawals', 'Withdrawal requests awaiting review'],
+  ['transferRequests', 'Transfer requests', 'Internal transfer requests awaiting review'],
   ['wallets', 'Wallets', 'User wallet connections'],
   ['trades', 'Trades', 'Trade requests and executed trade records'],
   ['transactions', 'Transactions', 'Account transaction history'],

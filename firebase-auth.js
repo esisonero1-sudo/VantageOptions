@@ -8,6 +8,7 @@ import {
   signInWithEmailAndPassword,
   updateProfile,
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { doc, getFirestore, serverTimestamp, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const DASHBOARD_URL = '/dashboard.html';
 
@@ -89,6 +90,14 @@ async function handleRegistration(form, auth) {
     const credential = await createUserWithEmailAndPassword(auth, email, password);
     const displayName = form.elements.name?.value.trim() || form.elements.username?.value.trim();
     if (displayName) await updateProfile(credential.user, { displayName });
+    await setDoc(doc(getFirestore(auth.app), 'users', credential.user.uid), {
+      uid: credential.user.uid,
+      email: credential.user.email || email,
+      displayName: displayName || null,
+      status: 'active',
+      balance: 0,
+      createdAt: serverTimestamp(),
+    });
     window.location.replace(DASHBOARD_URL);
   } catch (error) {
     setStatus(friendlyError(error));

@@ -71,6 +71,7 @@ The current admin interface supports Firebase-backed CRUD for:
 
 - users and admin metadata
 - deposits and withdrawals
+- internal transfer requests
 - trades
 - transactions
 - profit/loss records

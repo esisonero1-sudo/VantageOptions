@@ -1,29 +1,18 @@
-<!doctype html><html lang="en" class="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Deposit funds | VantageOptions</title><script src="https://cdn.tailwindcss.com"></script><script>tailwind.config={darkMode:'class',theme:{extend:{colors:{primary:{500:'#c1121f',600:'#a30f1a',700:'#1a1a1a'}}}}}</script></head><body class="min-h-screen bg-black text-gray-100"><header class="border-b border-gray-800 bg-zinc-950"><div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5"><a href="/dashboard.html" class="font-semibold tracking-tight text-white">VantageOptions <span class="text-sm font-normal text-gray-400">Professional Trading</span></a><nav class="flex gap-4 text-sm text-gray-300"><a href="/dashboard.html" class="hover:text-red-400">Dashboard</a><a href="/market.html" class="hover:text-red-400">Markets</a><a href="/contact.html" class="hover:text-red-400">Support</a></nav></div></header><main class="mx-auto max-w-6xl px-6 py-16"><div class="max-w-3xl rounded-2xl border border-gray-800 bg-zinc-950 p-8 shadow-2xl"><p class="mb-3 text-sm font-medium uppercase tracking-[.2em] text-red-400">VantageOptions account area</p><h1 class="text-3xl font-semibold text-white">Deposit funds</h1><p class="mt-4 leading-7 text-gray-300">This section is included in the VantageOptions navigation and is ready for the corresponding account workflow. The visual layout and navigation are preserved in this preview while live account actions remain connected to the application backend.</p><div class="mt-8 flex flex-wrap gap-3"><a href="/dashboard.html" class="rounded-lg bg-red-600 px-4 py-2 font-medium text-white hover:bg-red-700">Back to dashboard</a><a href="/contact.html" class="rounded-lg border border-gray-700 px-4 py-2 font-medium text-gray-200 hover:border-red-500">Contact support</a></div></div></main>
-<script>
-// Firebase-ready identity hook: preview defaults to User; authenticated integrations can provide a displayName.
-(function () {
-  function getDisplayName() {
-    var candidates = [];
-    if (window.currentUser && window.currentUser.displayName) candidates.push(window.currentUser.displayName);
-    if (window.authUser && window.authUser.displayName) candidates.push(window.authUser.displayName);
-    if (window.firebaseUser && window.firebaseUser.displayName) candidates.push(window.firebaseUser.displayName);
-    try {
-      if (window.firebase && typeof window.firebase.auth === 'function' && window.firebase.auth().currentUser) {
-        candidates.push(window.firebase.auth().currentUser.displayName);
-      }
-    } catch (e) {}
-    for (var i = 0; i < candidates.length; i++) {
-      if (typeof candidates[i] === 'string' && candidates[i].trim()) return candidates[i].trim();
-    }
-    return 'User';
-  }
-  function updateUserName() {
-    var name = getDisplayName();
-    document.querySelectorAll('[data-user-name]').forEach(function (node) { node.textContent = name; });
-  }
-  window.vantageSetUser = function (user) { window.currentUser = user || null; updateUserName(); };
-  document.addEventListener('DOMContentLoaded', updateUserName);
-  window.addEventListener('firebase-auth-ready', updateUserName);
-})();
-</script>
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deposit funds | VantageOptions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{background:#050505;color:#f3f4f6}.panel{background:#111;border:1px solid #27272a;border-radius:1rem;padding:2rem;max-width:720px;margin:auto}.field{display:grid;gap:.45rem;margin-top:1rem}input,select,textarea{background:#09090b;border:1px solid #3f3f46;border-radius:.5rem;padding:.7rem;color:#fff;width:100%}button,.button{border:0;border-radius:.5rem;padding:.7rem 1rem;background:#dc2626;color:white;font-weight:600;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.secondary{background:transparent;border:1px solid #52525b}.status{padding:.8rem;border-radius:.5rem;margin:1rem 0}.status.success{background:#14532d;color:#bbf7d0}.status.error{background:#7f1d1d;color:#fecaca}.muted{color:#a1a1aa}.history{list-style:none;padding:0;display:grid;gap:.6rem}.history li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid #27272a;padding:.65rem 0}.history strong{text-transform:capitalize;color:#fca5a5}
+  </style>
+</head>
+<body data-funds-page="deposit">
+  <header style="border-bottom:1px solid #27272a;padding:1.25rem 1.5rem"><div style="max-width:1100px;margin:auto;display:flex;justify-content:space-between;gap:1rem"><a href="/dashboard.html" style="color:#fff;text-decoration:none;font-weight:700">VantageOptions</a><nav style="display:flex;gap:1rem"><a href="/dashboard.html" class="muted">Dashboard</a><a href="/dashboard/withdrawals.html" class="muted">Withdraw</a></nav></div></header>
+  <main style="padding:3rem 1rem"><section class="panel"><p style="color:#f87171;text-transform:uppercase;letter-spacing:.15em;font-size:.8rem">Wallet & funds</p><h1>Deposit funds</h1><p class="muted">Submit a deposit request. Your balance changes only after an authorized admin approves it.</p><div data-status hidden></div>
+    <div data-auth-required><h2>Sign in to continue</h2><p class="muted">This page does not store credentials locally. Sign in with Firebase to submit a request.</p><form data-login-form><div class="field"><label>Email</label><input name="email" type="email" required autocomplete="username"></div><div class="field"><label>Password</label><input name="password" type="password" required autocomplete="current-password"></div><button style="margin-top:1rem" type="submit">Sign in</button></form></div>
+    <form data-request-form hidden><p class="muted">Signed in as <span data-account-email></span></p><div class="field"><label for="amount">Amount</label><input id="amount" name="amount" type="number" min="0.01" step="0.01" required></div><div class="field"><label for="currency">Currency</label><select id="currency" name="currency"><option>USD</option><option>USDT</option><option>BTC</option><option>ETH</option></select></div><div class="field"><label for="method">Deposit method</label><select id="method" name="method"><option>Bank transfer</option><option>Crypto wallet</option><option>Card</option></select></div><div class="field"><label for="walletAddress">Wallet or payment reference (optional)</label><input id="walletAddress" name="walletAddress" autocomplete="off"></div><div class="field"><label for="note">Note (optional)</label><textarea id="note" name="note" rows="3"></textarea></div><button style="margin-top:1rem" type="submit">Submit deposit request</button></form>
+    <h2 style="margin-top:2.5rem">Your deposit requests</h2><ul data-history class="history"><li class="muted">Sign in to load your requests.</li></ul><div style="display:flex;gap:.75rem;margin-top:2rem"><a class="button secondary" href="/dashboard.html">Back to dashboard</a><a class="button secondary" href="/contact.html">Contact support</a></div>
+  </section></main><script type="module" src="/dashboard/funds.js"></script>
 </body></html>
