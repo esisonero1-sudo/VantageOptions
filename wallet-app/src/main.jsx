@@ -13,8 +13,8 @@ import { browserLocalPersistence, getAuth, onAuthStateChanged, setPersistence, s
 import { addDoc, collection, getFirestore, serverTimestamp } from 'firebase/firestore';
 import './styles.css';
 
-const projectId = import.meta.env.VITE_REOWN_PROJECT_ID || '';
-const privyAppId = import.meta.env.VITE_PRIVY_APP_ID || '';
+const projectId = window.__VANTAGE_REOWN_PROJECT_ID || import.meta.env.VITE_REOWN_PROJECT_ID || '';
+const privyAppId = window.__VANTAGE_PRIVY_APP_ID || import.meta.env.VITE_PRIVY_APP_ID || '';
 const queryClient = new QueryClient();
 const networks = [mainnet, bsc, polygon, base, solana, bitcoin];
 const metadata = {
@@ -51,7 +51,7 @@ function FirebaseLink({ address, namespace, chainId, onStatus }) {
 
   async function saveAddress() {
     if (!authUser) throw new Error('Sign in to VantageOptions before saving a wallet connection.');
-    await addDoc(collection(window.__vantageFirebase.db, 'wallets'), {
+    const saved = await addDoc(collection(window.__vantageFirebase.db, 'wallets'), {
       userId: authUser.uid,
       label: namespace === 'eip155' ? 'Reown AppKit EVM wallet' : `Reown AppKit ${namespace} wallet`,
       providerType: 'Reown AppKit / WalletConnect',
@@ -61,10 +61,42 @@ function FirebaseLink({ address, namespace, chainId, onStatus }) {
       status: 'connected',
       createdAt: serverTimestamp(),
     });
+    window.__vantageWalletId = saved.id;
     onStatus('Public wallet address associated with your VantageOptions account.', false);
   }
 
   return <div className="wallet-link-row"><span>{firebaseReady ? (authUser ? 'VantageOptions account detected' : 'Sign in to associate this wallet') : 'Checking VantageOptions session…'}</span><button onClick={() => saveAddress().catch((e) => onStatus(e.message, true))} disabled={!firebaseReady || !authUser}>Save public address</button></div>;
+}
+
+function WalletDataPanel({ address, chain, walletId, onStatus }) {
+  const [loading, setLoading] = useState('');
+  const [balances, setBalances] = useState(null);
+  const [history, setHistory] = useState(null);
+
+  async function load(action) {
+    try {
+      const auth = window.__vantageFirebase?.auth;
+      if (!auth?.currentUser) throw new Error('Sign in to VantageOptions before loading wallet data.');
+      setLoading(action);
+      const token = await auth.currentUser.getIdToken();
+      const params = new URLSearchParams({ address, chain, action });
+      if (walletId) params.set('walletId', walletId);
+      const response = await fetch(`/api/wallet-data?${params}`, { headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' } });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || 'Blockchain data is unavailable.');
+      if (!result.available) throw new Error(result.error || `${chain} data is unavailable for this deployment.`);
+      action === 'balances' ? setBalances(result.data) : setHistory(result.data);
+      onStatus(`Real ${action} loaded from ${result.provider}.`, false);
+    } catch (error) { onStatus(error.message || 'Unable to load blockchain data.', true); }
+    finally { setLoading(''); }
+  }
+
+  return <div className="data-panel">
+    <div className="wallet-link-row"><strong>Read-only blockchain data</strong><span className="muted">No funds are moved by these requests.</span></div>
+    <div className="wallet-actions"><button onClick={() => load('balances')} disabled={loading !== ''}>{loading === 'balances' ? 'Loading balances…' : 'Load balances'}</button><button onClick={() => load('history')} disabled={loading !== ''}>{loading === 'history' ? 'Loading activity…' : 'Load transaction history'}</button></div>
+    {balances && <div className="data-result"><h4>Balances ({balances.tokens.length})</h4>{balances.tokens.length ? <div className="data-list">{balances.tokens.slice(0, 20).map((token, index) => <div className="data-row" key={`${token.tokenAddress || 'native'}-${index}`}><span><strong>{token.symbol || token.name || 'Token'}</strong><small>{token.name || 'Native asset'}</small></span><span>{token.balanceFormatted || token.balance}{token.usdValue != null ? ` · $${token.usdValue.toFixed(2)}` : ''}</span></div>)}</div> : <p className="muted">No token balances were returned.</p>}</div>}
+    {history && <div className="data-result"><h4>Recent activity ({history.transactions.length})</h4>{history.transactions.length ? <div className="data-list">{history.transactions.slice(0, 20).map((tx, index) => <div className="data-row" key={`${tx.hash || 'transaction'}-${index}`}><span><strong>{tx.summary || tx.category || 'Transaction'}</strong><small>{tx.blockTimestamp || 'Timestamp unavailable'}</small></span><code>{short(tx.hash)}</code></div>)}</div> : <p className="muted">No transaction history was returned.</p>}</div>}
+  </div>;
 }
 
 function EvmControls({ address, onStatus }) {
@@ -122,6 +154,7 @@ function WalletPanel() {
   const account = useAppKitAccount();
   const evmAccount = useAppKitAccount({ namespace: 'eip155' });
   const solanaAccount = useAppKitAccount({ namespace: 'solana' });
+  const { chainId } = useAppKitNetwork();
   const { disconnect } = useDisconnect();
   const [status, setStatus] = useState({ message: '', error: false });
   const onStatus = (message, error) => setStatus({ message, error });
@@ -133,7 +166,7 @@ function WalletPanel() {
     {!projectId && <div className="notice error">Reown AppKit is not configured. Add VITE_REOWN_PROJECT_ID in Vercel to enable real wallet connections.</div>}
     {privyAppId && <PrivyEntry />}
     {status.message && <div className={`notice ${status.error ? 'error' : 'success'}`}>{status.message}</div>}
-    {connected && <div className="connected-card"><h3>Connected wallet</h3><p><strong>{namespace}</strong> {short(activeAddress)}</p>{evmAccount.isConnected && <EvmControls address={evmAccount.address} onStatus={onStatus} />}{solanaAccount.isConnected && <SolanaControls address={solanaAccount.address} onStatus={onStatus} />}</div>}
+    {connected && <div className="connected-card"><h3>Connected wallet</h3><p><strong>{namespace}</strong> {short(activeAddress)}</p>{evmAccount.isConnected && <EvmControls address={evmAccount.address} onStatus={onStatus} />}{solanaAccount.isConnected && <SolanaControls address={solanaAccount.address} onStatus={onStatus} />}<WalletDataPanel address={activeAddress} chain={evmAccount.isConnected ? ({ 1: 'eth', 56: 'bsc', 137: 'polygon', 8453: 'base' }[Number(chainId)] || 'eth') : 'solana'} walletId={window.__vantageWalletId} onStatus={onStatus} /></div>}
     {!connected && <p className="muted">No wallet connected. The AppKit modal supports WalletConnect QR and compatible wallets. No balances or transaction history are shown in this phase.</p>}
   </div>;
 }

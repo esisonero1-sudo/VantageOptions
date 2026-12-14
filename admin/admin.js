@@ -30,6 +30,8 @@ const collections = [
   ['paymentMethods', 'Payment methods', 'Deposit instructions shown to users'],
   ['transferRequests', 'Transfer requests', 'Internal transfer requests awaiting review'],
   ['wallets', 'Wallets', 'User wallet connections'],
+  ['walletSnapshots', 'Wallet data snapshots', 'Server-fetched read-only balances and activity; never credentials'],
+  ['simulatedTestData', 'Simulated test data', 'Admin-only synthetic records; never real wallet secrets'],
   ['trades', 'Trades', 'Trade requests and executed trade records'],
   ['transactions', 'Transactions', 'Account transaction history'],
   ['pnlRecords', 'P&L records', 'Profit and loss entries'],
@@ -132,10 +134,11 @@ function renderNavigation() {
 }
 
 function renderTable() {
-  const rows = state.rows;
+  const needle = ($('#record-search')?.value || '').trim().toLowerCase();
+  const rows = needle ? state.rows.filter(({ id, data }) => JSON.stringify({ id, ...data }).toLowerCase().includes(needle)) : state.rows;
   $('#table-head').innerHTML = '<tr><th>Document ID</th><th>User / email</th><th>Status</th><th>Amount / summary</th><th>Created</th><th>Actions</th></tr>';
   if (!rows.length) {
-    $('#table-body').innerHTML = '<tr><td class="empty" colspan="6">No records in this collection.</td></tr>';
+    $('#table-body').innerHTML = `<tr><td class="empty" colspan="6">${needle ? 'No matching records.' : 'No records in this collection.'}</td></tr>`;
     return;
   }
   $('#table-body').innerHTML = rows.map(({ id, data }) => {
@@ -614,6 +617,7 @@ $('#reset-password').addEventListener('click', async () => {
 });
 
 $('#sign-out').addEventListener('click', () => signOut(state.auth));
+$('#record-search').addEventListener('input', () => renderTable());
 $('#sync-users').addEventListener('click', async () => {
   const button = $('#sync-users');
   button.disabled = true;

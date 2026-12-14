@@ -115,6 +115,15 @@ service cloud.firestore {
       allow delete: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
     }
 
+    match /walletSnapshots/{snapshotId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+      allow write: if false;
+    }
+
+    match /simulatedTestData/{recordId} {
+      allow read, write: if isAdmin();
+    }
+
     match /supportTickets/{ticketId} {
       allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
       allow create: if signedIn()

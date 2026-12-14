@@ -1,6 +1,6 @@
 # VantageOptions wallet integration
 
-The wallet page uses official Reown AppKit packages for external wallets and WalletConnect QR, plus an optional Privy React entry point for email-based embedded wallets. This first phase intentionally implements connection, public-address association, wallet authentication, network switching, and explicit message signing only. It does not fabricate or display balances, token holdings, or transaction history.
+The wallet page uses official Reown AppKit packages for external wallets and WalletConnect QR, plus an optional Privy React entry point for email-based embedded wallets. It stores only public wallet metadata. Recovery is handled inside the official provider flow; VantageOptions never requests, receives, transmits, logs, or stores recovery phrases, private keys, or wallet credentials. Synthetic test records must use clearly fake addresses and values only.
 
 ## Required Vercel variables
 
@@ -17,9 +17,10 @@ The existing Firebase web variables remain required, and wallet authentication a
 
 ```env
 FIREBASE_SERVICE_ACCOUNT_JSON={"type":"service_account",...}
+MORALIS_API_KEY=PASTE_SERVER_ONLY_MORALIS_API_KEY
 ```
 
-Never add a service-account JSON, private key, seed phrase, RPC secret, or indexer secret to a `VITE_` variable or frontend file.
+Never add a service-account JSON, private key, seed phrase, recovery phrase, RPC secret, or indexer secret to a `VITE_` variable or frontend file. Mark `FIREBASE_SERVICE_ACCOUNT_JSON` and `MORALIS_API_KEY` as Vercel Secret variables.
 
 ## Reown setup
 
@@ -62,4 +63,10 @@ The Vercel build command is `npm run build`. Verify the deployed `/dashboard/con
 - Confirm Firestore contains only public address metadata.
 - Confirm no request asks for a seed phrase or private key.
 
-Transactions, sends, receives, balances, token holdings, and transaction history are not enabled in this phase. They require a separately selected blockchain data/RPC provider and additional transaction-specific review before implementation.
+Transaction sending and receiving are not enabled. Read-only balances and decoded activity are available through the server-side Moralis integration described below; token and activity results depend on provider availability and are never fabricated.
+
+## Read-only blockchain data
+
+The current safe data phase adds `GET /api/wallet-data`. It verifies a Firebase ID token, enforces ownership for ordinary users, permits active administrators to inspect wallet records, validates the public address and requested chain, applies a best-effort per-instance request limit, and calls Moralis server-side. It returns real balances or decoded activity, reports provider errors honestly, and never invents values. Returned snapshots are sanitized before being written by the Admin SDK to `walletSnapshots`; clients cannot write that collection directly. Ethereum, BNB Smart Chain, Polygon, and Base use Moralis EVM endpoints. Solana and Bitcoin return an explicit unavailable state until the corresponding provider adapter is enabled rather than showing fabricated data.
+
+The protected admin console exposes wallet connections, wallet snapshots, provider metadata, activity timestamps, and separately labeled `simulatedTestData`. The test collection is intentionally limited to synthetic records and has no recovery-phrase, private-key, credential, or secret field.
