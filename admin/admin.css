@@ -3,3 +3,6 @@
 #login-screen[hidden],
 #admin-app[hidden] { display: none !important; }
 .section-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Ensure hidden layout state is never overridden by page-specific display rules. */
+[hidden] { display: none !important; }
