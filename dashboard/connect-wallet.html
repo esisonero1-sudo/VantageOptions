@@ -26,12 +26,13 @@
     <div class="mb-8 max-w-3xl">
       <p class="mb-3 text-sm font-medium uppercase tracking-[.2em] text-red-400">VantageOptions account area</p>
       <h1 class="text-3xl font-semibold text-white">Connect your wallet</h1>
-      <p class="mt-4 leading-7 text-gray-300">Connect a wallet to make deposit and withdrawal details faster to enter. Only public wallet metadata is saved. VantageOptions never asks for a seed phrase or private key, and connecting a wallet does not authorize a withdrawal.</p>
+      <p class="mt-4 leading-7 text-gray-300">Connect an external wallet with Reown AppKit or create/access an embedded wallet through Privy. Only public wallet metadata is saved in Firebase. VantageOptions never asks for a seed phrase or private key, and connecting or signing a proof message does not authorize a withdrawal.</p>
       <div class="mt-5 rounded-xl border border-red-800 bg-red-950/40 p-4 text-sm leading-6 text-red-100"><strong>Security warning:</strong> Never enter or share a recovery phrase, seed phrase, private key, password, or signing secret here. This page uses wallet connectors only to read a public address and network; those secrets are not requested, saved, or transmitted.</div>
       <div data-wallet-status hidden></div>
+      <div id="wallet-root"><p class="muted">Loading secure wallet integration…</p></div>
     </div>
 
-    <section class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <section id="legacy-wallet-options" hidden class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       <button data-wallet="MetaMask" class="wallet-card rounded-2xl border border-gray-800 bg-zinc-950 p-6 text-left"><strong class="text-lg">MetaMask</strong><p class="mt-2 text-sm muted">Ethereum and other EVM networks. Uses an injected browser or mobile provider.</p><span class="mt-5 inline-block rounded-lg bg-red-600 px-3 py-2 text-sm font-medium">Connect</span></button>
       <button data-wallet="Trust Wallet" class="wallet-card rounded-2xl border border-gray-800 bg-zinc-950 p-6 text-left"><strong class="text-lg">Trust Wallet</strong><p class="mt-2 text-sm muted">EVM networks through the Trust Wallet browser or injected provider.</p><span class="mt-5 inline-block rounded-lg bg-red-600 px-3 py-2 text-sm font-medium">Connect</span></button>
       <button data-wallet="Coinbase Wallet" class="wallet-card rounded-2xl border border-gray-800 bg-zinc-950 p-6 text-left"><strong class="text-lg">Coinbase Wallet</strong><p class="mt-2 text-sm muted">EVM networks through the Coinbase Wallet extension or in-app browser.</p><span class="mt-5 inline-block rounded-lg bg-red-600 px-3 py-2 text-sm font-medium">Connect</span></button>
@@ -50,6 +51,7 @@
 
     <div class="mt-8 flex flex-wrap gap-3"><a href="/dashboard.html" class="rounded-lg bg-red-600 px-4 py-2 font-medium text-white hover:bg-red-700">Back to dashboard</a><a href="/contact.html" class="rounded-lg border border-gray-700 px-4 py-2 font-medium text-gray-200 hover:border-red-500">Contact support</a></div>
   </main>
-  <script type="module" src="/wallet-connect.js"></script>
+  <link rel="stylesheet" href="/wallet-dist/wallet-integration.css">
+  <script type="module" src="/wallet-dist/wallet-integration.js"></script>
 </body>
 </html>
