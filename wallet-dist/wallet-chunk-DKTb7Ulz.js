@@ -1,0 +1,1 @@
+import{o as e}from"./wallet-chunk-CWbhGuaG.js";import{n as t}from"./wallet-chunk-BPjLJxdv.js";var n=e(t(),1),r=Promise.withResolvers?.bind(Promise)??(()=>{let e,t;return{promise:new Promise(((n,r)=>{e=n,t=r})),resolve:e,reject:t}}),i=e=>{let t=(0,n.useRef)(e);return(0,n.useInsertionEffect)((()=>{t.current=e})),t};export{r as n,i as t};

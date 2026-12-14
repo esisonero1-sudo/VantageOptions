@@ -1,0 +1,1 @@
+import{D as e,b as t}from"./wallet-chunk-CN90LoF4.js";var n=(n,r)=>e(n,r.ethereum.createOnLogin)||t(n,r.solana.createOnLogin);export{n as t};

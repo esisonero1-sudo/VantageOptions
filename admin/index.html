@@ -51,9 +51,9 @@
     <form method="dialog" class="dialog-card" id="record-form">
       <div class="dialog-heading"><div><span class="eyebrow">Firestore record</span><h2 id="dialog-title">New record</h2></div><button value="cancel" class="icon-button" aria-label="Close">×</button></div>
       <input type="hidden" id="record-id">
-      <label for="record-json">Document JSON</label>
-      <textarea id="record-json" rows="18" spellcheck="false" required></textarea>
-      <p class="muted small">Use <code>{"__serverTimestamp": true}</code> for the current server time or <code>{"__timestamp": "2026-01-15T12:00:00Z"}</code> for an explicitly backdated Firestore Timestamp. Financial balances and approvals should use the dedicated audited actions.</p>
+      <div id="record-fields" class="record-fields"></div>
+      <div class="add-field-row"><input id="extra-field-name" type="text" placeholder="Field name (optional)"><select id="extra-field-type" aria-label="New field type"><option value="string">Text</option><option value="number">Number</option><option value="boolean">Yes / no</option><option value="array">List</option></select><button id="add-record-field" class="button secondary" type="button">Add field</button></div>
+      <p class="muted small">Use the labeled fields below. Timestamps are set by the system where applicable; financial balances and approvals should use the dedicated audited actions.</p>
       <div class="dialog-actions"><button value="cancel" class="button secondary">Cancel</button><button id="save-record" class="button primary" value="default">Save record</button></div>
     </form>
   </dialog>

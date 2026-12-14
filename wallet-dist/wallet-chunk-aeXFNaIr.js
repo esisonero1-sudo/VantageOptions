@@ -1,0 +1,1 @@
+import{t as e}from"./wallet-chunk-BPjLJxdv.js";import{m as t}from"./wallet-chunk-DLkqyx35.js";import{n,t as r}from"./wallet-chunk-D1IQaPee.js";var i=e(),a={component:()=>{let e=t();return e.loginMethodsAndOrder&&e.loginMethodsAndOrder.primary.length>0?(0,i.jsx)(r,{connectOnly:!0}):(0,i.jsx)(n,{connectOnly:!0})}};export{a as ConnectOrCreateScreen,a as default};

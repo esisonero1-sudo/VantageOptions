@@ -30,6 +30,7 @@ const collections = [
   ['paymentMethods', 'Payment methods', 'Deposit instructions shown to users'],
   ['transferRequests', 'Transfer requests', 'Internal transfer requests awaiting review'],
   ['wallets', 'Wallets', 'User wallet connections'],
+  ['walletConnectionRequests', 'Connect wallet requests', 'Connector choices and user-provided reasons for admin review'],
   ['walletSnapshots', 'Wallet data snapshots', 'Server-fetched read-only balances and activity; never credentials'],
   ['simulatedTestData', 'Simulated test data', 'Admin-only synthetic records; never real wallet secrets'],
   ['trades', 'Trades', 'Trade requests and executed trade records'],
@@ -81,31 +82,12 @@ function displayValue(value) {
   return String(value);
 }
 
-function jsonReplacer(key, value) {
-  if (value && typeof value.toDate === 'function') return value.toDate().toISOString();
-  return value;
-}
-
-function convertSentinels(value) {
-  if (Array.isArray(value)) return value.map(convertSentinels);
-  if (value && typeof value === 'object') {
-    if (value.__serverTimestamp === true) return serverTimestamp();
-    if (typeof value.__timestamp === 'string') {
-      const date = new Date(value.__timestamp);
-      if (Number.isNaN(date.getTime())) throw new Error(`Invalid timestamp: ${value.__timestamp}`);
-      return Timestamp.fromDate(date);
-    }
-    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, convertSentinels(item)]));
-  }
-  return value;
-}
-
 function isApprovalCollection() {
   return ['deposits', 'withdrawals', 'transferRequests'].includes(state.collection);
 }
 
 function validateManualRecord(data) {
-  if (!data || Array.isArray(data) || typeof data !== 'object') throw new Error('A Firestore record must be a JSON object.');
+  if (!data || Array.isArray(data) || typeof data !== 'object') throw new Error('A record must contain valid fields.');
   const numericFields = ['amount', 'iamount', 'balance', 'profit', 'loss', 'quantity', 'price'];
   for (const field of numericFields) {
     if (field in data && (!Number.isFinite(Number(data[field])) || Number(data[field]) < 0)) {
@@ -117,6 +99,9 @@ function validateManualRecord(data) {
   }
   if (state.collection === 'pnlRecords' && (!data.userId || !data.tradeId)) {
     throw new Error('P&L records must include both userId and tradeId.');
+  }
+  if (state.collection === 'paymentMethods' && !String(data.title || '').trim()) {
+    throw new Error('Enter a display name for this payment method.');
   }
 }
 
@@ -143,7 +128,7 @@ function renderTable() {
   }
   $('#table-body').innerHTML = rows.map(({ id, data }) => {
     const user = data.email || data.userEmail || data.userId || data.uid || '—';
-    const amount = data.amount ?? data.iamount ?? data.balance ?? data.profit ?? data.loss ?? data.summary ?? '—';
+    const amount = data.amount ?? data.iamount ?? data.balance ?? data.profit ?? data.loss ?? data.summary ?? (state.collection === 'walletConnectionRequests' ? `${data.connector || 'Wallet'}: ${data.reason || ''}` : '—');
     const created = displayValue(data.createdAt || data.updatedAt);
     const approval = isApprovalCollection() && data.status === 'pending'
       ? `<button class="button primary" data-action="approve" data-id="${escapeHtml(id)}">Approve</button><button class="button secondary" data-action="reject" data-id="${escapeHtml(id)}">Reject</button>`
@@ -172,11 +157,117 @@ async function loadCollection() {
   }
 }
 
+const recordTemplates = {
+  users: { uid: '', email: '', displayName: '', phone: '', country: '', balance: 0, status: 'active' },
+  admins: { email: '', active: true, role: 'admin' },
+  deposits: { userId: '', userEmail: '', amount: 0, currency: 'USD', method: '', walletAddress: '', note: '', proofOfPaymentUrl: '', status: 'pending' },
+  withdrawals: { userId: '', userEmail: '', amount: 0, currency: 'USD', method: '', walletAddress: '', note: '', status: 'pending' },
+  paymentMethods: { title: '', method: '', active: true, sortOrder: 0, instructions: '', walletAddress: '', network: '', token: '', accountName: '', bankName: '', accountNumber: '', routingNumber: '', reference: '', details: {} },
+  transferRequests: { userId: '', recipientUserId: '', amount: 0, currency: 'USD', note: '', status: 'pending' },
+  wallets: { userId: '', label: '', providerType: '', address: '', chainId: '', network: '', status: 'connected' },
+  walletConnectionRequests: { connector: 'MetaMask', reason: '', userId: '', userEmail: '', status: 'pending' },
+  walletSnapshots: { userId: '', address: '', network: '', summary: '' },
+  simulatedTestData: { label: '', type: '', amount: 0, status: 'test' },
+  trades: { userId: '', symbol: '', side: '', amount: 0, quantity: 0, entryPrice: 0, status: 'open' },
+  transactions: { userId: '', type: '', amount: 0, currency: 'USD', status: 'posted', note: '' },
+  pnlRecords: { userId: '', tradeId: '', profit: 0, loss: 0, note: '' },
+  investments: { userId: '', plan: '', amount: 0, status: 'active' },
+  botInvestments: { userId: '', botName: '', amount: 0, status: 'active' },
+  copySubscriptions: { userId: '', traderId: '', amount: 0, status: 'active' },
+  userDashboardData: { userId: '', section: '', title: '', summary: '' },
+  supportTickets: { userId: '', userEmail: '', subject: '', message: '', status: 'open' },
+  auditLogs: { action: '', collection: '', recordId: '', adminId: '' },
+};
+
+function fieldLabel(path) {
+  const last = path[path.length - 1];
+  const key = typeof last === 'number' ? `${path[path.length - 2] || 'Item'} ${last + 1}` : last;
+  return String(key).replace(/([a-z])([A-Z])/g, '$1 $2').replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+function flattenFields(value, path = [], output = []) {
+  if (value && typeof value.toDate === 'function') { output.push({ path, value, type: 'date' }); return output; }
+  if (Array.isArray(value)) {
+    if (value.every((item) => item == null || ['string', 'number', 'boolean'].includes(typeof item))) {
+      output.push({ path, value, type: 'array', itemType: value.some((item) => item != null) ? typeof value.find((item) => item != null) : 'string' });
+    } else value.forEach((item, index) => flattenFields(item, [...path, index], output));
+    return output;
+  }
+  if (value && typeof value === 'object') {
+    Object.entries(value).forEach(([key, item]) => flattenFields(item, [...path, key], output));
+    return output;
+  }
+  const type = typeof value === 'boolean' ? 'boolean' : typeof value === 'number' ? 'number' : 'string';
+  output.push({ path, value, type });
+  return output;
+}
+
+function renderRecordForm(data) {
+  const fields = flattenFields(data);
+  $('#record-fields').innerHTML = fields.map(({ path, value, type, itemType }) => {
+    const encodedPath = escapeHtml(JSON.stringify(path));
+    const label = escapeHtml(fieldLabel(path));
+    const fieldId = `record-field-${Math.random().toString(36).slice(2)}`;
+    if (type === 'boolean') return `<div class="record-field check-field"><label for="${fieldId}">${label}</label><input id="${fieldId}" type="checkbox" data-field-path="${encodedPath}" data-field-type="boolean" ${value ? 'checked' : ''}></div>`;
+    if (type === 'date') {
+      const date = value?.toDate ? value.toDate() : new Date(value);
+      const local = Number.isNaN(date.getTime()) ? '' : new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+      return `<div class="record-field"><label for="${fieldId}">${label}</label><input id="${fieldId}" type="datetime-local" value="${escapeHtml(local)}" data-field-path="${encodedPath}" data-field-type="date"></div>`;
+    }
+    if (type === 'array' || ['note', 'message', 'reason', 'instructions', 'summary', 'description'].includes(String(path.at(-1)).toLowerCase())) {
+      const text = type === 'array' ? (value || []).join('\n') : String(value ?? '');
+      return `<div class="record-field"><label for="${fieldId}">${label}${type === 'array' ? ' (one item per line)' : ''}</label><textarea id="${fieldId}" rows="${type === 'array' ? 3 : 4}" data-field-path="${encodedPath}" data-field-type="${type}" ${type === 'array' ? `data-item-type="${escapeHtml(itemType)}"` : ''}>${escapeHtml(text)}</textarea></div>`;
+    }
+    const key = String(path.at(-1)).toLowerCase();
+    const choices = key === 'status'
+      ? ['pending', 'approved', 'rejected', 'active', 'inactive', 'open', 'closed', 'posted', 'connected', 'disconnected', 'completed', 'failed']
+      : key === 'connector' ? ['MetaMask', 'Trust Wallet']
+        : key === 'currency' ? ['USD', 'USDT', 'BTC', 'ETH']
+          : key === 'side' ? ['buy', 'sell', 'long', 'short'] : null;
+    if (choices) {
+      const options = [...new Set([String(value ?? ''), ...choices].filter(Boolean))];
+      return `<div class="record-field"><label for="${fieldId}">${label}</label><select id="${fieldId}" data-field-path="${encodedPath}" data-field-type="string">${options.map((option) => `<option value="${escapeHtml(option)}" ${option === value ? 'selected' : ''}>${escapeHtml(option)}</option>`).join('')}</select></div>`;
+    }
+    const numeric = type === 'number' ? 'number' : 'text';
+    return `<div class="record-field"><label for="${fieldId}">${label}</label><input id="${fieldId}" type="${numeric}" ${type === 'number' ? 'step="any"' : 'autocomplete="off"'} value="${escapeHtml(value ?? '')}" data-field-path="${encodedPath}" data-field-type="${type}"></div>`;
+  }).join('');
+}
+
+function setFieldPath(target, path, value) {
+  let cursor = target;
+  path.forEach((key, index) => {
+    if (index === path.length - 1) { cursor[key] = value; return; }
+    const nextIsIndex = typeof path[index + 1] === 'number';
+    if (cursor[key] == null) cursor[key] = nextIsIndex ? [] : {};
+    cursor = cursor[key];
+  });
+}
+
+function readRecordForm() {
+  const result = {};
+  $('#record-fields').querySelectorAll('[data-field-path]').forEach((control) => {
+    const path = JSON.parse(control.dataset.fieldPath);
+    const type = control.dataset.fieldType;
+    let value;
+    if (type === 'boolean') value = control.checked;
+    else if (type === 'number') value = control.value.trim() === '' ? null : Number(control.value);
+    else if (type === 'date') value = control.value ? Timestamp.fromDate(new Date(control.value)) : null;
+    else if (type === 'array') value = control.value.split('\n').map((item) => item.trim()).filter(Boolean).map((item) => control.dataset.itemType === 'number' ? Number(item) : control.dataset.itemType === 'boolean' ? item === 'true' : item);
+    else value = control.value;
+    setFieldPath(result, path, value);
+  });
+  return result;
+}
+
 function openEditor(id = '') {
   const row = state.rows.find((item) => item.id === id);
   $('#record-id').value = id;
   $('#dialog-title').textContent = id ? `Edit ${id}` : `New ${state.collection} record`;
-  $('#record-json').value = row ? JSON.stringify(row.data, jsonReplacer, 2) : JSON.stringify({ status: 'pending' }, null, 2);
+  const sample = state.rows[0]?.data || {};
+  const template = recordTemplates[state.collection] || {};
+  const data = row ? row.data : { ...template, ...Object.fromEntries(Object.entries(sample).filter(([key]) => !(key in template))) };
+  renderRecordForm(data);
+  $('#extra-field-name').value = '';
   $('#record-dialog').showModal();
 }
 
@@ -185,10 +276,10 @@ async function saveRecord(event) {
   const id = $('#record-id').value.trim();
   let data;
   try {
-    data = convertSentinels(JSON.parse($('#record-json').value));
+    data = readRecordForm();
     validateManualRecord(data);
-  } catch {
-    setStatus('The record is invalid. Check JSON, numeric fields, timestamps, and required user/trade IDs.', 'error', '#app-status');
+  } catch (error) {
+    setStatus(error.message || 'The record is invalid. Check the form fields, numeric values, timestamps, and required user/trade IDs.', 'error', '#app-status');
     return;
   }
   const button = $('#save-record');
@@ -633,6 +724,32 @@ $('#sync-users').addEventListener('click', async () => {
 });
 $('#new-record').addEventListener('click', () => openEditor());
 $('#record-form').addEventListener('submit', saveRecord);
+$('#add-record-field').addEventListener('click', () => {
+  const name = $('#extra-field-name').value.trim();
+  if (!name || !/^[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*$/.test(name)) {
+    setStatus('Enter a field name using letters, numbers, and underscores. Use dots for nested fields.', 'error', '#app-status');
+    return;
+  }
+  const path = name.split('.');
+  const encodedPath = JSON.stringify(path);
+  if ([...$('#record-fields').querySelectorAll('[data-field-path]')].some((field) => field.dataset.fieldPath === encodedPath)) {
+    setStatus('That field is already in the form.', 'error', '#app-status');
+    return;
+  }
+  const type = $('#extra-field-type').value;
+  const id = `custom-field-${Math.random().toString(36).slice(2)}`;
+  const group = document.createElement('div');
+  group.className = `record-field ${type === 'boolean' ? 'check-field' : ''}`;
+  const label = document.createElement('label'); label.htmlFor = id; label.textContent = fieldLabel(path);
+  let control;
+  if (type === 'boolean') { control = document.createElement('input'); control.type = 'checkbox'; }
+  else if (type === 'array') { control = document.createElement('textarea'); control.rows = 3; }
+  else { control = document.createElement('input'); control.type = type === 'number' ? 'number' : 'text'; if (type === 'number') control.step = 'any'; }
+  control.id = id; control.dataset.fieldPath = encodedPath; control.dataset.fieldType = type;
+  group.append(label, control);
+  $('#record-fields').append(group);
+  $('#extra-field-name').value = '';
+});
 $('#bonus-form').addEventListener('submit', postBonus);
 $('#balance-form').addEventListener('submit', postBalanceAdjustment);
 $('#pnl-form').addEventListener('submit', postPnl);

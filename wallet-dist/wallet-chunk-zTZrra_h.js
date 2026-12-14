@@ -1,0 +1,1 @@
+import{t as e}from"./wallet-chunk-BPjLJxdv.js";import{x as t}from"./wallet-chunk-CKpI1QfG.js";var n=e(),r=({value:e,onChange:r,"aria-label":i})=>(0,n.jsx)(`select`,{value:e,onChange:r,"aria-label":i,children:t.map((e=>(0,n.jsxs)(`option`,{value:e.code,children:[e.code,` +`,e.callCode]},e.code)))});export{r as t};

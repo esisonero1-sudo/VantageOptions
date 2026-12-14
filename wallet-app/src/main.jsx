@@ -149,6 +149,52 @@ function SolanaControls({ address, onStatus }) {
   return <><div className="sign-box"><p>Solana proof message: Verify my VantageOptions wallet connection</p><button onClick={sign}>Request Solana signature</button>{signature && <code>{short(signature)} (not saved)</code>}</div><FirebaseLink address={address} namespace="solana" onStatus={onStatus} /></>;
 }
 
+function ConnectorRequestPanel({ selectedConnector, onClose, onStatus, onContinue }) {
+  const [authUser, setAuthUser] = useState(null);
+  const [reason, setReason] = useState('');
+  const [saving, setSaving] = useState(false);
+  React.useEffect(() => {
+    let unsubscribe;
+    fetch('/api/firebase-config', { headers: { Accept: 'application/json' } }).then(async (response) => {
+      const config = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(config.error || 'Account service is unavailable.');
+      const app = initializeApp(config, 'wallet-connector-requests');
+      const auth = getAuth(app);
+      await setPersistence(auth, browserLocalPersistence);
+      unsubscribe = onAuthStateChanged(auth, setAuthUser);
+      window.__vantageConnectorRequests = { auth, db: getFirestore(app) };
+    }).catch((error) => onStatus(error.message || 'Unable to load account services.', true));
+    return () => unsubscribe?.();
+  }, [onStatus]);
+  async function submit(event) {
+    event.preventDefault();
+    const text = reason.trim();
+    if (!text) return onStatus('Please tell us why you want to connect this wallet.', true);
+    if (text.length > 2000) return onStatus('Please keep your note under 2,000 characters.', true);
+    const user = window.__vantageConnectorRequests?.auth?.currentUser || authUser;
+    if (!user) return onStatus('Sign in to your VantageOptions account before sending a connector request.', true);
+    setSaving(true);
+    try {
+      await addDoc(collection(window.__vantageConnectorRequests.db, 'walletConnectionRequests'), {
+        connector: selectedConnector, reason: text, userId: user.uid, userEmail: user.email || null,
+        status: 'pending', createdAt: serverTimestamp(),
+      });
+      setReason('');
+      onStatus('Your connector request was sent to the admin team.', false);
+      onClose();
+      onContinue();
+    } catch (error) { onStatus(error.message || 'Unable to send your connector request.', true); }
+    finally { setSaving(false); }
+  }
+  return <form className="connector-request" onSubmit={submit}>
+    <h3>Request {selectedConnector}</h3>
+    <p className="muted">Tell the admin team why you want to use this connector. Do not include recovery phrases, private keys, passwords, or other secrets.</p>
+    {!authUser && <p className="muted">Sign in to your account first; your request will be associated with your account.</p>}
+    <label>Reason<textarea required maxLength={2000} rows={4} value={reason} onChange={(event) => setReason(event.target.value)} placeholder="Write your reason here…" /></label>
+    <div className="wallet-actions"><button className="primary" type="submit" disabled={saving}>{saving ? 'Sending…' : 'Send request and continue'}</button><button type="button" onClick={onClose}>Cancel</button></div>
+  </form>;
+}
+
 function WalletPanel() {
   const { open } = useAppKit();
   const account = useAppKitAccount();
@@ -157,12 +203,14 @@ function WalletPanel() {
   const { chainId } = useAppKitNetwork();
   const { disconnect } = useDisconnect();
   const [status, setStatus] = useState({ message: '', error: false });
-  const onStatus = (message, error) => setStatus({ message, error });
+  const [selectedConnector, setSelectedConnector] = useState('');
+  const onStatus = React.useCallback((message, error) => setStatus({ message, error }), []);
   const connected = account.isConnected;
   const activeAddress = evmAccount.isConnected ? evmAccount.address : solanaAccount.address;
   const namespace = evmAccount.isConnected ? 'eip155' : solanaAccount.isConnected ? 'solana' : '';
   return <div className="wallet-widget">
-    <div className="wallet-actions"><button className="primary" onClick={() => open({ view: 'Connect' })}>Connect wallet</button>{connected && <button onClick={() => disconnect()}>Disconnect</button>}</div>
+    <div className="wallet-actions"><button className="primary" onClick={() => open({ view: 'Connect' })}>Connect wallet</button><button onClick={() => setSelectedConnector('MetaMask')}>MetaMask</button><button onClick={() => setSelectedConnector('Trust Wallet')}>Trust Wallet</button>{connected && <button onClick={() => disconnect()}>Disconnect</button>}</div>
+    {selectedConnector && <ConnectorRequestPanel selectedConnector={selectedConnector} onClose={() => setSelectedConnector('')} onStatus={onStatus} onContinue={() => open({ view: 'Connect' })} />}
     {!projectId && <div className="notice error">Reown AppKit is not configured. Add VITE_REOWN_PROJECT_ID in Vercel to enable real wallet connections.</div>}
     {privyAppId && <PrivyEntry />}
     {status.message && <div className={`notice ${status.error ? 'error' : 'success'}`}>{status.message}</div>}

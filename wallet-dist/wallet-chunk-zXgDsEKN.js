@@ -1,0 +1,1 @@
+import{t as e}from"./wallet-chunk-BPjLJxdv.js";import{t}from"./wallet-chunk-drFpuBrA.js";import{a as n,m as r,t as i}from"./wallet-chunk-C-I3izuy.js";var a=e(),o=({onClick:e,text:o})=>(0,a.jsxs)(r,{onClick:e,children:[(0,a.jsx)(n,{children:(0,a.jsx)(t,{})}),(0,a.jsx)(i,{children:o})]});export{o as t};

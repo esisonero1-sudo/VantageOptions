@@ -34,13 +34,26 @@ async function loadHistory() {
   rows.sort((a, b) => String(b.createdAt?.toMillis?.() || '').localeCompare(String(a.createdAt?.toMillis?.() || '')));
   historyNode.innerHTML = rows.length ? rows.map((row) => `<li><span>${escapeHtml(row.amount)} ${escapeHtml(row.currency || 'USD')} · ${escapeHtml(row.method || 'request')}${row.proofOfPaymentUrl ? ' · proof attached' : ''}</span><strong>${escapeHtml(row.status || 'pending')}</strong></li>`).join('') : '<li class="muted">No requests submitted yet.</li>';
 }
+function humanizeKey(value) { return String(value).replace(/([a-z])([A-Z])/g, '$1 $2').replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()); }
 function renderPaymentMethods(rows) {
   if (!paymentMethodsNode) return;
   const active = rows.filter((row) => row.active !== false).sort((a, b) => Number(a.sortOrder || 0) - Number(b.sortOrder || 0));
   if (!active.length) { paymentMethodsNode.innerHTML = '<p class="muted">Payment instructions will appear here when available.</p>'; return; }
+  const methodSelect = form?.elements.method;
+  if (methodSelect) {
+    methodSelect.innerHTML = active.map((method, index) => {
+      const label = method.title || method.name || method.method || 'Payment method';
+      return `<option value="${escapeHtml(label)}" data-method-id="${escapeHtml(method.id)}">${escapeHtml(label)}</option>`;
+    }).join('');
+  }
   paymentMethodsNode.innerHTML = '<h2>Payment instructions</h2>' + active.map((method) => {
-    const details = Object.entries({ Bank: method.bankName, 'Account name': method.accountName, 'Account number': method.accountNumber, 'Routing / sort code': method.routingNumber, 'Wallet address': method.walletAddress, Network: method.network, Reference: method.reference }).filter(([, value]) => value);
-    return `<article class="method-card"><h3>${escapeHtml(method.title || method.name || method.method || 'Payment method')}</h3><p class="muted">${escapeHtml(method.instructions || 'Use the details below, then upload your payment confirmation.')}</p>${details.map(([label, value]) => `<div class="method-detail"><span><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value)}</span><button type="button" class="copy-button" data-copy-value="${escapeHtml(value)}">Copy</button></div>`).join('')}</article>`;
+    const hidden = new Set(['id', 'active', 'sortOrder', 'createdAt', 'updatedAt', 'status', 'userId', 'userEmail', 'title', 'name', 'method', 'instructions']);
+    const entries = Object.entries(method).filter(([key, value]) => !hidden.has(key) && value !== '' && value != null && typeof value !== 'object');
+    if (method.details && typeof method.details === 'object' && !Array.isArray(method.details)) {
+      entries.push(...Object.entries(method.details).filter(([, value]) => value !== '' && value != null && typeof value !== 'object'));
+    }
+    const instruction = method.instructions || 'Use the details below, then upload your payment confirmation.';
+    return `<article class="method-card"><h3>${escapeHtml(method.title || method.name || method.method || 'Payment method')}</h3><p class="muted">${escapeHtml(instruction)}</p>${entries.map(([key, value]) => `<div class="method-detail"><span><strong>${escapeHtml(humanizeKey(key))}:</strong> ${escapeHtml(value)}</span><button type="button" class="copy-button" data-copy-value="${escapeHtml(value)}">Copy</button></div>`).join('')}</article>`;
   }).join('');
 }
 async function loadPaymentMethods() {
