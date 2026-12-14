@@ -21,7 +21,7 @@ const metadata = {
   name: 'VantageOptions',
   description: 'Secure wallet connection and signing for VantageOptions',
   url: window.location.origin,
-  icons: [`${window.location.origin}/ventixoptions.live/front/img/vantage-logo.svg`],
+  icons: [`${window.location.origin}/site-assets/front/img/vantage-logo.svg`],
 };
 const walletConfig = projectId ? (() => {
   const wagmiAdapter = new WagmiAdapter({ projectId, networks, ssr: false });

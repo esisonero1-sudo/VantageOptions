@@ -7,16 +7,16 @@
     <meta http-equiv="content-type" content="text/html;charset=UTF-8" <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="/ventixoptions.live/storage/app/public" rel="icon" type="image/x-icon" />
+    <link href="/site-assets/storage/app/public/photos/nMAXr4P2HTu5wXEiDoFf5HfwjurGfD3dgp727jwq.png" rel="icon" type="image/x-icon" />
     <!-- Inter Font -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="/vendor/sweetalert2-11.26.27.all.min.js"></script>
+    <script src="/vendor/lucide-0.468.0.umd.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/vendor/tailwind-3.4.17-cdn.js"></script>
 
     <!-- Enable dark mode class strategy -->
     <script>
@@ -97,7 +97,7 @@
         }
     </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <script src="/vendor/alpine-3.17.6.min.js" defer></script>
     <script>
         // Set dark mode as default if no preference is stored
         document.documentElement.classList.add('dark');
@@ -121,7 +121,7 @@
             });
         });
     </script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="/vendor/lucide-0.468.0.umd.js"></script>
     <!-- Tailwind CDN -->
 
 
@@ -153,7 +153,7 @@
                 <div class="flex items-center space-x-4">
                     <!-- Logo -->
                     <a href="/dashboard.html" class="flex items-center space-x-3 group">
-          <img src="/ventixoptions.live/front/img/vantage-logo.svg" class="h-8 w-auto" alt="VantageOptions logo" />
+          <img src="/site-assets/front/img/vantage-logo.svg" class="h-8 w-auto" alt="VantageOptions logo" />
           <div class="hidden sm:block">
             <span class="text-lg font-bold text-gray-100 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">
               VantageOptions
@@ -1381,7 +1381,7 @@
 
 
         <!-- Modern Mobile Navigation with Glassmorphism -->
-        <link href="https://unpkg.com/lucide@latest" rel="stylesheet">
+        <link href="/vendor/lucide-0.468.0.umd.js" rel="stylesheet">
 
         <div class="fixed bottom-0 w-full z-30 md:hidden" x-data="{ fabOpen: false }" x-cloak>
             <!-- Bottom Navigation Bar with Glassmorphism -->
@@ -1389,7 +1389,7 @@
                 <!-- Language Selector (Mobile) -->
                 <div class="group flex flex-col items-center relative">
                     <div class="relative">
-                        <div class="gtranslate_wrapper_mobile_nav"></div>
+
                         <style>
                             .gtranslate_wrapper_mobile_nav {
                                 display: flex;
@@ -1488,26 +1488,7 @@
                                 height: 20px !important;
                             }
                         </style>
-                        <script>
-                            if (!window.gtranslateSettingsMobileNav) {
-                                window.gtranslateSettingsMobileNav = {
-                                    "default_language": "en",
-                                    "wrapper_selector": ".gtranslate_wrapper_mobile_nav",
-                                    "flag_style": "3d",
-                                    "alt_flags": {
-                                        "en": "usa"
-                                    },
-                                    "switcher_horizontal_position": "center",
-                                    "switcher_vertical_position": "bottom"
-                                };
 
-                                // Load script for mobile nav if not already loaded
-                                var script = document.createElement('script');
-                                script.src = 'https://cdn.gtranslate.net/widgets/latest/float.js';
-                                script.defer = true;
-                                document.head.appendChild(script);
-                            }
-                        </script>
 
                         <i data-lucide="globe" class="w-6 h-6 text-gray-500 group-hover:text-red-600 transition-colors duration-200"></i>
                     </div>
@@ -1677,7 +1658,7 @@
         </div>
 
         <!-- Script for Lucide Icons -->
-        <script src="https://unpkg.com/lucide@latest"></script>
+        <script src="/vendor/lucide-0.468.0.umd.js"></script>
         <script>
             // Initialize Lucide icons
             document.addEventListener('DOMContentLoaded', function() {
@@ -1709,8 +1690,8 @@
             }
         </style>
 
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-        <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+        <script src="/vendor/sweetalert2-11.26.27.all.min.js"></script>
+        <script src="/vendor/lucide-0.468.0.umd.js"></script>
 
         <!-- Live Crypto Prices Script -->
         <script>
@@ -1764,24 +1745,14 @@
 
 
 
-        <script src="https://provixchat.com/widget.js" data-widget-id="L7LJXGV1LX" async></script>
 
 
 
-        <div class="gtranslate_wrapper"></div>
-        <script>
-            window.gtranslateSettings = {
-                default_language: "en",
-                alt_flags: {
-                    "en": "usa"
-                },
-                wrapper_selector: ".gtranslate_wrapper",
-                flag_style: "3d",
-            };
-        </script>
-        <script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
-        <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e015649a086a447c938670e44be9d448","r":1,"spa":2}'
-            crossorigin="anonymous"></script>
+
+
+
+
+
 
 <script>
 // Account identity is loaded for the signed-in user.
