@@ -280,7 +280,7 @@ async function settleRequestAtomically(id, nextStatus) {
     const amount = Number(requestData.amount ?? requestData.iamount);
     if (!Number.isFinite(amount) || amount <= 0) throw new Error('The request amount must be a positive number.');
     const userData = userSnapshot.data();
-    const balanceBefore = userData.balance == null ? 0 : Number(userData.balance);
+    const balanceBefore = userData.balance == null || userData.balance === '' ? 0 : Number(userData.balance);
     if (!Number.isFinite(balanceBefore)) throw new Error('The user balance is invalid; approval was not posted.');
     const signedAmount = state.collection === 'withdrawals' ? -amount : amount;
     const balanceAfter = balanceBefore + signedAmount;
@@ -336,7 +336,7 @@ async function postBonus(event) {
     await runTransaction(state.db, async (transaction) => {
       const userSnapshot = await transaction.get(userRef);
       if (!userSnapshot.exists()) throw new Error('User profile does not exist.');
-      const before = Number(userSnapshot.data().balance);
+      const before = userSnapshot.data().balance == null || userSnapshot.data().balance === '' ? 0 : Number(userSnapshot.data().balance);
       if (!Number.isFinite(before)) throw new Error('User balance is missing or invalid.');
       const after = before + amount;
       const now = serverTimestamp();
@@ -374,7 +374,8 @@ async function postBalanceAdjustment(event) {
     await runTransaction(state.db, async (transaction) => {
       const userSnapshot = await transaction.get(userRef);
       if (!userSnapshot.exists()) throw new Error('User profile does not exist.');
-      const before = Number(userSnapshot.data().balance);
+      const rawBalance = userSnapshot.data().balance;
+      const before = direction === 'credit' && (rawBalance == null || rawBalance === '') ? 0 : Number(rawBalance);
       if (!Number.isFinite(before)) throw new Error('User balance is missing or invalid.');
       const signedAmount = direction === 'debit' ? -amount : amount;
       const after = before + signedAmount;

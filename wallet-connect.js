@@ -20,7 +20,7 @@ function escapeHtml(value) {
 async function loadConfig() {
   const response = await fetch('/api/firebase-config', { headers: { Accept: 'application/json' } });
   const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(body.error || 'Firebase is not configured.');
+  if (!response.ok) throw new Error(body.error || 'Account service is unavailable.');
   return body;
 }
 
@@ -44,7 +44,7 @@ async function saveWallet(wallet) {
   if (!currentUser) throw new Error('Sign in before connecting a wallet.');
   const existing = await getDocs(query(collection(db, 'wallets'), where('userId', '==', currentUser.uid)));
   if (existing.docs.some((item) => item.data().address === wallet.address && item.data().chainId === wallet.chainId)) {
-    status('This wallet address is already connected to your Firebase account.');
+    status('This wallet address is already connected to your account.');
     return;
   }
   await addDoc(collection(db, 'wallets'), {
@@ -125,5 +125,5 @@ try {
     await loadWallets();
   });
 } catch (error) {
-  status(error.message || 'Unable to initialize Firebase.', true);
+  status(error.message || 'Unable to initialize the wallet page.', true);
 }
