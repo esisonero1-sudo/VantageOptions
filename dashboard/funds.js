@@ -46,7 +46,7 @@ function renderPaymentMethods(rows) {
 async function loadPaymentMethods() {
   if (!paymentMethodsNode) return;
   try {
-    const snapshot = await getDocs(collection(db, 'paymentMethods'));
+    const snapshot = await getDocs(query(collection(db, 'paymentMethods'), where('active', '==', true)));
     renderPaymentMethods(snapshot.docs.map((item) => ({ id: item.id, ...item.data() })));
   } catch { paymentMethodsNode.innerHTML = '<p class="muted">Payment instructions are temporarily unavailable. Contact support before sending funds.</p>'; }
 }
