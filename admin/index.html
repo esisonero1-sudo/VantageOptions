@@ -15,7 +15,7 @@
     <section class="auth-card">
       <span class="eyebrow">Restricted access</span>
       <h1>VantageOptions Admin</h1>
-      <p>Sign in with a Firebase account whose UID has an active <code>admins/{uid}</code> profile in Firestore.</p>
+      <p>Sign in with a account whose UID has an active <code>admins/{uid}</code> profile in Firestore.</p>
       <div id="auth-status" class="status error" hidden role="alert"></div>
       <form id="login-form" method="post" action="/admin/" onsubmit="return false" autocomplete="off">
         <label for="email">Admin email</label>
@@ -37,10 +37,10 @@
     <main class="app-shell">
       <aside class="sidebar">
         <h2>Collections</h2>
-        <nav id="collection-nav" aria-label="Firestore collections"></nav>
+        <nav id="collection-nav" aria-label="account records"></nav>
       </aside>
       <section class="content">
-        <div class="section-heading"><div><span class="eyebrow">Firebase data</span><h2 id="collection-title">Users</h2><p id="collection-description" class="muted"></p></div><div class="section-actions"><button id="sync-users" class="button secondary">Sync Auth users</button><button id="new-record" class="button primary">New record</button></div></div>
+        <div class="section-heading"><div><span class="eyebrow">account data</span><h2 id="collection-title">Users</h2><p id="collection-description" class="muted"></p></div><div class="section-actions"><button id="sync-users" class="button secondary">Sync Auth users</button><button id="new-record" class="button primary">New record</button></div></div>
         <div id="app-status" class="status" hidden role="status"></div>
         <div class="table-wrap"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
       </section>

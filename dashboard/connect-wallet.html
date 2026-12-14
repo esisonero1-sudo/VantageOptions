@@ -26,7 +26,7 @@
     <div class="mb-8 max-w-3xl">
       <p class="mb-3 text-sm font-medium uppercase tracking-[.2em] text-red-400">VantageOptions account area</p>
       <h1 class="text-3xl font-semibold text-white">Connect your wallet</h1>
-      <p class="mt-4 leading-7 text-gray-300">Connect a wallet to make deposit and withdrawal details faster to enter. Only public wallet metadata is saved in Firebase. VantageOptions never asks for a seed phrase or private key, and connecting a wallet does not authorize a withdrawal.</p>
+      <p class="mt-4 leading-7 text-gray-300">Connect a wallet to make deposit and withdrawal details faster to enter. Only public wallet metadata is saved. VantageOptions never asks for a seed phrase or private key, and connecting a wallet does not authorize a withdrawal.</p>
       <div data-wallet-status hidden></div>
     </div>
 
@@ -43,7 +43,7 @@
 
     <section class="mt-10 rounded-2xl border border-gray-800 bg-zinc-950 p-6">
       <h2 class="text-xl font-semibold">Wallets saved to your account</h2>
-      <p class="mt-2 text-sm muted">These records come from Firebase; this page does not use localStorage, sessionStorage, or IndexedDB.</p>
+      <p class="mt-2 text-sm muted">These records belong to your account; sensitive wallet credentials are never requested.</p>
       <div data-wallet-list class="mt-5 space-y-3"><p class="muted">Loading connected wallets…</p></div>
     </section>
 

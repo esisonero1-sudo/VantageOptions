@@ -47,7 +47,8 @@ module.exports = async function handler(req, res) {
       for (let index = 0; index < page.users.length; index += batchLimit) {
         const chunk = page.users.slice(index, index + batchLimit);
         const batch = db.batch();
-        chunk.forEach((user) => {
+        const existingProfiles = await Promise.all(chunk.map((user) => db.collection('users').doc(user.uid).get()));
+        chunk.forEach((user, userIndex) => {
           const ref = db.collection('users').doc(user.uid);
           const profile = {
             uid: user.uid,
@@ -60,6 +61,9 @@ module.exports = async function handler(req, res) {
             lastAuthSignInAt: user.metadata?.lastSignInTime ? new Date(user.metadata.lastSignInTime) : null,
             lastAuthSyncAt: admin.firestore.FieldValue.serverTimestamp(),
           };
+          if (!existingProfiles[userIndex].exists || !Object.prototype.hasOwnProperty.call(existingProfiles[userIndex].data() || {}, 'balance')) {
+            profile.balance = 0;
+          }
           batch.set(ref, profile, { merge: true });
         });
         await batch.commit();
