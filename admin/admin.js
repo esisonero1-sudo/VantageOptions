@@ -52,6 +52,14 @@ function setStatus(message, kind = 'error', target = '#auth-status') {
   node.textContent = message;
 }
 
+function setDialogStatus(message, kind = 'error', target = '#balance-status') {
+  const node = $(target);
+  if (!node) return;
+  node.hidden = false;
+  node.className = `status ${kind}`;
+  node.textContent = message;
+}
+
 function escapeHtml(value) {
   return String(value ?? '')
     .replaceAll('&', '&amp;')
@@ -346,16 +354,19 @@ async function postBonus(event) {
 async function postBalanceAdjustment(event) {
   event.preventDefault();
   const form = event.currentTarget;
+  const button = form.querySelector('button[type="submit"]');
+  const originalLabel = button.textContent;
+  $('#balance-status').hidden = true;
   const userId = form.elements.userId.value.trim();
   const amount = Number(form.elements.amount.value);
   const direction = form.elements.direction.value;
   const reason = form.elements.reason.value.trim();
   if (!userId || !Number.isFinite(amount) || amount <= 0 || !['credit', 'debit'].includes(direction) || !reason) {
-    setStatus('User, a positive amount, an adjustment direction, and a reason are required.', 'error', '#app-status');
+    setDialogStatus('User, a positive amount, an adjustment direction, and a reason are required.');
     return;
   }
-  const button = form.querySelector('button[type="submit"]');
   button.disabled = true;
+  button.textContent = 'Applying…';
   try {
     const userRef = doc(state.db, 'users', userId);
     const transactionRef = doc(collection(state.db, 'transactions'));
@@ -377,9 +388,10 @@ async function postBalanceAdjustment(event) {
     setStatus('Balance adjustment posted with an atomic ledger and audit update.', 'success', '#app-status');
     await loadCollection();
   } catch (error) {
-    setStatus(error.message || 'Unable to adjust balance.', 'error', '#app-status');
+    setDialogStatus(error.message || 'Unable to adjust balance. Check that the latest Firestore rules are deployed.');
   } finally {
     button.disabled = false;
+    button.textContent = originalLabel;
   }
 }
 
