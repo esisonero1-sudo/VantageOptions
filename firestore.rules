@@ -58,6 +58,11 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
+    match /paymentMethods/{paymentMethodId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.active == true);
+      allow create, update, delete: if isAdmin();
+    }
+
     match /transferRequests/{transferId} {
       allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
       allow create: if pendingCreateForOwner();

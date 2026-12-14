@@ -5,8 +5,13 @@ import { doc, getDoc, getFirestore } from 'https://www.gstatic.com/firebasejs/10
 function setIdentity(user, profile = {}) {
   const name = String(profile.displayName || user?.displayName || user?.email?.split('@')[0] || 'User').trim();
   const initial = name.charAt(0).toUpperCase() || 'U';
+  const balance = Number(profile.balance);
   document.querySelectorAll('[data-user-name]').forEach((node) => { node.textContent = name; });
   document.querySelectorAll('[data-user-initial]').forEach((node) => { node.textContent = initial; });
+  if (Number.isFinite(balance)) {
+    const formattedBalance = `$${balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    document.querySelectorAll('[data-account-balance]').forEach((node) => { node.textContent = formattedBalance; });
+  }
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const textNodes = [];
   while (walker.nextNode()) textNodes.push(walker.currentNode);

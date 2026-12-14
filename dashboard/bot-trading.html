@@ -185,7 +185,7 @@
                 <div class="hidden md:flex items-center space-x-6">
                     <div class="bg-gradient-to-r from-red-50 to-red-50 dark:from-red-900/20 dark:to-red-900/20 px-4 py-2 rounded-lg border border-red-100 dark:border-red-800">
                         <div class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">Account Balance</div>
-                        <div class="text-lg font-bold text-gray-100 dark:text-white">
+                        <div class="text-lg font-bold text-gray-100 dark:text-white" data-account-balance>
                             $0.00
                         </div>
                     </div>
@@ -425,7 +425,7 @@
                             rhoo
                         </h2>
                         <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                            Account Balance: $0.00
+                            Account Balance: <span data-account-balance>$0.00</span>
                         </p>
                     </div>
                 </div>
@@ -1810,6 +1810,7 @@
   window.addEventListener('firebase-auth-ready', updateUserName);
 })();
 </script>
+  <script type="module" src="/dashboard-identity.js"></script>
 </body>
 
 </html>

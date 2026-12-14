@@ -23,6 +23,14 @@ service firebase.storage {
       allow read, write: if isAdmin();
     }
 
+    match /depositProofs/{uid}/{fileName} {
+      allow write: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*|application/pdf');
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+    }
+
     match /{allPaths=**} {
       allow read, write: if false;
     }
